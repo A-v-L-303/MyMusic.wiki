@@ -40,6 +40,7 @@
 ## Datenbank
 
 - [[er-modell]]
+- [[tabellenschema]]
 
 ## Domain
 
