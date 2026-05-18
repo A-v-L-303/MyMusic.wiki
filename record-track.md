@@ -1,7 +1,6 @@
 # Record Track
 
 **Zusammenfassung**: Entität für einzelne Tracks eines Records. Erlaubt trackgenaue Zuordnung von Artist und Genre.
-**Quellen**: ER-Modell MyMusic.png, features.md
 **Zuletzt aktualisiert**: 2026-05-18 (4)
 
 ---

@@ -1,7 +1,6 @@
 # Ziele
 
 **Zusammenfassung**: Vollständige Funktionsanforderungen an die Webanwendung MyMusic, gegliedert nach Reiter und Priorität.
-**Quellen**: Ziele festlegen.md, features.md
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---
