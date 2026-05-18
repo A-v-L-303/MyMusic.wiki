@@ -47,6 +47,7 @@
 ## Datenbank
 
 - [[er-modell]] - Vollständiges ER-Modell mit allen Tabellen, Feldern und Kardinalitäten.
+- [[tabellenschema]] - PostgreSQL DDL-Schema mit Datentypen, Constraints und Fremdschlüsseln.
 
 ## Domain
 
