@@ -7,7 +7,7 @@
 
 ## Verwendung in MyMusic
 
-Der API Layer von MyMusic stellt Endpunkte im Minimal-API-Stil bereit (Quelle: Architektur.md). Grundlage ist ASP.NET Core 10 (Quelle: Tech Stack Anwendung.md).
+Der API Layer von MyMusic stellt Endpunkte im Minimal-API-Stil bereit. Grundlage ist ASP.NET Core 10.
 
 ## Bezug zu CQRS
 

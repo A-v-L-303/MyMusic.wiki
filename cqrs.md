@@ -7,11 +7,11 @@
 
 ## Verwendung in MyMusic
 
-CQRS ist ein zentrales Backend-Pattern in MyMusic. Es handelt sich um eine Eigenentwicklung, nicht um MediatR (Quelle: CQRS Framework.md). Die konkrete Umsetzung ist in [[cqrs-framework]] dokumentiert.
+CQRS ist ein zentrales Backend-Pattern in MyMusic. Es handelt sich um eine Eigenentwicklung, nicht um MediatR. Die konkrete Umsetzung ist in [[cqrs-framework]] dokumentiert.
 
 ## Strukturkonvention
 
-Commands liegen unter `commands/`, Queries unter `queries/` (Quelle: Architektur.md).
+Commands liegen unter `commands/`, Queries unter `queries/`.
 
 ## Prinzip
 

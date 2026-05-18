@@ -19,7 +19,7 @@ Domain/
 
 ## Entitäten (Aggregate)
 
-Alle Entitäten folgen diesen Kernregeln (Quelle: Domain Regeln.md):
+Alle Entitäten folgen diesen Kernregeln:
 
 - Alle Properties: `private set` oder `private init` — kein direktes Setzen von außen.
 - Konstruktor: `internal` — kein `new Entity()` von außen erlaubt.
@@ -31,7 +31,7 @@ Damit ist es strukturell unmöglich, eine Entität in einem ungültigen Zustand 
 
 ## Value Objects
 
-Value Objects ergänzen Entitäten um wertebasierte Konzepte ohne eigene Identität (Quelle: Domain Regeln.md):
+Value Objects ergänzen Entitäten um wertebasierte Konzepte ohne eigene Identität:
 
 - Als `record`-Typ implementiert (eingebaute Wertegleichheit über alle Properties).
 - Konstruktor `private` — Einstieg ausschließlich über `Create()` → Builder.

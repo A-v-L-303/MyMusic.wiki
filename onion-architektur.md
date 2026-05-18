@@ -7,7 +7,7 @@
 
 ## Verwendung in MyMusic
 
-Das Backend von MyMusic ist nach Onion-Architektur aufgebaut (Quelle: Architektur.md). Die konkrete Ausgestaltung in vier Layer ist in [[architektur-übersicht]] beschrieben:
+Das Backend von MyMusic ist nach Onion-Architektur aufgebaut. Die konkrete Ausgestaltung in vier Layer ist in [[architektur-übersicht]] beschrieben:
 
 - Core (Domain)
 - Application

@@ -7,7 +7,7 @@
 
 ## Verwendung in MyMusic
 
-Entity Framework wird im Infrastructure Layer als ORM eingesetzt (Quelle: Datenbank Änderung.md). Es bildet die Brücke zwischen den Domain-Entitäten und der [[postgresql]]-Datenbank. Die konkreten Repository-Implementierungen des [[repository-pattern]] nutzen Entity Framework für alle Persistenzoperationen.
+Entity Framework wird im Infrastructure Layer als ORM eingesetzt. Es bildet die Brücke zwischen den Domain-Entitäten und der [[postgresql]]-Datenbank. Die konkreten Repository-Implementierungen des [[repository-pattern]] nutzen Entity Framework für alle Persistenzoperationen.
 
 ## Bezug zu Konzepten
 

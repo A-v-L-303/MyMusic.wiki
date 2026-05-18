@@ -7,11 +7,11 @@
 
 ## Verwendung in MyMusic
 
-Keycloak 26.5 ist Teil des Tech Stacks (Quelle: Tech Stack Anwendung.md). Konkrete Konfiguration und Integration sind in den Quellen bisher nicht beschrieben. Prüfungsbedürftig.
+Keycloak 26.5 ist Teil des Tech Stacks. Konkrete Konfiguration und Integration sind in den Quellen bisher nicht beschrieben. Prüfungsbedürftig.
 
 ## Bezug zu CQRS
 
-Queries vom Typ `GetAll` nehmen immer eine `userId` (Quelle: CQRS Framework.md). Diese `userId` stammt typischerweise aus dem authentifizierten Kontext, der durch Keycloak bereitgestellt wird.
+Queries vom Typ `GetAll` nehmen immer eine `userId`. Diese `userId` stammt typischerweise aus dem authentifizierten Kontext, der durch Keycloak bereitgestellt wird.
 
 ## Verwandte Seiten
 

@@ -7,7 +7,7 @@
 
 ## Verwendung in MyMusic
 
-Swagger ist Teil des Tech Stacks (Quelle: Tech Stack Anwendung.md). Detaillierte Konfiguration (z.B. Versionierung, Security-Definitions für [[keycloak]]) ist in den Quellen bisher nicht beschrieben. Prüfungsbedürftig.
+Swagger ist Teil des Tech Stacks. Detaillierte Konfiguration (z.B. Versionierung, Security-Definitions für [[keycloak]]) ist in den Quellen bisher nicht beschrieben. Prüfungsbedürftig.
 
 ## Verwandte Seiten
 

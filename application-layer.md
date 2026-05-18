@@ -26,11 +26,11 @@ Application/Features/{Kategorie}/{Entität}/
     └── Builder/{Entität}ResponseBuilder.cs
 ```
 
-Jedes Feature ist vollständig in seinem Unterordner gekapselt. Kein Handler greift in den Ordner eines anderen Features (Quelle: Application Layer.md).
+Jedes Feature ist vollständig in seinem Unterordner gekapselt. Kein Handler greift in den Ordner eines anderen Features.
 
 ## Response Builder
 
-Der `ResponseBuilder` ist ein eigenständiger Service, der per Dependency Injection in den Handler injiziert wird (Quelle: Application Layer.md). Er übernimmt:
+Der `ResponseBuilder` ist ein eigenständiger Service, der per Dependency Injection in den Handler injiziert wird. Er übernimmt:
 
 - Mapping vom Domain-Objekt auf das Response-DTO.
 - Asynchrones Nachladen von Referenzen (z. B. Artist-Name per ID über `IRepository<T>`).
@@ -39,7 +39,7 @@ Damit bleibt der Handler selbst schlank — er delegiert das Mapping vollständi
 
 ## ExceptionManager
 
-Der `ExceptionManager` zentralisiert alle Exception-Instanzen und wird in jeden Handler injiziert (Quelle: Application Layer.md):
+Der `ExceptionManager` zentralisiert alle Exception-Instanzen und wird in jeden Handler injiziert:
 
 ```csharp
 if (entity is null) throw _exception.ArtistNotFound(id, "Artist");
@@ -50,7 +50,7 @@ Kein Handler erzeugt Exceptions direkt — alle laufen über den Manager. Das ve
 
 ## Checkliste neues Feature
 
-Bei jedem neuen Feature sind diese Schritte in dieser Reihenfolge auszuführen (Quelle: Application Layer.md):
+Bei jedem neuen Feature sind diese Schritte in dieser Reihenfolge auszuführen:
 
 1. Command-Klassen anlegen (Create, Update, Delete)
 2. Query-Klassen anlegen (GetAll, GetById, optional GetEntityById)

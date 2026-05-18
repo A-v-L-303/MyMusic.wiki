@@ -7,7 +7,7 @@
 
 ## Grundsatz
 
-Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflection aus dem DI-Container auf (Quelle: CQRS Framework.md).
+Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflection aus dem DI-Container auf.
 
 ## Interfaces
 
@@ -15,7 +15,7 @@ Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflec
 - Query implementiert `IQuery<TResponse>`
 - Handler implementiert `ICommandHandler<TCommand, TResponse>` bzw. `IQueryHandler<TQuery, TResponse>`
 
-(Quelle: CQRS Framework.md)
+
 
 ## Commands
 
@@ -23,7 +23,7 @@ Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflec
 - Verschachtelte Feature-Request-Objekte als `record`
 - Delete-Commands: nur Konstruktor mit ID, kein Setter
 
-(Quelle: CQRS Framework.md)
+
 
 ## Queries
 
@@ -32,7 +32,7 @@ Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflec
 - `GetById`-Query nimmt immer die Entitäts-ID
 - Rückgabetyp `GetAll`: `IEnumerable<T>` (nicht `List<T>`)
 
-(Quelle: CQRS Framework.md)
+
 
 ## Handler
 
@@ -49,7 +49,7 @@ Reihenfolge im Handler:
 3. Persistieren
 4. Response-DTO aufbauen
 
-Ein Handler kann mehrere Query-Interfaces implementieren (Quelle: CQRS Framework.md).
+Ein Handler kann mehrere Query-Interfaces implementieren.
 
 ## Verwandte Seiten
 

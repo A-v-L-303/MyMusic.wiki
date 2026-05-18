@@ -7,7 +7,7 @@
 
 ## Verwendung in MyMusic
 
-Tailwind CSS wird im Frontend-Layer für das Styling der [[angular]]-Anwendung eingesetzt (Quelle: Änderung Tech-Stack.md). Es ersetzt klassisches komponentenbasiertes CSS durch direkt im Template verwendete Utility-Klassen.
+Tailwind CSS wird im Frontend-Layer für das Styling der [[angular]]-Anwendung eingesetzt. Es ersetzt klassisches komponentenbasiertes CSS durch direkt im Template verwendete Utility-Klassen.
 
 ## Verwandte Seiten
 

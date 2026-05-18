@@ -7,7 +7,7 @@
 
 ## Verwendung in MyMusic
 
-xUnit ist Teil des Tech Stacks (Quelle: Tech Stack Anwendung.md). Konkrete Teststruktur, Naming Conventions oder Coverage-Ziele sind in den Quellen bisher nicht beschrieben. Prüfungsbedürftig.
+xUnit ist Teil des Tech Stacks. Konkrete Teststruktur, Naming Conventions oder Coverage-Ziele sind in den Quellen bisher nicht beschrieben. Prüfungsbedürftig.
 
 ## Bezug zur Testplanung
 

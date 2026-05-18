@@ -7,11 +7,11 @@
 
 ## Beschreibung
 
-Ein Record ist eine Schallplatte oder eine CD aus der privaten Sammlung (Quelle: Projektziel.md).
+Ein Record ist eine Schallplatte oder eine CD aus der privaten Sammlung.
 
 ## Operationen
 
-Im Reiter Record sind möglich (Quelle: Ziele festlegen.md):
+Im Reiter Record sind möglich:
 
 - Hinzufügen
 - Entfernen
@@ -20,7 +20,7 @@ Im Reiter Record sind möglich (Quelle: Ziele festlegen.md):
 
 ## Attribute
 
-Aus dem ER-Modell (Quelle: ER-Modell MyMusic.png):
+Aus dem ER-Modell:
 
 | Feld | Beschreibung |
 |---|---|
