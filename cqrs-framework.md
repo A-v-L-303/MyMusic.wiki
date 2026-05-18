@@ -1,13 +1,14 @@
 # CQRS-Framework
 
 **Zusammenfassung**: Eigenimplementierung von CQRS in MyMusic ohne MediatR. Der Mediator löst Handler per Reflection aus dem DI-Container auf. Definiert Konventionen für Interfaces, Commands, Queries und Handler.
+**Quellen**: CQRS Framework.md
 **Zuletzt aktualisiert**: 2026-05-16
 
 ---
 
 ## Grundsatz
 
-Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflection aus dem DI-Container auf.
+Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflection aus dem DI-Container auf (Quelle: CQRS Framework.md).
 
 ## Interfaces
 
@@ -15,7 +16,7 @@ Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflec
 - Query implementiert `IQuery<TResponse>`
 - Handler implementiert `ICommandHandler<TCommand, TResponse>` bzw. `IQueryHandler<TQuery, TResponse>`
 
-
+(Quelle: CQRS Framework.md)
 
 ## Commands
 
@@ -23,7 +24,7 @@ Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflec
 - Verschachtelte Feature-Request-Objekte als `record`
 - Delete-Commands: nur Konstruktor mit ID, kein Setter
 
-
+(Quelle: CQRS Framework.md)
 
 ## Queries
 
@@ -32,7 +33,7 @@ Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflec
 - `GetById`-Query nimmt immer die Entitäts-ID
 - Rückgabetyp `GetAll`: `IEnumerable<T>` (nicht `List<T>`)
 
-
+(Quelle: CQRS Framework.md)
 
 ## Handler
 
@@ -49,7 +50,7 @@ Reihenfolge im Handler:
 3. Persistieren
 4. Response-DTO aufbauen
 
-Ein Handler kann mehrere Query-Interfaces implementieren.
+Ein Handler kann mehrere Query-Interfaces implementieren (Quelle: CQRS Framework.md).
 
 ## Verwandte Seiten
 

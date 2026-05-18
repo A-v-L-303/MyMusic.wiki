@@ -1,6 +1,7 @@
 # Genre
 
 **Zusammenfassung**: Entität für Musikgenres in MyMusic. Wird auf Track-Ebene referenziert.
+**Quellen**: ER-Modell MyMusic.png
 **Zuletzt aktualisiert**: 2026-05-18 (2)
 
 ---

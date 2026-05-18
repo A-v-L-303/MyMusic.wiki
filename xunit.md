@@ -1,13 +1,14 @@
 # xUnit
 
 **Zusammenfassung**: Test-Framework für .NET. In MyMusic als Test-Stack vorgesehen.
+**Quellen**: Tech Stack Anwendung.md
 **Zuletzt aktualisiert**: 2026-05-16
 
 ---
 
 ## Verwendung in MyMusic
 
-xUnit ist Teil des Tech Stacks. Konkrete Teststruktur, Naming Conventions oder Coverage-Ziele sind in den Quellen bisher nicht beschrieben. Prüfungsbedürftig.
+xUnit ist Teil des Tech Stacks (Quelle: Tech Stack Anwendung.md). Konkrete Teststruktur, Naming Conventions oder Coverage-Ziele sind in den Quellen bisher nicht beschrieben. Prüfungsbedürftig.
 
 ## Bezug zur Testplanung
 

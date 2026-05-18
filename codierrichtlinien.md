@@ -1,6 +1,7 @@
 # Codierrichtlinien
 
 **Zusammenfassung**: Verbindliche Namenskonventionen, Strukturregeln und Verbote für Backend (.NET/C#) und Frontend (Angular).
+**Quellen**: `raw/Codierrichtlinien.md`
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---

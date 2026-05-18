@@ -1,6 +1,7 @@
 # Wiki-Index
 
 **Zusammenfassung**: Inhaltsverzeichnis für das gesamte MyMusic-Wiki. Listet alle Wiki-Seiten mit einzeiliger Beschreibung, gegliedert nach Themenbereich.
+**Quellen**: -
 **Zuletzt aktualisiert**: 2026-05-18 (3)
 
 ---

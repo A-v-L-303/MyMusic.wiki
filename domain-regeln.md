@@ -1,6 +1,7 @@
 # Domain Regeln
 
 **Zusammenfassung**: Verbindliche Coding-Regeln für alle Entitäten und Value Objects im Domain Layer von MyMusic.
+**Quellen**: Domain Regeln.md
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---
@@ -19,7 +20,7 @@ Domain/
 
 ## Entitäten (Aggregate)
 
-Alle Entitäten folgen diesen Kernregeln:
+Alle Entitäten folgen diesen Kernregeln (Quelle: Domain Regeln.md):
 
 - Alle Properties: `private set` oder `private init` — kein direktes Setzen von außen.
 - Konstruktor: `internal` — kein `new Entity()` von außen erlaubt.
@@ -31,7 +32,7 @@ Damit ist es strukturell unmöglich, eine Entität in einem ungültigen Zustand 
 
 ## Value Objects
 
-Value Objects ergänzen Entitäten um wertebasierte Konzepte ohne eigene Identität:
+Value Objects ergänzen Entitäten um wertebasierte Konzepte ohne eigene Identität (Quelle: Domain Regeln.md):
 
 - Als `record`-Typ implementiert (eingebaute Wertegleichheit über alle Properties).
 - Konstruktor `private` — Einstieg ausschließlich über `Create()` → Builder.

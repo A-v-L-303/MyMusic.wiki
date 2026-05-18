@@ -1,13 +1,14 @@
 # Tech-Stack Anwendung
 
 **Zusammenfassung**: Technische Komponenten der Anwendung MyMusic. Backend auf C# 10 / .NET 10 mit ASP.NET Core, Frontend mit Angular 21 und Tailwind CSS, Persistenz in PostgreSQL mit Entity Framework, Authentifizierung über Keycloak, Orchestrierung mit .NET Aspire und Docker.
+**Quellen**: Tech Stack Anwendung.md, Änderung Tech-Stack.md, Datenbank Änderung.md
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---
 
 ## Komponenten
 
-Folgende Technologien werden in der Anwendung eingesetzt:
+Folgende Technologien werden in der Anwendung eingesetzt (Quelle: Tech Stack Anwendung.md):
 
 - C# 10 / .NET 10
 - [[postgresql]] mit [[entity-framework]]
