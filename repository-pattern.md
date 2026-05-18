@@ -1,7 +1,6 @@
 # Repository-Pattern
 
 **Zusammenfassung**: Datenzugriffsabstraktion zwischen Domain und Persistenz. In MyMusic als generisches Repository implementiert und direkt per `IRepository<T>` in den CQRS-Handlern injiziert.
-**Quellen**: Architektur.md, CQRS Framework.md, Datenbank Änderung.md
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---

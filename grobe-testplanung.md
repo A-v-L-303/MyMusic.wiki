@@ -1,7 +1,6 @@
 # Grobe Testplanung
 
 **Zusammenfassung**: Sechs übergeordnete Prüfkriterien für die Abnahme der Anwendung MyMusic, fokussiert auf Filter, Buttons, Datenanzeige, Aktualisierung, Vollständigkeit und Hyperlinks.
-**Quellen**: Grobe Testplanung.md
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---

@@ -1,7 +1,6 @@
 # Angular
 
 **Zusammenfassung**: Frontend-Framework von Google. In MyMusic in Version 21 als Client-Anwendung im Frontend-Layer.
-**Quellen**: Tech Stack Anwendung.md, Architektur.md, Änderung Tech-Stack.md
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---

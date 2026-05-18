@@ -1,7 +1,6 @@
 # .NET Aspire
 
 **Zusammenfassung**: Microsoft-Stack für die Orchestrierung verteilter .NET-Anwendungen mit Service-Discovery, Telemetrie und Konfiguration. In MyMusic in Version 13 vorgesehen.
-**Quellen**: Tech Stack Anwendung.md
 **Zuletzt aktualisiert**: 2026-05-16
 
 ---

@@ -1,7 +1,6 @@
 # CQRS-Framework
 
 **Zusammenfassung**: Eigenimplementierung von CQRS in MyMusic ohne MediatR. Der Mediator löst Handler per Reflection aus dem DI-Container auf. Definiert Konventionen für Interfaces, Commands, Queries und Handler.
-**Quellen**: CQRS Framework.md
 **Zuletzt aktualisiert**: 2026-05-16
 
 ---

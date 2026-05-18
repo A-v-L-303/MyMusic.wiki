@@ -1,7 +1,6 @@
 # Ziele
 
 **Zusammenfassung**: Konkrete Funktionsanforderungen an die Webanwendung MyMusic, gegliedert nach den Reitern Record, Artist und Label.
-**Quellen**: Ziele festlegen.md
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---

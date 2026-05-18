@@ -1,7 +1,6 @@
 # Ist-Analyse
 
 **Zusammenfassung**: Aktueller Zustand der Sammlungsverwaltung - keine digitale Erfassung, keine effektive Suche, hoher Zeitaufwand.
-**Quellen**: Ist-Analyse.md
 **Zuletzt aktualisiert**: 2026-05-16
 
 ---
