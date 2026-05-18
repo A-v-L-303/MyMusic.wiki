@@ -8,7 +8,7 @@
 
 ## Verwendung in MyMusic
 
-Serilog und Seq sind Teil des Tech Stacks (Quelle: Tech Stack Anwendung.md). Konkrete Sink- und Sink-Konfiguration ist in den Quellen bisher nicht beschrieben. Prüfungsbedürftig.
+Serilog und Seq sind Teil des Tech Stacks. Konkrete Sink- und Sink-Konfiguration ist in den Quellen bisher nicht beschrieben. Prüfungsbedürftig.
 
 ## Verwandte Seiten
 

@@ -11,7 +11,6 @@
 - Obsidian
 - Claude Cowork
 
-(Quelle: Tech Stack.md)
 
 ## Implementierung
 
@@ -20,7 +19,6 @@
 - Claude Code
 - Docker
 
-(Quelle: Tech Stack.md)
 
 ## Verwandte Seiten
 

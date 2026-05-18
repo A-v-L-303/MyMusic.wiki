@@ -8,7 +8,7 @@
 
 ## Backend-Architektur
 
-Das Backend basiert auf den folgenden Bausteinen (Quelle: Architektur.md):
+Das Backend basiert auf den folgenden Bausteinen:
 
 - [[onion-architektur]]
 - [[domain-driven-design]]
@@ -19,27 +19,27 @@ Das Backend basiert auf den folgenden Bausteinen (Quelle: Architektur.md):
 
 ### Core (Domain) Layer
 
-Enthält Entities, Value Objects, Aggregates und Domain Events (Quelle: Architektur.md).
+Enthält Entities, Value Objects, Aggregates und Domain Events.
 
 ### Application Layer
 
-Use-Case-Interfaces (Command und Query) und Services (Quelle: Architektur.md).
+Use-Case-Interfaces (Command und Query) und Services.
 
 ### Infrastructure Layer
 
-Datenzugriff via [[postgresql]] und [[entity-framework]] (Quelle: Datenbank Änderung.md).
+Datenzugriff via [[postgresql]] und [[entity-framework]].
 
 ### API Layer
 
-Web APIs im Stil von [[minimal-api]] (Quelle: Architektur.md).
+Web APIs im Stil von [[minimal-api]].
 
 ### Frontend
 
-[[angular]]-Client (Version 21) (Quelle: Architektur.md).
+[[angular]]-Client (Version 21).
 
 ## Cross-Cutting Concerns
 
-[[cqrs]]: Commands liegen unter `commands/`, Queries unter `queries/` (Quelle: Architektur.md).
+[[cqrs]]: Commands liegen unter `commands/`, Queries unter `queries/`.
 
 ## Verwandte Seiten
 

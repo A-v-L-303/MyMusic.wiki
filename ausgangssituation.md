@@ -8,15 +8,15 @@
 
 ## Kontext
 
-Der Eigentümer hat über die Zeit eine umfangreiche Sammlung an Schallplatten zusammengetragen. Durch die Größe der Sammlung ist eine gezielte Suche nach bestimmten Musiktiteln, Künstlern oder weiteren Kriterien teils sehr zeitaufwendig, weil die einzelnen Platten physisch durchsucht werden müssen (Quelle: Ausgangssituation.md).
+Der Eigentümer hat über die Zeit eine umfangreiche Sammlung an Schallplatten zusammengetragen. Durch die Größe der Sammlung ist eine gezielte Suche nach bestimmten Musiktiteln, Künstlern oder weiteren Kriterien teils sehr zeitaufwendig, weil die einzelnen Platten physisch durchsucht werden müssen.
 
 ## Bewerbungskontext
 
-Parallel besteht eine Bewerbungssituation als Fachinformatiker für Anwendungsentwicklung. Das Projekt bietet die Gelegenheit, fachliche Fähigkeiten als Softwareentwickler nachzuweisen (Quelle: Ausgangssituation.md).
+Parallel besteht eine Bewerbungssituation als Fachinformatiker für Anwendungsentwicklung. Das Projekt bietet die Gelegenheit, fachliche Fähigkeiten als Softwareentwickler nachzuweisen.
 
 ## Lerncharakter
 
-Die im Projekt angewandte Architektur und die verwendeten Designpattern dienen ausdrücklich auch zu Lernzwecken. Daher ist ein gewisses Mass an Overengineering bewusst vorhanden (Quelle: Ausgangssituation.md).
+Die im Projekt angewandte Architektur und die verwendeten Designpattern dienen ausdrücklich auch zu Lernzwecken. Daher ist ein gewisses Mass an Overengineering bewusst vorhanden.
 
 ## Verwandte Seiten
 

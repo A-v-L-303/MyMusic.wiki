@@ -8,7 +8,7 @@
 
 ## Befund
 
-Aktuell werden weder Schallplatten noch CDs digital erfasst. Eine effektive Durchsuchung der Schallplattensammlung ist nicht möglich. Durchsuchen oder Sortieren ist sehr zeitaufwendig (Quelle: Ist-Analyse.md).
+Aktuell werden weder Schallplatten noch CDs digital erfasst. Eine effektive Durchsuchung der Schallplattensammlung ist nicht möglich. Durchsuchen oder Sortieren ist sehr zeitaufwendig.
 
 ## Konsequenz für das Projekt
 

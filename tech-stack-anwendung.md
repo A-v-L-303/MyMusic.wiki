@@ -8,7 +8,7 @@
 
 ## Komponenten
 
-Folgende Technologien werden in der Anwendung eingesetzt (Quelle: Tech Stack Anwendung.md):
+Folgende Technologien werden in der Anwendung eingesetzt:
 
 - C# 10 / .NET 10
 - [[postgresql]] mit [[entity-framework]]

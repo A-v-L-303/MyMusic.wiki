@@ -8,7 +8,7 @@
 
 ## Verwendung in MyMusic
 
-MyMusic setzt Domain Driven Design im Backend ein (Quelle: Architektur.md). Im Core Layer existieren laut Quelle die Bausteine:
+MyMusic setzt Domain Driven Design im Backend ein. Im Core Layer existieren laut Quelle die Bausteine:
 
 - Entities
 - Value Objects

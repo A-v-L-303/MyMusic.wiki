@@ -8,11 +8,11 @@
 
 ## Primäres Ziel
 
-MyMusic dient der Organisation und Verwaltung der privaten Schallplatten- und CD-Sammlung. Tonträger im Format Schallplatte oder CD können hinzugefügt oder gelöscht werden. Dadurch soll ein einfaches und schnelles Durchsuchen sowie Sortieren ermöglicht werden, zum Beispiel nach Artist oder Label (Quelle: Projektziel.md).
+MyMusic dient der Organisation und Verwaltung der privaten Schallplatten- und CD-Sammlung. Tonträger im Format Schallplatte oder CD können hinzugefügt oder gelöscht werden. Dadurch soll ein einfaches und schnelles Durchsuchen sowie Sortieren ermöglicht werden, zum Beispiel nach Artist oder Label.
 
 ## Sekundäres Ziel
 
-Das GitHub Repository dient als Referenz und Demonstration der Fachkenntnisse und Fähigkeiten im Bewerbungskontext (Quelle: Projektziel.md).
+Das GitHub Repository dient als Referenz und Demonstration der Fachkenntnisse und Fähigkeiten im Bewerbungskontext.
 
 ## Hinweis zum Scope
 

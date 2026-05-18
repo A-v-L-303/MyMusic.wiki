@@ -8,7 +8,7 @@
 
 ## Verwendung in MyMusic
 
-Der Client ist eine Angular-21-Anwendung (Quelle: Architektur.md, Tech Stack Anwendung.md). Sie konsumiert die Backend-Endpunkte direkt. Für das Styling wird [[tailwind-css]] eingesetzt (Quelle: Änderung Tech-Stack.md).
+Der Client ist eine Angular-21-Anwendung. Sie konsumiert die Backend-Endpunkte direkt. Für das Styling wird [[tailwind-css]] eingesetzt.
 
 ## Funktionsumfang
 

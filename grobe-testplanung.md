@@ -15,7 +15,6 @@
 5. Sind alle relevanten Informationen vorhanden?
 6. Funktionieren alle Hyperlinks wie gewünscht?
 
-(Quelle: Grobe Testplanung.md)
 
 ## Bezug zu den Zielen
 

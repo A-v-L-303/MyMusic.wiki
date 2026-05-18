@@ -8,7 +8,7 @@
 
 ## Operationen
 
-Im Reiter Artist sind möglich (Quelle: Ziele festlegen.md):
+Im Reiter Artist sind möglich:
 
 - Hinzufügen
 - Entfernen
@@ -17,7 +17,7 @@ Im Reiter Artist sind möglich (Quelle: Ziele festlegen.md):
 
 ## Attribute
 
-Aus dem ER-Modell (Quelle: ER-Modell MyMusic.png):
+Aus dem ER-Modell:
 
 | Feld | Beschreibung |
 |---|---|

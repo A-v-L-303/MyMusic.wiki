@@ -8,9 +8,9 @@
 
 ## Verwendung in MyMusic
 
-Das Backend nutzt ein generisches Repository (Quelle: Architektur.md). In jedem CQRS-Handler wird `IRepository<T>` direkt per Dependency Injection für den Datenzugriff verwendet.
+Das Backend nutzt ein generisches Repository. In jedem CQRS-Handler wird `IRepository<T>` direkt per Dependency Injection für den Datenzugriff verwendet.
 
-Konkrete Implementierungen liegen im Infrastructure Layer und basieren auf [[postgresql]] über [[entity-framework]] (Quelle: Datenbank Änderung.md).
+Konkrete Implementierungen liegen im Infrastructure Layer und basieren auf [[postgresql]] über [[entity-framework]].
 
 ## Zweck
 

@@ -8,7 +8,7 @@
 
 ## Verwendung in MyMusic
 
-.NET Aspire 13 ist Teil des Tech Stacks (Quelle: Tech Stack Anwendung.md). Konkrete Aspire-Konfiguration ist in den Quellen bisher nicht beschrieben. Prüfungsbedürftig.
+.NET Aspire 13 ist Teil des Tech Stacks. Konkrete Aspire-Konfiguration ist in den Quellen bisher nicht beschrieben. Prüfungsbedürftig.
 
 ## Verwandte Seiten
 
