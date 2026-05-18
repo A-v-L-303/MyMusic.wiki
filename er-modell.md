@@ -5,7 +5,7 @@
 
 ---
 
-![[ER-Modell MyMusic.png]]
+![ER-Modell MyMusic](ER-Modell-MyMusic.png)
 
 ## Entitäten und Felder
 
