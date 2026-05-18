@@ -1,7 +1,6 @@
 # Domain Regeln
 
 **Zusammenfassung**: Verbindliche Coding-Regeln für alle Entitäten und Value Objects im Domain Layer von MyMusic.
-**Quellen**: Domain Regeln.md
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---

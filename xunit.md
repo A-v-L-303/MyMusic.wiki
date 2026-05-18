@@ -1,7 +1,6 @@
 # xUnit
 
 **Zusammenfassung**: Test-Framework für .NET. In MyMusic als Test-Stack vorgesehen.
-**Quellen**: Tech Stack Anwendung.md
 **Zuletzt aktualisiert**: 2026-05-16
 
 ---

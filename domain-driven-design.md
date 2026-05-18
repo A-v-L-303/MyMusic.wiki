@@ -1,7 +1,6 @@
 # Domain-Driven-Design
 
 **Zusammenfassung**: Entwurfsansatz, der die fachliche Domäne ins Zentrum der Software stellt. In MyMusic Grundlage für den Core Layer mit Entities, Value Objects, Aggregates und Domain Events.
-**Quellen**: Architektur.md
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---

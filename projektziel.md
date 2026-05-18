@@ -1,7 +1,6 @@
 # Projektziel
 
 **Zusammenfassung**: Ziel von MyMusic ist die Organisation und Verwaltung der privaten Schallplatten- und CD-Sammlung als Webanwendung, sekundär als Referenz im Bewerbungskontext.
-**Quellen**: Projektziel.md
 **Zuletzt aktualisiert**: 2026-05-16
 
 ---

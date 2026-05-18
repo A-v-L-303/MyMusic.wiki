@@ -1,7 +1,6 @@
 # Entity Framework
 
 **Zusammenfassung**: ORM (Object-Relational Mapper) für .NET, eingesetzt in MyMusic für den Datenzugriff auf [[postgresql]].
-**Quellen**: Datenbank Änderung.md
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---

@@ -1,7 +1,6 @@
 # Architektur-Übersicht
 
 **Zusammenfassung**: Gesamtarchitektur von MyMusic auf Basis von Onion Architektur, Domain Driven Design, eigenem CQRS und generischem Repository, gegliedert in Core-, Application-, Infrastructure- und API-Layer plus Angular-Frontend.
-**Quellen**: Architektur.md
 **Zuletzt aktualisiert**: 2026-05-17
 
 ---
