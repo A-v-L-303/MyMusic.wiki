@@ -1,7 +1,8 @@
 # Record Track
 
 **Zusammenfassung**: Entität für einzelne Tracks eines Records. Erlaubt trackgenaue Zuordnung von Artist und Genre.
-**Zuletzt aktualisiert**: 2026-05-18 (3)
+**Quellen**: ER-Modell MyMusic.png, features.md
+**Zuletzt aktualisiert**: 2026-05-18 (4)
 
 ---
 
@@ -22,6 +23,10 @@ Ein Record Track repräsentiert einen einzelnen Titel auf einem [[record]]. Die 
 | track_number | Position des Tracks auf der Seite |
 | information | Freitextfeld für weitere Angaben |
 | user_id | Keycloak-Benutzer-ID (keine eigene User-Tabelle, Wert aus [[keycloak]]) |
+
+## UI-Anforderungen
+
+Track-Verwaltung ist kein eigener Reiter, sondern eine Unteransicht der Record-Detailansicht. Funktionen: hinzufügen, bearbeiten, entfernen.
 
 ## Beziehungen
 

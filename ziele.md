@@ -1,6 +1,7 @@
 # Ziele
 
-**Zusammenfassung**: Konkrete Funktionsanforderungen an die Webanwendung MyMusic, gegliedert nach den Reitern Record, Artist und Label.
+**Zusammenfassung**: Vollständige Funktionsanforderungen an die Webanwendung MyMusic, gegliedert nach Reiter und Priorität.
+**Quellen**: Ziele festlegen.md, features.md
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---
@@ -11,30 +12,80 @@ Es existiert eine Webanwendung zur Verwaltung einer Schallplatten- und CD-Sammlu
 
 ## Reiter Record
 
-- Hinzufügen und Entfernen von Records (Schallplatten oder CDs) ist möglich.
-- Alle Records werden in einer Card angezeigt.
-- Filterung nach Name, Artist, Label, Erscheinungsjahr und Land ist möglich.
-
+- Alle Records werden als Cards angezeigt.
+- Einen Record hinzufügen, bearbeiten und entfernen.
+- Album-Cover beim Hinzufügen und Bearbeiten hochladen; Vorschau wird angezeigt.
+- Filterung nach Name, Artist, Label, Erscheinungsjahr und Land.
+- Sortierung nach Name, Erscheinungsjahr und Format.
+- Paginierung der Card-Ansicht.
+- Record-Detailansicht mit Track-Liste (Unteransicht, kein eigener Reiter).
 
 Siehe [[record]] für die Entität.
 
 ## Reiter Artist
 
-- Hinzufügen und Entfernen von Artists ist möglich.
-- Filterung nach Name und Label ist möglich.
 - Alle Artists werden in einer Tabelle angezeigt.
-
+- Einen Artist hinzufügen, bearbeiten und entfernen.
+- Filterung nach Name und Label.
+- Sortierung nach Name.
+- Paginierung der Tabellenansicht.
 
 Siehe [[artist]] für die Entität.
 
 ## Reiter Label
 
-- Hinzufügen und Entfernen von Musiklabels ist möglich.
-- Filterung nach Name und Land ist möglich.
 - Alle Labels werden in einer Tabelle angezeigt.
-
+- Ein Label hinzufügen, bearbeiten und entfernen.
+- Filterung nach Name und Land.
+- Sortierung nach Name.
+- Paginierung der Tabellenansicht.
 
 Siehe [[label]] für die Entität.
+
+## Reiter Genre
+
+- Alle Genres werden in einer Tabelle angezeigt.
+- Ein Genre hinzufügen, bearbeiten und entfernen.
+- Filterung nach Name.
+
+Siehe [[genre]] für die Entität.
+
+## Track-Verwaltung (Unteransicht von Record)
+
+- Tracks eines Records werden in der Record-Detailansicht aufgelistet.
+- Einen Track hinzufügen, bearbeiten und entfernen.
+- Kein eigenständiger Reiter.
+
+Siehe [[record-track]] für die Entität.
+
+## Dashboard / Statistik-Seite
+
+- Gesamtanzahl Records, aufgeteilt nach Format (LP, CD, Maxi-Single usw.).
+- Anzahl Artists, Labels, Genres.
+- Top Artists nach Anzahl Records.
+- Top Labels nach Anzahl Records.
+- Verteilung der Records nach Erscheinungsjahr als Balkendiagramm.
+
+## Volltext-Suche
+
+- Globale Suche über alle Reiter hinweg.
+- Suchergebnis zeigt passende Records, Artists und Labels in einer kombinierten Ansicht.
+
+## Optional
+
+### Discogs-API-Integration
+
+Beim Hinzufügen eines Records kann über die Discogs-API nach Metadaten gesucht werden (Album-Name, Erscheinungsjahr, Label, Cover). Treffer werden als Vorausfüllung übernommen, bleiben manuell editierbar.
+
+### CSV-Export
+
+Die gesamte Sammlung (Records, Artists, Labels) kann als CSV-Datei exportiert werden. Kein Import geplant.
+
+## Offen / Zurückgestellt
+
+### Zustandsbewertung
+
+Bewertung des physischen Zustands eines Tonträgers (z.B. Mint, VG+, VG). Erfordert Erweiterung des Datenmodells. Wird zu einem späteren Zeitpunkt evaluiert.
 
 ## Verwandte Seiten
 
@@ -44,3 +95,5 @@ Siehe [[label]] für die Entität.
 - [[record]]
 - [[artist]]
 - [[label]]
+- [[genre]]
+- [[record-track]]

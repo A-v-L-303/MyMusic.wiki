@@ -1,7 +1,8 @@
 # Genre
 
 **Zusammenfassung**: Entität für Musikgenres in MyMusic. Wird auf Track-Ebene referenziert.
-**Zuletzt aktualisiert**: 2026-05-18 (2)
+**Quellen**: ER-Modell MyMusic.png, features.md
+**Zuletzt aktualisiert**: 2026-05-18 (3)
 
 ---
 
@@ -16,6 +17,10 @@ Genre ist eine eigenständige Entität und wird nicht als Freitext auf dem Track
 | id | Primärschlüssel |
 | genre | Name des Genres |
 | user_id | Keycloak-Benutzer-ID (keine eigene User-Tabelle, Wert aus [[keycloak]]) |
+
+## UI-Anforderungen
+
+Genre hat einen eigenen Reiter in der Anwendung: Tabellenansicht, hinzufügen, bearbeiten, entfernen, Filterung nach Name.
 
 ## Beziehungen
 
