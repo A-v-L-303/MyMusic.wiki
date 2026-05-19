@@ -43,6 +43,10 @@
 - [[xunit]] - Test-Framework für .NET.
 - [[swagger]] - OpenAPI-Spezifikation und UI für die Endpunkte.
 
+## Sicherheit
+
+- [[sicherheitskonzept]] - Status-Übersicht aller sicherheitsrelevanten Themen: Authentifizierung, Autorisierung, CORS, TLS, Secret Management u.a.
+
 ## Test
 
 - [[grobe-testplanung]] - Sechs übergeordnete Prüfkriterien.
