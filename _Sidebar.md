@@ -36,7 +36,6 @@
 
 ## Domain
 
-- [[domain-regeln]]
 - [[record]]
 - [[record-track]]
 - [[artist]]
@@ -61,3 +60,4 @@
 ## Entwicklung
 
 - [[codierrichtlinien]]
+- [[domain-regeln]]

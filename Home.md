@@ -41,7 +41,6 @@
 
 ## Domain
 
-- [[domain-regeln]] - Verbindliche Coding-Regeln für Entitäten und Value Objects.
 - [[record]] - Schallplatten und CDs.
 - [[record-track]] - Einzelne Tracks eines Records.
 - [[artist]] - Künstler.
@@ -66,3 +65,4 @@
 ## Entwicklung
 
 - [[codierrichtlinien]] - Namenskonventionen, Strukturregeln und Verbote für Backend und Frontend.
+- [[domain-regeln]] - Verbindliche Coding-Regeln für Entitäten und Value Objects.
