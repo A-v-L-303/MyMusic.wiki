@@ -1,13 +1,17 @@
 # Ausgangssituation
 
 **Zusammenfassung**: Ausgangslage für das Projekt MyMusic - umfangreiche physische Schallplattensammlung mit ineffizienter Suche, gleichzeitig Bewerbungskontext als Fachinformatiker für Anwendungsentwicklung.
-**Zuletzt aktualisiert**: 2026-05-16
+**Zuletzt aktualisiert**: 2026-05-19
 
 ---
 
 ## Kontext
 
 Der Eigentümer hat über die Zeit eine umfangreiche Sammlung an Schallplatten zusammengetragen. Durch die Größe der Sammlung ist eine gezielte Suche nach bestimmten Musiktiteln, Künstlern oder weiteren Kriterien teils sehr zeitaufwendig, weil die einzelnen Platten physisch durchsucht werden müssen.
+
+## Multi-User-Anwendung
+
+Obwohl die Idee zu MyMusic aus einem persönlichen Bedarf entstanden ist, handelt es sich ausdrücklich nicht um eine lokale Single-User-Anwendung. MyMusic ist eine vollwertige Webanwendung mit Benutzerverwaltung und Authentifizierung (Keycloak). Jeder registrierte Benutzer verwaltet seine eigene Sammlung. Die persönliche Motivation des Eigentümers ist der Ursprung des Projekts — nicht die Zielgruppe der Anwendung.
 
 ## Bewerbungskontext
 
