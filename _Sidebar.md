@@ -15,6 +15,10 @@
 - [[repository-pattern]]
 - [[application-layer]]
 - [[design-patterns]]
+- [[aspire-orchestrierung]]
+
+## Entwicklung
+
 - [[codierrichtlinien]]
 
 ## Tech-Stack

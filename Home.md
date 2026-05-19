@@ -1,7 +1,7 @@
 # Wiki-Index
 
 **Zusammenfassung**: Inhaltsverzeichnis für das gesamte MyMusic-Wiki. Listet alle Wiki-Seiten mit einzeiliger Beschreibung, gegliedert nach Themenbereich.
-**Zuletzt aktualisiert**: 2026-05-18 (3)
+**Zuletzt aktualisiert**: 2026-05-19
 
 ---
 
@@ -22,6 +22,10 @@
 - [[repository-pattern]] - Generisches Repository für Datenzugriff.
 - [[application-layer]] - Verzeichnisstruktur, ResponseBuilder, ExceptionManager und Feature-Checkliste.
 - [[design-patterns]] - Überblick aller eingesetzten Design Patterns.
+- [[aspire-orchestrierung]] - Konkrete Planung: Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
+
+## Entwicklung
+
 - [[codierrichtlinien]] - Namenskonventionen, Strukturregeln und Verbote für Backend und Frontend.
 
 ## Tech-Stack
