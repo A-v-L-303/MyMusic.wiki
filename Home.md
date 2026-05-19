@@ -12,22 +12,6 @@
 - [[ist-analyse]] - Aktueller Zustand der Sammlungsverwaltung.
 - [[ziele]] - Konkrete Funktionsanforderungen je Reiter.
 
-## Architektur
-
-- [[architektur-übersicht]] - Gesamtarchitektur und Layer-Aufbau.
-- [[onion-architektur]] - Architekturmuster für das Backend.
-- [[domain-driven-design]] - Domain-zentrischer Entwurfsansatz.
-- [[cqrs]] - Command Query Responsibility Segregation.
-- [[cqrs-framework]] - Eigenimplementierung des CQRS ohne MediatR.
-- [[repository-pattern]] - Generisches Repository für Datenzugriff.
-- [[application-layer]] - Verzeichnisstruktur, ResponseBuilder, ExceptionManager und Feature-Checkliste.
-- [[design-patterns]] - Überblick aller eingesetzten Design Patterns.
-- [[aspire-orchestrierung]] - Konkrete Planung: Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
-
-## Entwicklung
-
-- [[codierrichtlinien]] - Namenskonventionen, Strukturregeln und Verbote für Backend und Frontend.
-
 ## Tech-Stack
 
 - [[tech-stack-anwendung]] - Komponenten der Anwendung im Überblick.
@@ -43,19 +27,17 @@
 - [[xunit]] - Test-Framework für .NET.
 - [[swagger]] - OpenAPI-Spezifikation und UI für die Endpunkte.
 
-## Sicherheit
+## Architektur
 
-- [[sicherheitskonzept]] - Status-Übersicht aller sicherheitsrelevanten Themen: Authentifizierung, Autorisierung, CORS, TLS, Secret Management u.a.
-
-## Test
-
-- [[grobe-testplanung]] - Sechs übergeordnete Prüfkriterien.
-- [[unit-tests]] - Empfehlungen für Unit Tests je Architekturschicht (Handler, Mediator, ResponseBuilder, Filter).
-
-## Datenbank
-
-- [[er-modell]] - Vollständiges ER-Modell mit allen Tabellen, Feldern und Kardinalitäten.
-- [[tabellenschema]] - PostgreSQL DDL-Schema mit Datentypen, Constraints und Fremdschlüsseln.
+- [[architektur-übersicht]] - Gesamtarchitektur und Layer-Aufbau.
+- [[onion-architektur]] - Architekturmuster für das Backend.
+- [[domain-driven-design]] - Domain-zentrischer Entwurfsansatz.
+- [[cqrs]] - Command Query Responsibility Segregation.
+- [[cqrs-framework]] - Eigenimplementierung des CQRS ohne MediatR.
+- [[repository-pattern]] - Generisches Repository für Datenzugriff.
+- [[application-layer]] - Verzeichnisstruktur, ResponseBuilder, ExceptionManager und Feature-Checkliste.
+- [[design-patterns]] - Überblick aller eingesetzten Design Patterns.
+- [[aspire-orchestrierung]] - Konkrete Planung: Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
 
 ## Domain
 
@@ -66,3 +48,21 @@
 - [[label]] - Musiklabels.
 - [[genre]] - Musikgenres, referenziert auf Track-Ebene.
 - [[country]] - Herkunftsländer der Labels.
+
+## Datenbank
+
+- [[er-modell]] - Vollständiges ER-Modell mit allen Tabellen, Feldern und Kardinalitäten.
+- [[tabellenschema]] - PostgreSQL DDL-Schema mit Datentypen, Constraints und Fremdschlüsseln.
+
+## Test
+
+- [[grobe-testplanung]] - Sechs übergeordnete Prüfkriterien.
+- [[unit-tests]] - Empfehlungen für Unit Tests je Architekturschicht (Handler, Mediator, ResponseBuilder, Filter).
+
+## Sicherheit
+
+- [[sicherheitskonzept]] - Status-Übersicht aller sicherheitsrelevanten Themen: Authentifizierung, Autorisierung, CORS, TLS, Secret Management u.a.
+
+## Entwicklung
+
+- [[codierrichtlinien]] - Namenskonventionen, Strukturregeln und Verbote für Backend und Frontend.

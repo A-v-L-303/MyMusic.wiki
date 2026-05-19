@@ -7,22 +7,6 @@
 - [[ist-analyse]]
 - [[ziele]]
 
-## Architektur
-
-- [[architektur-übersicht]]
-- [[onion-architektur]]
-- [[domain-driven-design]]
-- [[cqrs]]
-- [[cqrs-framework]]
-- [[repository-pattern]]
-- [[application-layer]]
-- [[design-patterns]]
-- [[aspire-orchestrierung]]
-
-## Entwicklung
-
-- [[codierrichtlinien]]
-
 ## Tech-Stack
 
 - [[tech-stack-anwendung]]
@@ -38,19 +22,17 @@
 - [[xunit]]
 - [[swagger]]
 
-## Sicherheit
+## Architektur
 
-- [[sicherheitskonzept]]
-
-## Test
-
-- [[grobe-testplanung]]
-- [[unit-tests]]
-
-## Datenbank
-
-- [[er-modell]]
-- [[tabellenschema]]
+- [[architektur-übersicht]]
+- [[onion-architektur]]
+- [[domain-driven-design]]
+- [[cqrs]]
+- [[cqrs-framework]]
+- [[repository-pattern]]
+- [[application-layer]]
+- [[design-patterns]]
+- [[aspire-orchestrierung]]
 
 ## Domain
 
@@ -61,3 +43,21 @@
 - [[label]]
 - [[genre]]
 - [[country]]
+
+## Datenbank
+
+- [[er-modell]]
+- [[tabellenschema]]
+
+## Test
+
+- [[grobe-testplanung]]
+- [[unit-tests]]
+
+## Sicherheit
+
+- [[sicherheitskonzept]]
+
+## Entwicklung
+
+- [[codierrichtlinien]]
