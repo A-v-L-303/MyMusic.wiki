@@ -42,6 +42,7 @@
 
 ## Domain
 
+- [[glossar]] - Verbindliche Begriffsdefinitionen: Bounded Context, Architektur-Bausteine, CQRS und projektspezifische Komponenten.
 - [[record]] - Schallplatten und CDs.
 - [[record-track]] - Einzelne Tracks eines Records.
 - [[artist]] - Künstler.
