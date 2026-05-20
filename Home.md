@@ -1,7 +1,7 @@
 # Wiki-Index
 
 **Zusammenfassung**: Inhaltsverzeichnis für das gesamte MyMusic-Wiki. Listet alle Wiki-Seiten mit einzeiliger Beschreibung, gegliedert nach Themenbereich.
-**Zuletzt aktualisiert**: 2026-05-19
+**Zuletzt aktualisiert**: 2026-05-20
 
 ---
 
@@ -38,6 +38,7 @@
 - [[application-layer]] - Verzeichnisstruktur, ResponseBuilder, ExceptionManager und Feature-Checkliste.
 - [[design-patterns]] - Überblick aller eingesetzten Design Patterns.
 - [[aspire-orchestrierung]] - Konkrete Planung: Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
+- [[fehler-und-ausnahmekonzept]] - Fehlerklassen und deren Darstellung im Frontend (Modal, Inline, Redirect).
 
 ## Domain
 

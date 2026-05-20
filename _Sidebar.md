@@ -33,6 +33,7 @@
 - [[application-layer]]
 - [[design-patterns]]
 - [[aspire-orchestrierung]]
+- [[fehler-und-ausnahmekonzept]]
 
 ## Domain
 
