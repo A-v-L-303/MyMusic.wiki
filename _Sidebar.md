@@ -37,7 +37,6 @@
 
 ## Domain
 
-- [[glossar]]
 - [[record]]
 - [[record-track]]
 - [[artist]]
@@ -63,3 +62,7 @@
 
 - [[codierrichtlinien]]
 - [[domain-regeln]]
+
+## Glossar
+
+- [[glossar]]
