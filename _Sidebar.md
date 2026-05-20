@@ -34,6 +34,7 @@
 - [[design-patterns]]
 - [[aspire-orchestrierung]]
 - [[fehler-und-ausnahmekonzept]]
+- [[api-endpunkte]]
 
 ## Domain
 
