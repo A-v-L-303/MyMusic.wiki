@@ -11,6 +11,7 @@
 - [[projektziel]] - Primär- und Sekundärziel des Projekts.
 - [[ist-analyse]] - Aktueller Zustand der Sammlungsverwaltung.
 - [[ziele]] - Konkrete Funktionsanforderungen je Reiter.
+- [[feature-roadmap]] - MVP-Definition und Phaseneinteilung aller Features.
 
 ## Tech-Stack
 
