@@ -13,6 +13,7 @@
 - [[ziele]] - Konkrete Funktionsanforderungen je Reiter.
 - [[feature-roadmap]] - MVP-Definition und Phaseneinteilung aller Features.
 - [[nicht-funktionale-anforderungen]] - Geplante Qualitätsziele: Antwortzeiten, Skalierbarkeit, Verfügbarkeit, Browser-Kompatibilität, Responsiveness und Datenmenge.
+- [[deployment-konzept]] - Deployment-Strategie für Development und Production.
 
 ## Tech-Stack
 

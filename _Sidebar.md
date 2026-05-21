@@ -8,6 +8,7 @@
 - [[ziele]]
 - [[feature-roadmap]]
 - [[nicht-funktionale-anforderungen]]
+- [[deployment-konzept]]
 
 ## Tech-Stack
 
