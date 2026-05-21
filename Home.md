@@ -12,6 +12,7 @@
 - [[ist-analyse]] - Aktueller Zustand der Sammlungsverwaltung.
 - [[ziele]] - Konkrete Funktionsanforderungen je Reiter.
 - [[feature-roadmap]] - MVP-Definition und Phaseneinteilung aller Features.
+- [[nicht-funktionale-anforderungen]] - Geplante Qualitätsziele: Antwortzeiten, Skalierbarkeit, Verfügbarkeit, Browser-Kompatibilität, Responsiveness und Datenmenge.
 
 ## Tech-Stack
 

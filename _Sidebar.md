@@ -7,6 +7,7 @@
 - [[ist-analyse]]
 - [[ziele]]
 - [[feature-roadmap]]
+- [[nicht-funktionale-anforderungen]]
 
 ## Tech-Stack
 
