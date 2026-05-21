@@ -1,7 +1,8 @@
 # Unit Tests
 
 **Zusammenfassung**: Empfehlungen für sinnvolle Unit Tests im MyMusic-Backend, abgeleitet aus der CQRS-Architektur, dem eigenen Mediator und dem Repository-Pattern.
-**Zuletzt aktualisiert**: 2026-05-18
+**Quellen**: CQRS Framework.md, Domain Regeln.md, Grobe Testplanung.md, ER-Modell MyMusic.png, Ziele festlegen.md
+**Zuletzt aktualisiert**: 2026-05-21
 
 ---
 
@@ -9,7 +10,7 @@
 
 ### CQRS-Handler
 
-Die Handler sind der Kern der Geschäftslogik und haben die höchste Testpriorität. Jeder Handler folgt einer festen Reihenfolge: Validierung → Domain-Objekt laden/erzeugen → Persistieren → Response-DTO aufbauen.
+Die Handler sind der Kern der Geschäftslogik und haben die höchste Testpriorität. Jeder Handler folgt einer festen Reihenfolge: Validierung → Domain-Objekt laden/erzeugen → Persistieren → Response-DTO aufbauen (Quelle: [[cqrs-framework]]).
 
 Relevante Szenarien:
 
@@ -18,11 +19,11 @@ Relevante Szenarien:
 - Wird bei einem `DeleteRecord`-Command die ID-Validierung korrekt durchgeführt?
 - Wird bei einem Command mit fehlendem Pflichtfeld die Validierung ausgelöst?
 
-Das `IRepository<T>` wird in jedem Handler per DI injiziert und kann im Test durch ein Mock ersetzt werden, ohne dass eine Datenbankverbindung benötigt wird.
+Das `IRepository<T>` wird in jedem Handler per DI injiziert und kann im Test durch ein Mock ersetzt werden, ohne dass eine Datenbankverbindung benötigt wird (Quelle: [[repository-pattern]]).
 
 ### Eigener Mediator
 
-Der Mediator löst Handler per Reflection aus dem DI-Container auf. Dieser Mechanismus muss eigenständig getestet werden:
+Der Mediator löst Handler per Reflection aus dem DI-Container auf (Quelle: [[cqrs-framework]]). Dieser Mechanismus muss eigenständig getestet werden:
 
 - Wird für ein gegebenes `ICommand<TResponse>` der korrekte `ICommandHandler` aufgelöst?
 - Wird für eine gegebene `IQuery<TResponse>` der korrekte `IQueryHandler` aufgelöst?
@@ -38,15 +39,15 @@ Reines Mapping von Domain-Objekt zu DTO — einfach zu testen und fehleranfälli
 
 ### Command-Validierung
 
-Commands verwenden DataAnnotations mit deutschen Fehlermeldungen.
+Commands werden über FluentValidation als Pipeline-Decorator validiert — keine DataAnnotations auf den Command-Klassen (Quelle: [[sicherheitskonzept]]).
 
-- Sind Pflichtfelder als `[Required]` annotiert?
+- Hat jedes Command eine eigene `AbstractValidator<T>`-Klasse?
 - Liefern Validierungsfehler die erwarteten deutschen Fehlermeldungen?
-- Werden Längen- oder Formatbeschränkungen korrekt ausgelöst?
+- Werden Pflicht- und Formatbeschränkungen korrekt durch den Validator ausgelöst?
 
 ### Filter-Logik (GetAll-Queries)
 
-`GetAll`-Queries unterstützen Filter nach Name, Artist, Label, Erscheinungsjahr und Land.
+`GetAll`-Queries unterstützen Filter nach Name, Artist, Label, Erscheinungsjahr und Land (Quelle: [[record]], [[ziele]]).
 
 - Gibt eine Query ohne Filter alle Einträge des Benutzers zurück?
 - Schränkt ein einzelner Filter das Ergebnis korrekt ein?
@@ -68,10 +69,4 @@ Die folgenden Bereiche gehören in Integrations- oder E2E-Tests und sind kein Zi
 ## Verwandte Seiten
 
 - [[cqrs-framework]]
-- [[repository-pattern]]
-- [[grobe-testplanung]]
-- [[xunit]]
-- [[record]]
-- [[artist]]
-- [[label]]
-- [[ziele]]
+- [[r

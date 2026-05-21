@@ -1,7 +1,8 @@
 # Application Layer
 
 **Zusammenfassung**: Aufbau und Konventionen des Application Layers in MyMusic — Verzeichnisstruktur, ResponseBuilder, ExceptionManager und Checkliste für neue Features.
-**Zuletzt aktualisiert**: 2026-05-18
+**Quellen**: Application Layer.md
+**Zuletzt aktualisiert**: 2026-05-21
 
 ---
 
@@ -67,4 +68,4 @@ Bei jedem neuen Feature sind diese Schritte in dieser Reihenfolge auszuführen:
 - [[cqrs-framework]]
 - [[repository-pattern]]
 - [[domain-regeln]]
-- [[design-patterns]]
+- [[codierrichtlinien]

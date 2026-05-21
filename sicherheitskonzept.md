@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Überblick aller sicherheitsrelevanten Themen für MyMusic als Webanwendung — was bereits entschieden ist und was noch geklärt werden muss.
 **Quellen**: -
-**Zuletzt aktualisiert**: 2026-05-19
+**Zuletzt aktualisiert**: 2026-05-19 (Authentication & Authorization entschieden)
 
 ---
 

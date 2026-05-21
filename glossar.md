@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Verbindliche Begriffsdefinitionen für MyMusic — fachliche Begriffe des Bounded Context, Architektur-Bausteine, CQRS-Begriffe und projektspezifische Komponenten.
 **Quellen**: Projektziel.md, Ziele festlegen.md, ER-Modell MyMusic.png, Architektur.md, CQRS Framework.md, Application Layer.md
-**Zuletzt aktualisiert**: 2026-05-20
+**Zuletzt aktualisiert**: 2026-05-21
 
 ---
 
@@ -92,7 +92,7 @@ Das Herkunftsland eines [[label|Labels]]. Country ist eine eigenständige Entit�
 
 **Typ**: Wert (Enum auf Record)
 
-Beschreibt den physischen Typ von Record. Mögliche Werte sind `Album`, `CD`, `MaxiSingle` sowie weitere zukünftige Ausprägungen. Das Format ist ein Attribut von Record, kein eigenes Objekt.
+Beschreibt den physischen Typ von Record. Gültige Werte (PostgreSQL-ENUM `record_format`): `Album`, `MaxiSingle`, `Single`, `EP`, `Compilation`, `CD-Album`, `CD-MaxiSingle`, `CD-Single`, `CD-EP`, `CD-Compilation`. Das Format ist ein Attribut von Record, kein eigenes Objekt.
 
 **Im Code**: `record.format` (PostgreSQL-ENUM `record_format`)
 
@@ -232,7 +232,7 @@ Architekturprinzip, das schreibende (Command) und lesende (Query) Operationen in
 
 ### Command
 
-Kapselt eine schreibende Operation (Erstellen, Aktualisieren, Löschen). Implementiert `ICommand<TResponse>`. Properties haben Setter und DataAnnotations für Validierung. Delete-Commands haben nur einen Konstruktor mit ID.
+Kapselt eine schreibende Operation (Erstellen, Aktualisieren, Löschen). Implementiert `ICommand<TResponse>`. Properties haben Setter — keine DataAnnotations, Validierung erfolgt über FluentValidation als Pipeline-Decorator. Delete-Commands haben nur einen Konstruktor mit ID.
 
 **Im Code**: z.B. `CreateRecordCommand`, `UpdateArtistCommand`, `DeleteLabelCommand`
 
@@ -313,11 +313,4 @@ Service-Interface, das die `user_id` des aktuell eingeloggten Benutzers aus dem 
 - [[application-layer]]
 - [[repository-pattern]]
 - [[record]]
-- [[record-track]]
-- [[artist]]
-- [[label]]
-- [[genre]]
-- [[country]]
-- [[er-modell]]
-- [[architektur-übersicht]]
-- [[sicherheitskonzept]]
+-

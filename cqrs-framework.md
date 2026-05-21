@@ -1,7 +1,8 @@
 # CQRS-Framework
 
 **Zusammenfassung**: Eigenimplementierung von CQRS in MyMusic ohne MediatR. Der Mediator löst Handler per Reflection aus dem DI-Container auf. Definiert Konventionen für Interfaces, Commands, Queries und Handler.
-**Zuletzt aktualisiert**: 2026-05-16
+**Quellen**: CQRS Framework.md
+**Zuletzt aktualisiert**: 2026-05-21
 
 ---
 
@@ -15,13 +16,11 @@ Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflec
 - Query implementiert `IQuery<TResponse>`
 - Handler implementiert `ICommandHandler<TCommand, TResponse>` bzw. `IQueryHandler<TQuery, TResponse>`
 
-
 ## Commands
 
-- Properties mit Setter und DataAnnotations (deutsche Fehlermeldungen)
+- Properties mit Setter — keine DataAnnotations, Validierung erfolgt über FluentValidation als Pipeline-Decorator (siehe [[sicherheitskonzept]])
 - Verschachtelte Feature-Request-Objekte als `record`
 - Delete-Commands: nur Konstruktor mit ID, kein Setter
-
 
 ## Queries
 
@@ -30,12 +29,11 @@ Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflec
 - `GetById`-Query nimmt immer die Entitäts-ID
 - Rückgabetyp `GetAll`: `IEnumerable<T>` (nicht `List<T>`)
 
-
 ## Handler
 
 Abhängigkeiten jedes Handlers:
 
-1. `IRepositoryManager` - Datenzugriff
+1. `IRepository<T>` - Datenzugriff
 2. `ExceptionManager` - Exceptions erzeugen
 3. `{Entität}ResponseBuilder` - Mapping zu DTO
 
@@ -51,6 +49,4 @@ Ein Handler kann mehrere Query-Interfaces implementieren.
 ## Verwandte Seiten
 
 - [[cqrs]]
-- [[repository-pattern]]
-- [[architektur-übersicht]]
-- [[domain-driven-design]]
+- [[repo

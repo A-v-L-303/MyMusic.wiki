@@ -1,7 +1,8 @@
 # Feature-Roadmap / MVP-Definition
 
 **Zusammenfassung**: Mindestumfang für die erste lauffähige Version (MVP) und Phaseneinteilung aller Features aus [[ziele]].
-**Zuletzt aktualisiert**: 2026-05-20
+**Quellen**: ziele.md
+**Zuletzt aktualisiert**: 2026-05-21
 
 ---
 
@@ -83,5 +84,5 @@ Nice-to-have, kein definierter Zeitpunkt.
 - [[ziele]]
 - [[projektziel]]
 - [[api-endpunkte]]
-- [[keycloak]]
-- [[sicherheitskonzept]]
+- [[nicht-funktionale-anforderungen]]
+- 

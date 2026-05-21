@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Geplante Strategie für den Betrieb von MyMusic in Development und Production.
 **Quellen**: Gespräch 2026-05-21
-**Zuletzt aktualisiert**: 2026-05-21
+**Zuletzt aktualisiert**: 2026-05-21 (2)
 
 ---
 
@@ -47,6 +47,6 @@ Der Hosting-Anbieter (VPS / Root-Server) ist noch nicht entschieden.
 - [[aspire-orchestrierung]]
 - [[dotnet-aspire]]
 - [[sicherheitskonzept]]
+- [[backup-konzept]]
 - [[keycloak]]
-- [[postgresql]]
-- [[serilog-seq]]
+- [[postgr

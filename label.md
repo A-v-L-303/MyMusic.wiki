@@ -1,7 +1,8 @@
 # Label
 
 **Zusammenfassung**: Entität für Musiklabels in MyMusic. Wird im Reiter Label in einer Tabelle angezeigt.
-**Zuletzt aktualisiert**: 2026-05-18 (2)
+**Quellen**: Ziele festlegen.md, ER-Modell MyMusic.png
+**Zuletzt aktualisiert**: 2026-05-21
 
 ---
 
@@ -10,13 +11,14 @@
 Im Reiter Label sind möglich:
 
 - Hinzufügen
+- Bearbeiten
 - Entfernen
 - Anzeige aller Labels in einer Tabelle
 - Filterung nach Name und Land
 
 ## Attribute
 
-Aus dem ER-Modell:
+Aus dem ER-Modell (Quelle: ER-Modell MyMusic.png):
 
 | Feld | Beschreibung |
 |---|---|
@@ -38,4 +40,4 @@ Aus dem ER-Modell:
 - [[artist]]
 - [[er-modell]]
 - [[ziele]]
-- [[domain-driven-design]]
+- [[domain-driven-

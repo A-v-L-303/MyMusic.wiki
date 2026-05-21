@@ -1,7 +1,8 @@
 # Domain Regeln
 
 **Zusammenfassung**: Verbindliche Coding-Regeln für alle Entitäten und Value Objects im Domain Layer von MyMusic.
-**Zuletzt aktualisiert**: 2026-05-18
+**Quellen**: Domain Regeln.md
+**Zuletzt aktualisiert**: 2026-05-21
 
 ---
 
@@ -49,9 +50,9 @@ Value Objects ergänzen Entitäten um wertebasierte Konzepte ohne eigene Identit
 
 - [[design-patterns]]
 - [[domain-driven-design]]
+- [[codierrichtlinien]]
 - [[record]]
 - [[artist]]
 - [[label]]
 - [[genre]]
 - [[record-track]]
-- [[application-layer]]
