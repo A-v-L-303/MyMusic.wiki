@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Mindestumfang für die erste lauffähige Version (MVP) und Phaseneinteilung aller Features aus [[ziele]].
 **Quellen**: ziele.md
-**Zuletzt aktualisiert**: 2026-05-21
+**Zuletzt aktualisiert**: 2026-05-22
 
 ---
 
@@ -58,24 +58,21 @@ Mindestumfang für eine erste lauffähige Version.
 - Anmeldung über [[keycloak]] (Authorization Code + PKCE)
 - Mandantentrennung: jeder Benutzer sieht nur seine eigenen Daten
 
----
+### Dashboard / Statistik
 
-## Phase 2 — Erweiterung
+- Anzahl Records je Format, Top Artists, Top Labels, Verteilung nach Erscheinungsjahr
 
-Features die nützlich sind, aber für den Kernbetrieb nicht zwingend notwendig.
+### Volltext-Suche
 
-- **Dashboard / Statistik**: Anzahl Records je Format, Top Artists, Top Labels, Verteilung nach Erscheinungsjahr
-- **Volltext-Suche**: Globale Suche über Records, Artists, Labels in einer kombinierten Ansicht
-- **CSV-Export**: Export der gesamten Sammlung als CSV-Datei (kein Import)
+- Globale Suche über Records, Artists, Labels in einer kombinierten Ansicht
 
----
+### Discogs-API-Integration
 
-## Phase 3 — Optional
+- Metadaten-Suche beim Anlegen eines Records; Treffer als Vorausfüllung, manuell editierbar
 
-Nice-to-have, kein definierter Zeitpunkt.
+### Zustandsbewertung
 
-- **Discogs-API-Integration**: Metadaten-Suche beim Anlegen eines Records; Treffer als Vorausfüllung, manuell editierbar
-- **Zustandsbewertung**: Physischer Zustand eines Tonträgers (Mint, VG+, VG); erfordert Erweiterung des Datenmodells
+- Physischer Zustand eines Tonträgers (Mint, VG+, VG); erfordert Erweiterung des Datenmodells
 
 ---
 
@@ -85,4 +82,5 @@ Nice-to-have, kein definierter Zeitpunkt.
 - [[projektziel]]
 - [[api-endpunkte]]
 - [[nicht-funktionale-anforderungen]]
-- 
+- [[keycloak]]
+- [[sicherheitskonzept]]
