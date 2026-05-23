@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Verbindliche Begriffsdefinitionen für MyMusic — fachliche Begriffe des Bounded Context, Architektur-Bausteine, CQRS-Begriffe und projektspezifische Komponenten.
 **Quellen**: Projektziel.md, Ziele festlegen.md, ER-Modell MyMusic.png, Architektur.md, CQRS Framework.md, Application Layer.md
-**Zuletzt aktualisiert**: 2026-05-21
+**Zuletzt aktualisiert**: 2026-05-23
 
 ---
 
@@ -108,6 +108,27 @@ Die physische Seite eines Tonträgers, auf der ein [[record-track|Track]] zu fin
 
 ---
 
+### Condition (Zustandsbewertung)
+
+**Typ**: Wert (Enum auf Record)
+
+Der physische Zustand eines [[record|Records]] — Schallplatte oder CD. Die Bewertung folgt dem [[glossar|Goldmine-Standard]] und ist als PostgreSQL-ENUM `record_condition` abgebildet. Gültige Stufen in absteigender Qualität: `Mint`, `NM`, `VG+`, `VG`, `G+`, `G`, `P`. Standardwert: `VG`.
+
+**Im Code**: `record.condition` (PostgreSQL-ENUM `record_condition`)
+**Siehe**: [[zustandsbewertung]]
+
+---
+
+### Goldmine-Standard
+
+**Typ**: Fachliches Bewertungssystem
+
+Branchenübliches Bewertungssystem für den physischen Zustand von Tonträgern, das von Discogs für den Marktplatz verwendet wird. Definiert sieben Zustandsstufen von `Mint` (perfekt) bis `Poor` (stark beschädigt) mit getrennten Kriterien für Vinyl und CD. In MyMusic ist der Goldmine-Standard die Grundlage für das [[glossar|Condition]]-Feld auf [[record|Record]].
+
+**Siehe**: [[zustandsbewertung]]
+
+---
+
 ### Sammlung
 
 **Typ**: Fachliches Konzept (kein eigenes Objekt im Modell)
@@ -137,6 +158,7 @@ Eine Person, die MyMusic nutzt. Der Benutzer wird nicht als eigene Datenbanktabe
 | Genre | Entity | eigenständig |
 | Country | Entity (Stammdaten) | eigenständig |
 | Format | Wert / Enum | Record |
+| Condition | Wert / Enum | Record |
 | Record Side | Wert | RecordTrack |
 | Benutzer | extern (Keycloak) | - |
 
@@ -208,7 +230,40 @@ Die eine Entity eines Aggregats, über die alle Operationen laufen. Stellt die K
 
 ### Value Object
 
-Objekt ohne eigene Identität — definiert allein durch seine Attributwerte. Zwei Value Objects mit gleichen Werten sind identisch. In MyMusic: `Format`, `Record Side`.
+Objekt ohne eigene Identität — definiert allein durch seine Attributwerte. Zwei Value Objects mit gleichen Werten sind identisch. In MyMusic: `Format`, `Record Side`. Als C#-`record`-Typ implementiert (eingebaute Wertegleichheit).
+
+---
+
+### Factory Method (Create())
+
+Erzeugungsmuster für Domain-Entities und Value Objects. Der Konstruktor ist `internal` — direkte Instanziierung von außen ist nicht erlaubt. Die einzige öffentliche Einstiegsmethode ist die statische `Create(...)`-Methode. Damit ist es strukturell unmöglich, ein Objekt in einem ungültigen Zustand zu erzeugen.
+
+**Im Code**: `Artist.Create(...)`, `Record.Create(...)`, etc.
+**Siehe**: [[domain-regeln]], [[design-patterns]]
+
+---
+
+### Builder Pattern
+
+Ergänzt die [[glossar|Factory Method]] für komplexe Objekte mit vielen optionalen Parametern. Ein innerer `Builder` nimmt die Parameter schrittweise über eine Fluent-API entgegen; `Build()` schließt die Konstruktion ab. In MyMusic eingesetzt für Value Objects und den Record-Aufbau.
+
+```csharp
+var features = Record.Create()
+    .WithLabel(command.LabelId)
+    .WithArtist(command.ArtistId)
+    .WithFormat(command.Format)
+    .Build();
+```
+
+**Siehe**: [[domain-regeln]], [[design-patterns]]
+
+---
+
+### Immutability
+
+Domain-Regel: Eine Entität wird nach ihrer Erzeugung nicht mutiert. `Update(...)` gibt stets eine **neue Instanz** zurück — `this` bleibt unverändert. Alle Properties sind `private set` oder `private init`. Das Prinzip gilt für alle Entities im Core Layer.
+
+**Siehe**: [[domain-regeln]]
 
 ---
 
@@ -260,6 +315,65 @@ Zentraler Dispatcher des CQRS-Frameworks. Löst den passenden Handler per Reflec
 
 ---
 
+### Pipeline-Decorator
+
+Middleware-Schicht, die vor jedem Handler in der CQRS-Pipeline ausgeführt wird. In MyMusic übernimmt ein FluentValidation-Decorator die Eingabevalidierung: Er läuft vor dem eigentlichen Handler, prüft den Command gegen einen `AbstractValidator<T>` und wirft bei Fehler eine Exception (HTTP 400). Commands selbst bleiben reine DTOs ohne DataAnnotations.
+
+**Siehe**: [[cqrs-framework]], [[fluent-validation]], [[sicherheitskonzept]]
+
+---
+
+## Sicherheitsbegriffe
+
+### Authorization Code + PKCE
+
+OAuth 2.0 Auth Flow für den Angular-Client. Der Browser erhält keinen Client Secret — stattdessen wird ein kryptografischer `code_verifier` / `code_challenge` ausgetauscht. Kein Implicit Flow. Keycloak ist der Authorization Server.
+
+**Siehe**: [[sicherheitskonzept]], [[keycloak]]
+
+---
+
+### JWT / sub-Claim
+
+JSON Web Token — von Keycloak signiertes Token, das der Angular-Client nach dem Login erhält und bei jeder API-Anfrage im `Authorization`-Header mitsendet. Die `userId` wird in MyMusic **immer** aus dem `sub`-Claim des JWT bezogen — nie aus dem Request-Body oder Routing-Parametern.
+
+**Siehe**: [[sicherheitskonzept]], [[keycloak]]
+
+---
+
+### Mandantentrennung
+
+Mechanismus, der sicherstellt, dass jeder Benutzer ausschließlich seine eigenen Daten sieht. Technisch umgesetzt durch `userId` als Pflichtparameter in allen Queries und durch die [[glossar|Ownership-Prüfung]] in Commands. Die `userId` stammt immer aus dem [[glossar|JWT / sub-Claim]].
+
+**Siehe**: [[sicherheitskonzept]]
+
+---
+
+### Rollenkonzept
+
+MyMusic kennt zwei Rollen, vergeben als Keycloak Realm Roles:
+
+| Rolle | Rechte |
+|---|---|
+| User | Eigene Sammlung verwalten (CRUD auf eigene Daten) |
+| Admin | Alle User-Rechte + Benutzer inkl. aller Benutzerdaten löschen; Zugriff auf Swagger in Production |
+
+**Siehe**: [[sicherheitskonzept]], [[keycloak]]
+
+---
+
+### Ownership-Prüfung
+
+Handler-Pattern zur Durchsetzung der [[glossar|Mandantentrennung]] bei schreibenden Operationen. Ablauf:
+
+1. Ressource per ID aus dem Repository laden
+2. `resource.UserId` mit der `userId` aus dem JWT vergleichen
+3. Bei Mismatch: `NotFoundException` (HTTP 404) — nicht 403, um die Existenz der Ressource nicht zu bestätigen
+
+**Siehe**: [[sicherheitskonzept]], [[cqrs-framework]]
+
+---
+
 ## Projektspezifische Begriffe
 
 ### IRepository\<T\>
@@ -302,6 +416,31 @@ Service-Interface, das die `user_id` des aktuell eingeloggten Benutzers aus dem 
 
 ---
 
+### EntityResponse
+
+Zweites DTO-Konzept neben dem [[glossar|Response-DTO]]. Während `{Entität}Response` das vollständige Antwortobjekt für den Client enthält, liefert `{Entität}EntityResponse` eine flache Referenz auf eine referenzierte Entität (z.B. nur `Id` und `Name` eines Artists). Wird vom [[glossar|ResponseBuilder]] beim asynchronen Nachladen von Referenzen verwendet.
+
+**Im Code**: `{Entität}EntityResponse`, z.B. `ArtistEntityResponse`
+**Siehe**: [[application-layer]], [[codierrichtlinien]]
+
+---
+
+### AppHost / ServiceDefaults / Migrator
+
+Drei Aspire-spezifische Solution-Projekte mit fest definierten Verantwortlichkeiten:
+
+| Projekt | Verantwortlichkeit |
+|---|---|
+| `MyMusic.AppHost` | Orchestrierer — kennt und startet alle Dienste und Ressourcen |
+| `MyMusic.ServiceDefaults` | Gemeinsame Konfiguration: OpenTelemetry, Health Checks, Service Discovery |
+| `MyMusic.Migrator` | Einmaliger Job für EF-Migrationen; startet, migriert das Schema, beendet sich |
+
+Die API startet erst, wenn der Migrator-Job erfolgreich abgeschlossen ist (`.WaitFor()`).
+
+**Siehe**: [[aspire-orchestrierung]], [[dotnet-aspire]]
+
+---
+
 ## Verwandte Seiten
 
 - [[domain-driven-design]]
@@ -310,13 +449,19 @@ Service-Interface, das die `user_id` des aktuell eingeloggten Benutzers aus dem 
 - [[cqrs-framework]]
 - [[application-layer]]
 - [[repository-pattern]]
+- [[domain-regeln]]
+- [[design-patterns]]
 - [[record]]
 - [[record-track]]
 - [[artist]]
 - [[label]]
 - [[genre]]
 - [[country]]
+- [[zustandsbewertung]]
 - [[er-modell]]
 - [[architektur-übersicht]]
+- [[aspire-orchestrierung]]
 - [[sicherheitskonzept]]
-     
+- [[keycloak]]
+- [[fluent-validation]]
+- [[codierrichtlinien]]
