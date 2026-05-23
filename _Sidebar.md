@@ -43,6 +43,7 @@
 ## Domain
 
 - [[record]]
+- [[zustandsbewertung]]
 - [[record-track]]
 - [[artist]]
 - [[label]]

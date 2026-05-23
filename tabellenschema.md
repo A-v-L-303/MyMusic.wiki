@@ -1,7 +1,8 @@
 # Tabellenschema
 
 **Zusammenfassung**: PostgreSQL DDL-Schema für alle MyMusic-Tabellen mit konkreten Datentypen, Constraints und Fremdschlüsselbeziehungen.
-**Zuletzt aktualisiert**: 2026-05-18
+**Quellen**: ENTWURF-tabellenschema.md
+**Zuletzt aktualisiert**: 2026-05-23
 
 ---
 
@@ -19,6 +20,18 @@ CREATE TYPE record_format AS ENUM (
     'CD-Single',
     'CD-EP',
     'CD-Compilation'
+);
+```
+
+```sql
+CREATE TYPE record_condition AS ENUM (
+    'Mint',
+    'NM',
+    'VG+',
+    'VG',
+    'G+',
+    'G',
+    'P'
 );
 ```
 
@@ -86,11 +99,12 @@ CREATE TABLE record (
     label_id     INTEGER        NOT NULL REFERENCES label(id),
     artist_id    INTEGER        REFERENCES artist(id),        -- nullable: Compilation/Sampler haben keinen Record-Artist
     album_cover  BYTEA,                                       -- Binärdaten des Covers; API-Layer liefert Base64 an den Client
-    format       record_format  NOT NULL,
-    album_name   VARCHAR(150)   NOT NULL,
-    release_year SMALLINT       NOT NULL,
+    format       record_format     NOT NULL,
+    album_name   VARCHAR(150)      NOT NULL,
+    release_year SMALLINT          NOT NULL,
+    condition    record_condition  NOT NULL DEFAULT 'VG',
     information  VARCHAR(255),
-    user_id      UUID           NOT NULL
+    user_id      UUID              NOT NULL
 );
 ```
 
@@ -139,18 +153,4 @@ CREATE TABLE record_track (
 - **`ON DELETE CASCADE` auf `record_track.record_id`**: Tracks sind ohne Record sinnlos — werden mitgelöscht.
 - **`country` ohne `user_id`**: Länderliste ist global, nicht benutzerspezifisch.
 - **`record_format` als ENUM**: Werte sind kontrolliert und endlich; verhindert Freitext-Chaos in der DB.
-- **`album_cover BYTEA`**: Speichert Bilddaten als PostgreSQL-Binärtyp. Effizienter als Base64-String in der DB (~25% weniger Speicher). EF Core mappt auf `byte[]`. Der API-Layer kodiert bei Bedarf nach Base64 für den Client.
-
----
-
-## Verwandte Seiten
-
-- [[er-modell]]
-- [[record]]
-- [[record-track]]
-- [[artist]]
-- [[label]]
-- [[genre]]
-- [[country]]
-- [[postgresql]]
-- [[entity-framework]]
+- **`record_condition` als ENUM**: Zustandsbewertung des physischen Tonträgers in absteigender Qualität: Mint, NM, VG+, VG, G+, G, P. Default `'VG'`, da unbekannte Zustände im mittleren Bereich ang

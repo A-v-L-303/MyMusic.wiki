@@ -48,6 +48,7 @@
 ## Domain
 
 - [[record]] - Schallplatten und CDs.
+- [[zustandsbewertung]] - Goldmine-Standard: Zustandsstufen für Vinyl und CD (Mint bis Poor).
 - [[record-track]] - Einzelne Tracks eines Records.
 - [[artist]] - Künstler.
 - [[label]] - Musiklabels.

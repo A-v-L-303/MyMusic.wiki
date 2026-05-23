@@ -1,11 +1,12 @@
 # ER-Modell MyMusic
 
 **Zusammenfassung**: Quellenübersicht für das Entity-Relationship-Modell der MyMusic-Datenbank. Zeigt alle Tabellen, Felder, Primär-/Fremdschlüssel und Kardinalitäten.
-**Zuletzt aktualisiert**: 2026-05-18 (3)
+**Quellen**: ER-Modell MyMusic.png
+**Zuletzt aktualisiert**: 2026-05-23
 
 ---
 
-![ER-Modell MyMusic](ER-Modell-MyMusic.png)
+![[ER-Modell MyMusic.png]]
 
 ## Entitäten und Felder
 
@@ -20,6 +21,7 @@
 | format | Album, CD, MaxiSingle, usw. |
 | album_name | |
 | release_year | |
+| condition | Mint, NM, VG+, VG, G+, G, P |
 | information | |
 | user_id | Keycloak-Benutzer-ID |
 
@@ -99,5 +101,3 @@
 - [[label]]
 - [[country]]
 - [[genre]]
-- [[postgresql]]
-- [[entity-framework]]
