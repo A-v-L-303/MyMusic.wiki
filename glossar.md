@@ -112,7 +112,7 @@ Die physische Seite eines Tonträgers, auf der ein [[record-track|Track]] zu fin
 
 **Typ**: Wert (Enum auf Record)
 
-Der physische Zustand eines [[record|Records]] — Schallplatte oder CD. Die Bewertung folgt dem [[glossar|Goldmine-Standard]] und ist als PostgreSQL-ENUM `record_condition` abgebildet. Gültige Stufen in absteigender Qualität: `Mint`, `NM`, `VG+`, `VG`, `G+`, `G`, `P`. Standardwert: `VG`.
+Der physische Zustand eines [[record|Records]] — Schallplatte oder CD. Die Bewertung folgt dem **Goldmine-Standard** und ist als PostgreSQL-ENUM `record_condition` abgebildet. Gültige Stufen in absteigender Qualität: `Mint`, `NM`, `VG+`, `VG`, `G+`, `G`, `P`. Standardwert: `VG`.
 
 **Im Code**: `record.condition` (PostgreSQL-ENUM `record_condition`)
 **Siehe**: [[zustandsbewertung]]
@@ -123,7 +123,7 @@ Der physische Zustand eines [[record|Records]] — Schallplatte oder CD. Die Bew
 
 **Typ**: Fachliches Bewertungssystem
 
-Branchenübliches Bewertungssystem für den physischen Zustand von Tonträgern, das von Discogs für den Marktplatz verwendet wird. Definiert sieben Zustandsstufen von `Mint` (perfekt) bis `Poor` (stark beschädigt) mit getrennten Kriterien für Vinyl und CD. In MyMusic ist der Goldmine-Standard die Grundlage für das [[glossar|Condition]]-Feld auf [[record|Record]].
+Branchenübliches Bewertungssystem für den physischen Zustand von Tonträgern, das von Discogs für den Marktplatz verwendet wird. Definiert sieben Zustandsstufen von `Mint` (perfekt) bis `Poor` (stark beschädigt) mit getrennten Kriterien für Vinyl und CD. In MyMusic ist der Goldmine-Standard die Grundlage für das **Condition**-Feld auf [[record|Record]].
 
 **Siehe**: [[zustandsbewertung]]
 
@@ -245,7 +245,7 @@ Erzeugungsmuster für Domain-Entities und Value Objects. Der Konstruktor ist `in
 
 ### Builder Pattern
 
-Ergänzt die [[glossar|Factory Method]] für komplexe Objekte mit vielen optionalen Parametern. Ein innerer `Builder` nimmt die Parameter schrittweise über eine Fluent-API entgegen; `Build()` schließt die Konstruktion ab. In MyMusic eingesetzt für Value Objects und den Record-Aufbau.
+Ergänzt die **Factory Method** für komplexe Objekte mit vielen optionalen Parametern. Ein innerer `Builder` nimmt die Parameter schrittweise über eine Fluent-API entgegen; `Build()` schließt die Konstruktion ab. In MyMusic eingesetzt für Value Objects und den Record-Aufbau.
 
 ```csharp
 var features = Record.Create()
@@ -343,7 +343,7 @@ JSON Web Token — von Keycloak signiertes Token, das der Angular-Client nach de
 
 ### Mandantentrennung
 
-Mechanismus, der sicherstellt, dass jeder Benutzer ausschließlich seine eigenen Daten sieht. Technisch umgesetzt durch `userId` als Pflichtparameter in allen Queries und durch die [[glossar|Ownership-Prüfung]] in Commands. Die `userId` stammt immer aus dem [[glossar|JWT / sub-Claim]].
+Mechanismus, der sicherstellt, dass jeder Benutzer ausschließlich seine eigenen Daten sieht. Technisch umgesetzt durch `userId` als Pflichtparameter in allen Queries und durch die **Ownership-Prüfung** in Commands. Die `userId` stammt immer aus dem **JWT / sub-Claim**.
 
 **Siehe**: [[sicherheitskonzept]]
 
@@ -364,7 +364,7 @@ MyMusic kennt zwei Rollen, vergeben als Keycloak Realm Roles:
 
 ### Ownership-Prüfung
 
-Handler-Pattern zur Durchsetzung der [[glossar|Mandantentrennung]] bei schreibenden Operationen. Ablauf:
+Handler-Pattern zur Durchsetzung der **Mandantentrennung** bei schreibenden Operationen. Ablauf:
 
 1. Ressource per ID aus dem Repository laden
 2. `resource.UserId` mit der `userId` aus dem JWT vergleichen
@@ -394,7 +394,7 @@ Eigenständiger Service, der per Dependency Injection in den Handler injiziert w
 
 ### Response-DTO
 
-Datenübertragungsobjekt, das der Handler als Antwort zurückgibt. Wird vom [[glossar|ResponseBuilder]] aus dem Domain-Objekt erstellt. Enthält ausschließlich die für den Client relevanten Felder.
+Datenübertragungsobjekt, das der Handler als Antwort zurückgibt. Wird vom **ResponseBuilder** aus dem Domain-Objekt erstellt. Enthält ausschließlich die für den Client relevanten Felder.
 
 **Im Code**: `{Entität}Response`, z.B. `RecordResponse`
 
@@ -418,7 +418,7 @@ Service-Interface, das die `user_id` des aktuell eingeloggten Benutzers aus dem 
 
 ### EntityResponse
 
-Zweites DTO-Konzept neben dem [[glossar|Response-DTO]]. Während `{Entität}Response` das vollständige Antwortobjekt für den Client enthält, liefert `{Entität}EntityResponse` eine flache Referenz auf eine referenzierte Entität (z.B. nur `Id` und `Name` eines Artists). Wird vom [[glossar|ResponseBuilder]] beim asynchronen Nachladen von Referenzen verwendet.
+Zweites DTO-Konzept neben dem **Response-DTO**. Während `{Entität}Response` das vollständige Antwortobjekt für den Client enthält, liefert `{Entität}EntityResponse` eine flache Referenz auf eine referenzierte Entität (z.B. nur `Id` und `Name` eines Artists). Wird vom **ResponseBuilder** beim asynchronen Nachladen von Referenzen verwendet.
 
 **Im Code**: `{Entität}EntityResponse`, z.B. `ArtistEntityResponse`
 **Siehe**: [[application-layer]], [[codierrichtlinien]]
