@@ -87,7 +87,7 @@ Siehe [[record-track]] für die Entität.
 
 ## Discogs-API-Integration
 
-Beim Hinzufügen eines Records kann über die Discogs-API nach Metadaten gesucht werden (Album-Name, Erscheinungsjahr, Label, Cover). Treffer werden als Vorausfüllung übernommen, bleiben manuell editierbar.
+Beim Hinzufügen eines Records kann über die [[discogs-api]] nach Metadaten gesucht werden (Album-Name, Erscheinungsjahr, Label, Cover). Treffer werden als Vorausfüllung übernommen, bleiben manuell editierbar.
 
 ## Zustandsbewertung
 
@@ -103,3 +103,4 @@ Bewertung des physischen Zustands eines Tonträgers (z.B. Mint, VG+, VG). Erford
 - [[label]]
 - [[genre]]
 - [[record-track]]
+- [[discogs-api]]

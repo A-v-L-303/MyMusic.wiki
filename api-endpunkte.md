@@ -107,6 +107,8 @@ Countries haben keine CRUD-Maske. Sie werden als Referenz für das Label-Formula
 
 ## Discogs
 
+Siehe [[discogs-api]] für Details zur Designentscheidung.
+
 | Methode | Pfad | Beschreibung |
 |---|---|---|
 | GET | /discogs/search?q=... | Discogs-Metadaten-Lookup (serverseitig proxyen — API-Token bleibt im Backend) |
@@ -138,3 +140,4 @@ Countries haben keine CRUD-Maske. Sie werden als Referenz für das Label-Formula
 - [[genre]]
 - [[country]]
 - [[swagger]]
+- [[discogs-api]]

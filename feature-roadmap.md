@@ -70,6 +70,8 @@ Mindestumfang für eine erste lauffähige Version.
 
 - Metadaten-Suche beim Anlegen eines Records; Treffer als Vorausfüllung, manuell editierbar
 
+Siehe [[discogs-api]] für Details.
+
 ### Zustandsbewertung
 
 - Physischer Zustand eines Tonträgers (Mint, VG+, VG); erfordert Erweiterung des Datenmodells

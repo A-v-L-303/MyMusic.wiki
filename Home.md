@@ -31,6 +31,7 @@
 - [[xunit]] - Test-Framework für .NET.
 - [[fluent-validation]] - Validierungsbibliothek: Pipeline-Decorator vor CQRS-Handlern, keine DataAnnotations auf Commands.
 - [[swagger]] - OpenAPI-Spezifikation und UI für die Endpunkte.
+- [[discogs-api]] - Externe Metadaten-API; serverseitig proxied über `/discogs/search`.
 
 ## Architektur
 

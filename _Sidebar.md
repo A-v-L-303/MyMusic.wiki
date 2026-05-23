@@ -26,6 +26,7 @@
 - [[xunit]]
 - [[fluent-validation]]
 - [[swagger]]
+- [[discogs-api]]
 
 ## Architektur
 
