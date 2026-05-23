@@ -47,6 +47,7 @@
 - [[aspire-orchestrierung]] - Konkrete Planung: Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
 - [[fehler-und-ausnahmekonzept]] - Fehlerklassen und deren Darstellung im Frontend (Modal, Inline, Redirect).
 - [[api-endpunkte]] - Planungsübersicht aller REST-Endpunkte mit HTTP-Methode, Pfad und Zweck.
+- [[angular-projektstruktur]] - Feature-basierte Ordnerstruktur, Routing-Hierarchie und Komponentenhierarchie der Angular-Anwendung.
 
 ## Domain
 

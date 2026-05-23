@@ -42,6 +42,7 @@
 - [[aspire-orchestrierung]]
 - [[fehler-und-ausnahmekonzept]]
 - [[api-endpunkte]]
+- [[angular-projektstruktur]]
 
 ## Domain
 

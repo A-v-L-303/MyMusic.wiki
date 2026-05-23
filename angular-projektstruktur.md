@@ -1,0 +1,137 @@
+# Angular Projektstruktur
+
+**Zusammenfassung**: Feature-basierte Ordnerstruktur, Routing-Hierarchie und Komponentenhierarchie der Angular-21-Anwendung.
+**Zuletzt aktualisiert**: 2026-05-23
+
+---
+
+## Prinzipien
+
+Die Struktur orientiert sich am Feature-based Layout nach Deborah Kurata (modern-angular / swVehicles-switch):
+
+- Jedes Feature ist ein eigenständiger Ordner unter `features/`
+- Jedes Feature hat eine eigene `*.routes.ts`, die lazy in `app.routes.ts` eingebunden wird
+- Alle Komponenten sind standalone
+- State wird per Signals verwaltet
+- Add/Edit-Formulare werden einheitlich als Modals realisiert — keine eigenen Edit-Routen
+
+---
+
+## Ordnerstruktur
+
+```
+src/app/
+├── core/              -- App-weit: AuthGuard, HTTP-Interceptor, runtime-config
+├── shared/            -- Wiederverwendbare UI-Komponenten (Paginierung, Filter-Bar, Modal-Wrapper)
+├── features/
+│   ├── dashboard/
+│   ├── records/
+│   ├── artists/
+│   ├── labels/
+│   ├── genres/
+│   └── search/
+├── app.routes.ts      -- Root-Routing, lazy lädt jedes Feature
+└── app.component.ts   -- Shell: Navigation + <router-outlet>
+```
+
+---
+
+## Routing-Hierarchie
+
+| Pfad | Komponente | Bemerkung |
+|---|---|---|
+| `/` | — | Redirect nach `/dashboard` |
+| `/dashboard` | DashboardComponent | Statistik-Übersicht |
+| `/records` | RecordsComponent | Card-Liste mit Filter und Paginierung |
+| `/records/:id` | RecordDetailComponent | Detailansicht inkl. Track-Liste |
+| `/artists` | ArtistsComponent | Tabellenansicht |
+| `/labels` | LabelsComponent | Tabellenansicht |
+| `/genres` | GenresComponent | Tabellenansicht |
+| `/search` | SearchComponent | Kombinierte Ergebnisansicht; URL: `/search?q=...` |
+
+Add/Edit erfolgt in allen Features über ein Modal — keine eigenen `/new`- oder `/edit`-Routen.
+
+---
+
+## Komponentenhierarchie
+
+### Shell
+
+```
+AppComponent
+├── NavComponent          -- Globale Navigation inkl. Suchfeld
+└── <router-outlet>       -- Aktives Feature
+```
+
+### Feature: Records
+
+```
+RecordsComponent               -- Feature-Shell, hält Signal-State
+├── RecordFilterComponent      -- Filter-Leiste (Name, Artist, Label, Jahr, Land)
+├── RecordListComponent        -- Card-Grid + Paginierung
+│   └── RecordCardComponent    -- Einzelne Card
+└── RecordFormComponent        -- Add/Edit als Modal
+```
+
+```
+RecordDetailComponent          -- Detailansicht
+└── TrackListComponent         -- Track-Liste
+    └── TrackFormComponent     -- Add/Edit als Modal (inline)
+```
+
+### Feature: Artists
+
+```
+ArtistsComponent
+├── ArtistFilterComponent      -- Filter nach Name, Label
+├── ArtistTableComponent       -- Tabelle + Paginierung
+└── ArtistFormComponent        -- Add/Edit als Modal
+```
+
+### Feature: Labels
+
+```
+LabelsComponent
+├── LabelFilterComponent       -- Filter nach Name, Land
+├── LabelTableComponent        -- Tabelle + Paginierung
+└── LabelFormComponent         -- Add/Edit als Modal
+```
+
+### Feature: Genres
+
+```
+GenresComponent
+├── GenreFilterComponent       -- Filter nach Name
+├── GenreTableComponent        -- Tabelle
+└── GenreFormComponent         -- Add/Edit als Modal
+```
+
+### Feature: Dashboard
+
+```
+DashboardComponent
+├── FormatChartComponent       -- Anzahl Records je Format
+├── TopArtistsComponent        -- Top Artists nach Anzahl Records
+├── TopLabelsComponent         -- Top Labels nach Anzahl Records
+└── YearDistributionComponent  -- Balkendiagramm Erscheinungsjahr
+```
+
+### Feature: Search
+
+```
+SearchComponent                -- Kombinierte Ergebnisansicht (/search?q=...)
+├── SearchResultRecordsComponent
+├── SearchResultArtistsComponent
+└── SearchResultLabelsComponent
+```
+
+---
+
+## Verwandte Seiten
+
+- [[angular]]
+- [[architektur-übersicht]]
+- [[ziele]]
+- [[feature-roadmap]]
+- [[keycloak]]
+- [[tailwind-css]]
