@@ -18,9 +18,9 @@ MyMusic hat einen einzigen Bounded Context: die **private Musiksammlung eines Be
 
 **Typ**: Aggregate Root (Entity)
 
-Ein physischer Tonträger aus der privaten Sammlung des Benutzers — konkret eine Schallplatte oder eine CD. Record ist das zentrale Objekt der Anwendung und dient als Aggregate Root: alle zugehörigen [[record-track|Tracks]] werden über Record verwaltet.
+Ein physischer Tonträger aus der privaten Sammlung des Benutzers — konkret eine Schallplatte oder eine CD. Record ist das zentrale Objekt der Anwendung und dient als Aggregate Root: alle zugehörigen [Tracks](record-track) werden über Record verwaltet.
 
-Record hat immer genau ein [[label|Label]]. Zusätzlich kann Record einen [[artist|Artist]] als Hauptkünstler haben — dies ist optional (z.B. kein Hauptkünstler bei Compilations). Das Erscheinungsjahr und das Format sind Pflichtinformationen zur eindeutigen Identifikation des Tonträgers.
+Record hat immer genau ein [Label](label). Zusätzlich kann Record einen [Artist](artist) als Hauptkünstler haben — dies ist optional (z.B. kein Hauptkünstler bei Compilations). Das Erscheinungsjahr und das Format sind Pflichtinformationen zur eindeutigen Identifikation des Tonträgers.
 
 **Im Code**: `Record`
 **Abgrenzung**: Der Begriff "Album" wird im Fachmodell nicht verwendet. Das Format `Album` ist ein möglicher Wert des Felds `format`, aber kein eigenes Konzept.
@@ -31,9 +31,9 @@ Record hat immer genau ein [[label|Label]]. Zusätzlich kann Record einen [[arti
 
 **Typ**: Entity (Teil des Record-Aggregats)
 
-Ein einzelner Musiktitel auf einem [[record|Record]]. Ein Track ist immer genau einem Record zugeordnet und kann nicht eigenständig existieren. Die Position eines Tracks wird durch `record_side` (z.B. A, B) und `track_number` bestimmt.
+Ein einzelner Musiktitel auf einem [Record](record). Ein Track ist immer genau einem Record zugeordnet und kann nicht eigenständig existieren. Die Position eines Tracks wird durch `record_side` (z.B. A, B) und `track_number` bestimmt.
 
-Ein Track hat einen eigenen [[artist|Artist]], der vom Hauptkünstler von Record abweichen kann (z.B. bei Samplern oder Feature-Künstlern). Er trägt ebenfalls ein [[genre|Genre]].
+Ein Track hat einen eigenen [Artist](artist), der vom Hauptkünstler von Record abweichen kann (z.B. bei Samplern oder Feature-Künstlern). Er trägt ebenfalls ein [Genre](genre).
 
 **Im Code**: `RecordTrack`
 **Abgrenzung**: "Track" allein ist das gebräuchliche Kurzwort. Im Code-Naming wird stets `RecordTrack` verwendet, um die Zugehörigkeit zum Record-Aggregat explizit zu machen.
@@ -59,7 +59,7 @@ Beide Rollen referenzieren dieselbe `Artist`-Entität und sind konzeptionell kla
 
 **Typ**: Entity
 
-Das Musiklabel, das Record veröffentlicht hat. Record ist genau einem Label zugeordnet. Ein Label hat ein [[country|Herkunftsland]], über das Records indirekt nach Land gefiltert werden können.
+Das Musiklabel, das Record veröffentlicht hat. Record ist genau einem Label zugeordnet. Ein Label hat ein [Herkunftsland](country), über das Records indirekt nach Land gefiltert werden können.
 
 **Im Code**: `Label`
 
@@ -69,7 +69,7 @@ Das Musiklabel, das Record veröffentlicht hat. Record ist genau einem Label zug
 
 **Typ**: Entity
 
-Die Musikrichtung eines [[record-track|Tracks]]. Genre ist eine normalisierte, eigenständige Entität — kein Freitextfeld. Dadurch bleibt die Schreibweise konsistent und die Filterbarkeit ist gewährleistet.
+Die Musikrichtung eines [Tracks](record-track). Genre ist eine normalisierte, eigenständige Entität — kein Freitextfeld. Dadurch bleibt die Schreibweise konsistent und die Filterbarkeit ist gewährleistet.
 
 Genre wird ausschließlich auf Track-Ebene vergeben, nicht auf Record-Ebene.
 
@@ -81,7 +81,7 @@ Genre wird ausschließlich auf Track-Ebene vergeben, nicht auf Record-Ebene.
 
 **Typ**: Entity (Stammdaten)
 
-Das Herkunftsland eines [[label|Labels]]. Country ist eine eigenständige Entität mit einem vollständigen Ländernamen und einem Ländercode (ISO 3166). Country enthält ausschließlich Stammdaten und hat keine eigene fachliche Verhaltenslogik.
+Das Herkunftsland eines [Labels](label). Country ist eine eigenständige Entität mit einem vollständigen Ländernamen und einem Ländercode (ISO 3166). Country enthält ausschließlich Stammdaten und hat keine eigene fachliche Verhaltenslogik.
 
 **Im Code**: `Country`
 **Abgrenzung**: Country hat keinen `user_id`-Bezug — es handelt sich um geteilte Stammdaten, nicht um benutzerindividuelle Daten.
@@ -102,7 +102,7 @@ Beschreibt den physischen Typ von Record. Gültige Werte (PostgreSQL-ENUM `recor
 
 **Typ**: Wert (Attribut auf Record Track)
 
-Die physische Seite eines Tonträgers, auf der ein [[record-track|Track]] zu finden ist. Typische Werte: `A`, `B` oder `1`, `2`, `3`. Bei CDs entfällt dieses Konzept fachlich, das Feld ist aber technisch vorhanden.
+Die physische Seite eines Tonträgers, auf der ein [Track](record-track) zu finden ist. Typische Werte: `A`, `B` oder `1`, `2`, `3`. Bei CDs entfällt dieses Konzept fachlich, das Feld ist aber technisch vorhanden.
 
 **Im Code**: `RecordTrack.record_side`
 
@@ -112,7 +112,7 @@ Die physische Seite eines Tonträgers, auf der ein [[record-track|Track]] zu fin
 
 **Typ**: Wert (Enum auf Record)
 
-Der physische Zustand eines [[record|Records]] — Schallplatte oder CD. Die Bewertung folgt dem **Goldmine-Standard** und ist als PostgreSQL-ENUM `record_condition` abgebildet. Gültige Stufen in absteigender Qualität: `Mint`, `NM`, `VG+`, `VG`, `G+`, `G`, `P`. Standardwert: `VG`.
+Der physische Zustand eines [Records](record) — Schallplatte oder CD. Die Bewertung folgt dem **Goldmine-Standard** und ist als PostgreSQL-ENUM `record_condition` abgebildet. Gültige Stufen in absteigender Qualität: `Mint`, `NM`, `VG+`, `VG`, `G+`, `G`, `P`. Standardwert: `VG`.
 
 **Im Code**: `record.condition` (PostgreSQL-ENUM `record_condition`)
 **Siehe**: [[zustandsbewertung]]
@@ -123,7 +123,7 @@ Der physische Zustand eines [[record|Records]] — Schallplatte oder CD. Die Bew
 
 **Typ**: Fachliches Bewertungssystem
 
-Branchenübliches Bewertungssystem für den physischen Zustand von Tonträgern, das von Discogs für den Marktplatz verwendet wird. Definiert sieben Zustandsstufen von `Mint` (perfekt) bis `Poor` (stark beschädigt) mit getrennten Kriterien für Vinyl und CD. In MyMusic ist der Goldmine-Standard die Grundlage für das **Condition**-Feld auf [[record|Record]].
+Branchenübliches Bewertungssystem für den physischen Zustand von Tonträgern, das von Discogs für den Marktplatz verwendet wird. Definiert sieben Zustandsstufen von `Mint` (perfekt) bis `Poor` (stark beschädigt) mit getrennten Kriterien für Vinyl und CD. In MyMusic ist der Goldmine-Standard die Grundlage für das **Condition**-Feld auf [Record](record).
 
 **Siehe**: [[zustandsbewertung]]
 
@@ -133,7 +133,7 @@ Branchenübliches Bewertungssystem für den physischen Zustand von Tonträgern, 
 
 **Typ**: Fachliches Konzept (kein eigenes Objekt im Modell)
 
-Die Gesamtheit aller [[record|Records]] eines Benutzers. Die Sammlung ist implizit über den `user_id`-Filter abgegrenzt. Es gibt keine eigene `Sammlung`-Entität.
+Die Gesamtheit aller [Records](record) eines Benutzers. Die Sammlung ist implizit über den `user_id`-Filter abgegrenzt. Es gibt keine eigene `Sammlung`-Entität.
 
 ---
 
@@ -141,7 +141,7 @@ Die Gesamtheit aller [[record|Records]] eines Benutzers. Die Sammlung ist impliz
 
 **Typ**: Identitätskonzept (extern — [[keycloak]])
 
-Eine Person, die MyMusic nutzt. Der Benutzer wird nicht als eigene Datenbanktabelle geführt. Die Identität und Authentifizierung werden von [[keycloak|Keycloak]] verwaltet. Der `user_id`-Wert aus dem Keycloak-Token ist auf allen benutzerinduvidellen Entitäten (`Record`, `Artist`, `Label`, `Genre`, `RecordTrack`) als Spalte vorhanden und dient der Datentrennung zwischen Benutzern.
+Eine Person, die MyMusic nutzt. Der Benutzer wird nicht als eigene Datenbanktabelle geführt. Die Identität und Authentifizierung werden von [Keycloak](keycloak) verwaltet. Der `user_id`-Wert aus dem Keycloak-Token ist auf allen benutzerinduvidellen Entitäten (`Record`, `Artist`, `Label`, `Genre`, `RecordTrack`) als Spalte vorhanden und dient der Datentrennung zwischen Benutzern.
 
 **Im Code**: kein eigenes Domain-Objekt; `user_id` als Guid/String.
 
@@ -186,7 +186,7 @@ MyMusic gliedert das Backend in vier Layer: Core → Application → Infrastruct
 
 ### Core Layer
 
-Innerster Layer der [[onion-architektur|Onion-Architektur]]. Enthält ausschließlich fachliche Bausteine: Entities, Value Objects, Aggregates und Domain Events. Keine Abhängigkeiten zu Frameworks oder Datenbanktechnologien.
+Innerster Layer der [Onion-Architektur](onion-architektur). Enthält ausschließlich fachliche Bausteine: Entities, Value Objects, Aggregates und Domain Events. Keine Abhängigkeiten zu Frameworks oder Datenbanktechnologien.
 
 ---
 
