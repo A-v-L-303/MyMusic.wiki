@@ -1,6 +1,7 @@
 # Fehler- und Ausnahmekonzept
 
 **Zusammenfassung**: Definiert die Fehlerklassen der Anwendung MyMusic und legt fest, wie jede Klasse dem Benutzer präsentiert wird.
+**Quellen**: Gespräch 2026-05-20
 **Zuletzt aktualisiert**: 2026-05-20
 
 ---

@@ -1,6 +1,7 @@
 # xUnit
 
 **Zusammenfassung**: Test-Framework für .NET. In MyMusic als Test-Stack vorgesehen.
+**Quellen**: Tech Stack Anwendung.md
 **Zuletzt aktualisiert**: 2026-05-16
 
 ---
@@ -16,5 +17,6 @@ Die fachliche Testplanung ist in [[grobe-testplanung]] beschrieben. Sie ist UI- 
 ## Verwandte Seiten
 
 - [[grobe-testplanung]]
+- [[unit-tests]]
 - [[architektur-übersicht]]
-- [[tech-stack-anwendung]]
+- [[tech-s

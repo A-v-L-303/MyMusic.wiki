@@ -68,4 +68,5 @@ Bei jedem neuen Feature sind diese Schritte in dieser Reihenfolge auszuführen:
 - [[cqrs-framework]]
 - [[repository-pattern]]
 - [[domain-regeln]]
-- [[codierrichtlinien]
+- [[codierrichtlinien]]
+- [[design-patterns]]

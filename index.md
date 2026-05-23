@@ -1,7 +1,8 @@
 # Wiki-Index
 
 **Zusammenfassung**: Inhaltsverzeichnis für das gesamte MyMusic-Wiki. Listet alle Wiki-Seiten mit einzeiliger Beschreibung, gegliedert nach Themenbereich.
-**Zuletzt aktualisiert**: 2026-05-18 (3)
+**Quellen**: -
+**Zuletzt aktualisiert**: 2026-05-23
 
 ---
 
@@ -10,7 +11,11 @@
 - [[ausgangssituation]] - Persönlicher Kontext und Motivation für MyMusic.
 - [[projektziel]] - Primär- und Sekundärziel des Projekts.
 - [[ist-analyse]] - Aktueller Zustand der Sammlungsverwaltung.
-- [[ziele]] - Konkrete Funktionsanforderungen je Reiter.
+- [[ziele]] - Vollständige Funktionsanforderungen: CRUD je Reiter, Dashboard, Volltext-Suche, optionale Features und zurückgestellte Anforderungen.
+- [[feature-roadmap]] - MVP-Definition und Phaseneinteilung aller Features.
+- [[nicht-funktionale-anforderungen]] - Geplante Qualitätsziele: Antwortzeiten, Skalierbarkeit, Verfügbarkeit, Browser-Kompatibilität, Responsiveness und Datenmenge.
+- [[deployment-konzept]] - Deployment-Strategie für Development und Production.
+- [[backup-konzept]] - Strategie zur Datensicherung und Wiederherstellung in der Production-Umgebung.
 
 ## Architektur
 
@@ -22,7 +27,14 @@
 - [[repository-pattern]] - Generisches Repository für Datenzugriff.
 - [[application-layer]] - Verzeichnisstruktur, ResponseBuilder, ExceptionManager und Feature-Checkliste.
 - [[design-patterns]] - Überblick aller eingesetzten Design Patterns.
+- [[aspire-orchestrierung]] - Konkrete Planung: Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
+- [[fehler-und-ausnahmekonzept]] - Fehlerklassen und deren Darstellung im Frontend (Modal, Inline, Redirect).
+- [[api-endpunkte]] - Planungsübersicht aller REST-Endpunkte mit HTTP-Methode, Pfad und Zweck.
+
+## Entwicklung
+
 - [[codierrichtlinien]] - Namenskonventionen, Strukturregeln und Verbote für Backend und Frontend.
+- [[domain-regeln]] - Verbindliche Coding-Regeln für Entitäten und Value Objects.
 
 ## Tech-Stack
 
@@ -39,6 +51,10 @@
 - [[xunit]] - Test-Framework für .NET.
 - [[swagger]] - OpenAPI-Spezifikation und UI für die Endpunkte.
 
+## Sicherheit
+
+- [[sicherheitskonzept]] - Status-Übersicht aller sicherheitsrelevanten Themen: Authentifizierung, Autorisierung, CORS, TLS, Secret Management u.a.
+
 ## Test
 
 - [[grobe-testplanung]] - Sechs übergeordnete Prüfkriterien.
@@ -47,13 +63,18 @@
 ## Datenbank
 
 - [[er-modell]] - Vollständiges ER-Modell mit allen Tabellen, Feldern und Kardinalitäten.
+- [[tabellenschema]] - PostgreSQL DDL-Schema mit Datentypen, Constraints und Fremdschlüsseln.
 
 ## Domain
 
-- [[domain-regeln]] - Verbindliche Coding-Regeln für Entitäten und Value Objects.
 - [[record]] - Schallplatten und CDs.
+- [[zustandsbewertung]] - Goldmine-Standard: Zustandsstufen für Vinyl und CD (Mint bis Poor).
 - [[record-track]] - Einzelne Tracks eines Records.
 - [[artist]] - Künstler.
 - [[label]] - Musiklabels.
 - [[genre]] - Musikgenres, referenziert auf Track-Ebene.
 - [[country]] - Herkunftsländer der Labels.
+
+## Glossar
+
+- [[glossar]] - Verbindliche Begriffsdefinitionen: Bounded Context, Architektur-Bausteine, CQRS und projektspezifische Komponenten.

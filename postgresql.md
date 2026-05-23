@@ -1,6 +1,7 @@
 # PostgreSQL
 
 **Zusammenfassung**: Relationale Datenbank als Persistenzschicht in MyMusic. Zugriff erfolgt über [[entity-framework]] im Infrastructure Layer.
+**Quellen**: Datenbank Änderung.md
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---

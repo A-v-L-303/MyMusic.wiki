@@ -142,8 +142,6 @@ Eine Person, die MyMusic nutzt. Der Benutzer wird nicht als eigene Datenbanktabe
 
 ---
 
----
-
 ## Architektur-Begriffe
 
 ### Domain-Driven Design (DDD)
@@ -313,4 +311,12 @@ Service-Interface, das die `user_id` des aktuell eingeloggten Benutzers aus dem 
 - [[application-layer]]
 - [[repository-pattern]]
 - [[record]]
--
+- [[record-track]]
+- [[artist]]
+- [[label]]
+- [[genre]]
+- [[country]]
+- [[er-modell]]
+- [[architektur-übersicht]]
+- [[sicherheitskonzept]]
+     

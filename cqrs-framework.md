@@ -16,11 +16,15 @@ Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflec
 - Query implementiert `IQuery<TResponse>`
 - Handler implementiert `ICommandHandler<TCommand, TResponse>` bzw. `IQueryHandler<TQuery, TResponse>`
 
+(Quelle: CQRS Framework.md)
+
 ## Commands
 
 - Properties mit Setter — keine DataAnnotations, Validierung erfolgt über FluentValidation als Pipeline-Decorator (siehe [[sicherheitskonzept]])
 - Verschachtelte Feature-Request-Objekte als `record`
 - Delete-Commands: nur Konstruktor mit ID, kein Setter
+
+(Quelle: CQRS Framework.md)
 
 ## Queries
 
@@ -28,6 +32,8 @@ Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflec
 - `GetAll`-Query nimmt immer `userId`
 - `GetById`-Query nimmt immer die Entitäts-ID
 - Rückgabetyp `GetAll`: `IEnumerable<T>` (nicht `List<T>`)
+
+(Quelle: CQRS Framework.md)
 
 ## Handler
 
@@ -49,4 +55,6 @@ Ein Handler kann mehrere Query-Interfaces implementieren.
 ## Verwandte Seiten
 
 - [[cqrs]]
-- [[repo
+- [[repository-pattern]]
+- [[architektur-übersicht]]
+- [[domain-driven-design]]

@@ -1,6 +1,7 @@
 # Ausgangssituation
 
 **Zusammenfassung**: Ausgangslage für das Projekt MyMusic - umfangreiche physische Schallplattensammlung mit ineffizienter Suche, gleichzeitig Bewerbungskontext als Fachinformatiker für Anwendungsentwicklung.
+**Quellen**: Ausgangssituation.md
 **Zuletzt aktualisiert**: 2026-05-19
 
 ---

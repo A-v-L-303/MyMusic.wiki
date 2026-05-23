@@ -56,3 +56,4 @@ Value Objects ergänzen Entitäten um wertebasierte Konzepte ohne eigene Identit
 - [[label]]
 - [[genre]]
 - [[record-track]]
+- [[application-layer]]

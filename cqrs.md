@@ -1,6 +1,7 @@
 # CQRS
 
 **Zusammenfassung**: Command Query Responsibility Segregation - schreibende und lesende Operationen werden in getrennte Modelle und Pfade aufgeteilt. In MyMusic als Eigenentwicklung umgesetzt, siehe [[cqrs-framework]].
+**Quellen**: Architektur.md, CQRS Framework.md
 **Zuletzt aktualisiert**: 2026-05-16
 
 ---

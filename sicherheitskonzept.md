@@ -147,3 +147,4 @@ Zu verwaltende Geheimnisse: Keycloak Admin-Credentials, PostgreSQL-Passwort. Kei
 - [[dotnet-aspire]]
 - [[serilog-seq]]
 - [[swagger]]
+- [[nicht-funktionale-anforderungen]]

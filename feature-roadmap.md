@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Mindestumfang für die erste lauffähige Version (MVP) und Phaseneinteilung aller Features aus [[ziele]].
 **Quellen**: ziele.md
-**Zuletzt aktualisiert**: 2026-05-21
+**Zuletzt aktualisiert**: 2026-05-23
 
 ---
 
@@ -10,7 +10,7 @@
 
 Ein MVP gilt als erreicht, wenn folgendes Szenario vollständig durchgespielt werden kann:
 
-> Ein Benutzer kann sich anmelden, einen Record mit Tracks anlegen, die Sammlung durchsuchen, filtern und sortieren sowie Einträge bearbeiten und löschen.
+> Ein Benutzer kann sich anmelden, einen Record mit Tracks anlegen (wahlweise durch Discogs-Metadaten vorausgefüllt), die Sammlung durchsuchen, filtern und sortieren, den physischen Zustand eines Tonträgers bewerten sowie Einträge bearbeiten und löschen.
 
 Alle Features, die für dieses Szenario notwendig sind, gehören zum MVP.
 
@@ -58,31 +58,25 @@ Mindestumfang für eine erste lauffähige Version.
 - Anmeldung über [[keycloak]] (Authorization Code + PKCE)
 - Mandantentrennung: jeder Benutzer sieht nur seine eigenen Daten
 
----
+### Dashboard / Statistik
 
-## Phase 2 — Erweiterung
+- Anzahl Records je Format, Top Artists, Top Labels, Verteilung nach Erscheinungsjahr
 
-Features die nützlich sind, aber für den Kernbetrieb nicht zwingend notwendig.
+### Volltext-Suche
 
-- **Dashboard / Statistik**: Anzahl Records je Format, Top Artists, Top Labels, Verteilung nach Erscheinungsjahr
-- **Volltext-Suche**: Globale Suche über Records, Artists, Labels in einer kombinierten Ansicht
-- **CSV-Export**: Export der gesamten Sammlung als CSV-Datei (kein Import)
+- Globale Suche über Records, Artists, Labels in einer kombinierten Ansicht
 
----
+### Discogs-API-Integration
 
-## Phase 3 — Optional
+- Metadaten-Suche beim Anlegen eines Records; Treffer als Vorausfüllung, manuell editierbar
 
-Nice-to-have, kein definierter Zeitpunkt.
+### Zustandsbewertung
 
-- **Discogs-API-Integration**: Metadaten-Suche beim Anlegen eines Records; Treffer als Vorausfüllung, manuell editierbar
-- **Zustandsbewertung**: Physischer Zustand eines Tonträgers (Mint, VG+, VG); erfordert Erweiterung des Datenmodells
+- Physischer Zustand eines Tonträgers (Mint, VG+, VG); erfordert Erweiterung des Datenmodells
 
 ---
 
 ## Verwandte Seiten
 
 - [[ziele]]
-- [[projektziel]]
-- [[api-endpunkte]]
-- [[nicht-funktionale-anforderungen]]
-- 
+- [[projektzie

@@ -49,4 +49,5 @@ Der Hosting-Anbieter (VPS / Root-Server) ist noch nicht entschieden.
 - [[sicherheitskonzept]]
 - [[backup-konzept]]
 - [[keycloak]]
-- [[postgr
+- [[postgresql]]
+- [[serilog-seq]]

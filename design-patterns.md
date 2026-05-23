@@ -1,6 +1,7 @@
 # Design Patterns
 
 **Zusammenfassung**: Überblick aller in MyMusic eingesetzten Design Patterns mit Zweck und Ablageort.
+**Quellen**: Design-Patterns.md
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---

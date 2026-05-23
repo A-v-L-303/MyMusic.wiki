@@ -1,7 +1,8 @@
 # Aspire-Orchestrierung
 
 **Zusammenfassung**: Konkrete Planung der .NET Aspire-Orchestrierung für MyMusic — Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
-**Zuletzt aktualisiert**: 2026-05-19
+**Quellen**: aspire-orchestrierung-planung.md
+**Zuletzt aktualisiert**: 2026-05-23
 
 ---
 
@@ -78,9 +79,12 @@ Aspire-Container sind per Default ephemer — PostgreSQL-Daten gehen bei jedem N
 
 Zu klären vor der Implementierung:
 
-- Realm und Client müssen beim ersten Start konfiguriert werden (Import via JSON oder manuell)
 - Health Check für Keycloak definieren, damit die API nicht vor Keycloak-Readiness startet
 - Admin-Credentials als Secret oder Env-Variable verwalten — nicht hardcoded im AppHost
+
+Entschieden (siehe [[sicherheitskonzept]]):
+
+- Realm und Client werden per JSON-Import eingerichtet — reproduzierbar und versionierbar
 
 ---
 
@@ -103,5 +107,4 @@ Die API bekommt keine DDL-Rechte. Das verhindert, dass Anwendungscode versehentl
 - [[keycloak]]
 - [[angular]]
 - [[serilog-seq]]
-- [[minimal-api]]
-- [[architektur-übersicht]]
+- [[m

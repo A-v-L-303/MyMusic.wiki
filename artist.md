@@ -18,7 +18,7 @@ Im Reiter Artist sind möglich:
 
 ## Attribute
 
-Aus dem ER-Modell (Quelle: ER-Modell MyMusic.png):
+Aus dem ER-Modell:
 
 | Feld | Beschreibung |
 |---|---|
@@ -37,4 +37,4 @@ Aus dem ER-Modell (Quelle: ER-Modell MyMusic.png):
 - [[record-track]]
 - [[er-modell]]
 - [[ziele]]
-- [[domain-driven-
+- [[domain-driven-design]]

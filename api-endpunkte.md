@@ -1,8 +1,8 @@
 # API-Endpunkte
 
 **Zusammenfassung**: Planungsübersicht aller REST-Endpunkte der MyMusic-Anwendung mit HTTP-Methode, Pfad und Zweck. Kein Implementierungsdetail.
-
-**Zuletzt aktualisiert**: 2026-05-20
+**Quellen**: ziele.md, er-modell.md
+**Zuletzt aktualisiert**: 2026-05-22
 
 ---
 
@@ -105,12 +105,11 @@ Countries haben keine CRUD-Maske. Sie werden als Referenz für das Label-Formula
 
 ---
 
-## Optional
+## Discogs
 
 | Methode | Pfad | Beschreibung |
 |---|---|---|
 | GET | /discogs/search?q=... | Discogs-Metadaten-Lookup (serverseitig proxyen — API-Token bleibt im Backend) |
-| GET | /export/csv | CSV-Export der gesamten Sammlung (Records, Artists, Labels) |
 
 ---
 

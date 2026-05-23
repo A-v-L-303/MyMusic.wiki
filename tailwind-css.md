@@ -1,6 +1,7 @@
 # Tailwind CSS
 
 **Zusammenfassung**: Utility-First-CSS-Framework für das Styling der Angular-Benutzeroberfläche in MyMusic.
+**Quellen**: Änderung Tech-Stack.md
 **Zuletzt aktualisiert**: 2026-05-17
 
 ---

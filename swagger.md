@@ -1,6 +1,7 @@
 # Swagger
 
 **Zusammenfassung**: OpenAPI-basierte Spezifikation und UI für HTTP-APIs. In MyMusic zur Dokumentation und Erkundung der Minimal-API-Endpunkte vorgesehen.
+**Quellen**: Tech Stack Anwendung.md
 **Zuletzt aktualisiert**: 2026-05-16
 
 ---

@@ -1,6 +1,7 @@
 # Country
 
 **Zusammenfassung**: Entität für Länder in MyMusic. Wird auf Label-Ebene referenziert und ermöglicht die Filterung nach Herkunftsland des Labels.
+**Quellen**: ER-Modell MyMusic.png
 **Zuletzt aktualisiert**: 2026-05-18
 
 ---

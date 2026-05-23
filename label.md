@@ -18,7 +18,7 @@ Im Reiter Label sind möglich:
 
 ## Attribute
 
-Aus dem ER-Modell (Quelle: ER-Modell MyMusic.png):
+Aus dem ER-Modell:
 
 | Feld | Beschreibung |
 |---|---|
@@ -40,4 +40,4 @@ Aus dem ER-Modell (Quelle: ER-Modell MyMusic.png):
 - [[artist]]
 - [[er-modell]]
 - [[ziele]]
-- [[domain-driven-
+- [[domain-driven-design]]

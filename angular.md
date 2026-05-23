@@ -1,13 +1,20 @@
 # Angular
 
 **Zusammenfassung**: Frontend-Framework von Google. In MyMusic in Version 21 als Client-Anwendung im Frontend-Layer.
-**Zuletzt aktualisiert**: 2026-05-18
+**Quellen**: Tech Stack Anwendung.md, Architektur.md, Änderung Tech-Stack.md, aspire-orchestrierung-planung.md
+**Zuletzt aktualisiert**: 2026-05-23
 
 ---
 
 ## Verwendung in MyMusic
 
 Der Client ist eine Angular-21-Anwendung. Sie konsumiert die Backend-Endpunkte direkt. Für das Styling wird [[tailwind-css]] eingesetzt.
+
+## Aspire-Integration
+
+Angular läuft in Aspire über `AddNpmApp()` (Dev) bzw. als Container (Prod). Es startet als letzter Dienst, nachdem die API bereit ist.
+
+Aspire kann den API-Endpunkt nicht direkt in den Angular-Build injizieren. Angular lädt stattdessen eine `runtime-config.json` beim App-Start — der Wert darin kommt aus der Aspire-Umgebung zur Laufzeit.
 
 ## Funktionsumfang
 
@@ -16,13 +23,10 @@ Die UI realisiert die in [[ziele]] beschriebenen Reiter:
 - Record (Card-Ansicht, Filter nach Name, Artist, Label, Erscheinungsjahr, Land)
 - Artist (Tabellenansicht, Filter nach Name, Label)
 - Label (Tabellenansicht, Filter nach Name, Land)
+- Genre (Tabellenansicht, Filter nach Name)
+- Dashboard / Statistik (Anzahl Records je Format, Top Artists, Top Labels, Jahresverteilung)
 
 ## Verwandte Seiten
 
 - [[ziele]]
-- [[record]]
-- [[artist]]
-- [[label]]
-- [[tailwind-css]]
-- [[architektur-übersicht]]
-- [[tech-stack-anwendung]]
+- [
