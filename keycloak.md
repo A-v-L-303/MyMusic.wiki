@@ -12,7 +12,11 @@ Keycloak 26.5 ist Teil des Tech Stacks. Es läuft als Container-Ressource und wi
 
 Die API-Verbindung zu Keycloak erfolgt über eine Env-Variable (`WithEnvironment()`) — Aspire injiziert die Authority URL nicht automatisch.
 
-Vor der Implementierung offen: Realm/Client-Konfiguration (Import via JSON oder manuell), Health Check, Verwaltung der Admin-Credentials als Secret.
+Konfigurationsentscheidungen (siehe [[aspire-orchestrierung]]):
+
+- **Health Check**: HTTP-Check auf `/health/ready`, API wartet via `WaitFor()` auf Keycloak-Readiness.
+- **Realm/Client-Import**: Per `--import-realm`-Flag beim Containerstart, JSON-Datei versioniert im Repository unter `/keycloak/`.
+- **Admin-Credentials**: Aspire-Parameter mit `secret: true`, Wert über `dotnet user-secrets` im AppHost — kein Hardcode, kein Commit.
 
 ## Bezug zu CQRS
 

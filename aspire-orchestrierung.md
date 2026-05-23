@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Konkrete Planung der .NET Aspire-Orchestrierung für MyMusic — Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
 **Quellen**: aspire-orchestrierung-planung.md
-**Zuletzt aktualisiert**: 2026-05-23
+**Zuletzt aktualisiert**: 2026-05-23 (Keycloak-Konfiguration entschieden)
 
 ---
 
@@ -75,12 +75,15 @@ Aspire-Container sind per Default ephemer — PostgreSQL-Daten gehen bei jedem N
 
 ---
 
-## Keycloak-Offene Punkte
+## Keycloak-Konfiguration
 
-Zu klären vor der Implementierung:
+Alle drei Punkte entschieden:
 
-- Health Check für Keycloak definieren, damit die API nicht vor Keycloak-Readiness startet
-- Admin-Credentials als Secret oder Env-Variable verwalten — nicht hardcoded im AppHost
+**Health Check**: Keycloak-Container wird mit einem HTTP-Health-Check auf `/health/ready` konfiguriert (Endpunkt ist in Keycloak 26.x standardmäßig aktiv). Die API wartet via `WaitFor()` auf den Keycloak-Container — sie startet erst, wenn Keycloak den Status "ready" meldet.
+
+**JSON-Import-Prozess**: Keycloak wird beim Start mit dem `--import-realm`-Flag gestartet. Die Realm-JSON-Datei liegt versioniert im Repository unter `/keycloak/` und wird in den Container gemountet. Keycloak importiert beim Start automatisch alle Dateien aus dem Import-Verzeichnis — reproduzierbar und ohne manuelle Schritte.
+
+**Admin-Credentials**: Verwaltet als Aspire-Parameter mit `secret: true`. Der Wert wird lokal über `dotnet user-secrets` im AppHost gesetzt — kein Hardcode im Code, kein Commit ins Repository. Der Parameter wird als Umgebungsvariable in den Keycloak-Container injiziert.
 
 Entschieden (siehe [[sicherheitskonzept]]):
 
@@ -107,4 +110,5 @@ Die API bekommt keine DDL-Rechte. Das verhindert, dass Anwendungscode versehentl
 - [[keycloak]]
 - [[angular]]
 - [[serilog-seq]]
-- [[m
+- [[minimal-api]]
+- [[architektur-übersicht]]
