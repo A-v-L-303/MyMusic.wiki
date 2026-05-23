@@ -24,6 +24,7 @@
 - [[dotnet-aspire]]
 - [[serilog-seq]]
 - [[xunit]]
+- [[fluent-validation]]
 - [[swagger]]
 
 ## Architektur

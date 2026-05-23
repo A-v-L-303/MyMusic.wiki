@@ -29,6 +29,7 @@
 - [[dotnet-aspire]] - Orchestrierung verteilter .NET-Anwendungen.
 - [[serilog-seq]] - Strukturiertes Logging und Aggregation.
 - [[xunit]] - Test-Framework für .NET.
+- [[fluent-validation]] - Validierungsbibliothek: Pipeline-Decorator vor CQRS-Handlern, keine DataAnnotations auf Commands.
 - [[swagger]] - OpenAPI-Spezifikation und UI für die Endpunkte.
 
 ## Architektur
