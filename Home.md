@@ -26,6 +26,7 @@
 - [[tailwind-css]] - CSS-Framework für das Frontend-Styling.
 - [[keycloak]] - Identitäts- und Zugriffsmanagement.
 - [[angular]] - Frontend-Framework für den Client.
+- [[docker]] - Containerisierungs-Basis für Development und Production.
 - [[dotnet-aspire]] - Orchestrierung verteilter .NET-Anwendungen.
 - [[serilog-seq]] - Strukturiertes Logging und Aggregation.
 - [[xunit]] - Test-Framework für .NET.
