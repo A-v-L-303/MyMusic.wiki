@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Beschreibung der Zustandsstufen für Tonträger (Vinyl, CD) nach dem Goldmine-Standard, wie er auf Discogs verwendet wird.
 **Quellen**: Wie Sie den Zustand von Tonträgern bewerten.md
-**Zuletzt aktualisiert**: 2026-05-23
+**Zuletzt aktualisiert**: 2026-05-28
 
 ---
 
@@ -66,6 +66,16 @@ Entspricht im Allgemeinen ca. **0–5 % des Near-Mint-Wertes**.
 
 ---
 
+## UI-Darstellung
+
+| Kontext | Darstellung |
+|---|---|
+| RecordForm (Formular) | Dropdown mit allen Stufen, Default: VG |
+| RecordCard | Feld mit aktuellem Wert |
+| Detailseite `/records/:id` | Feld mit aktuellem Wert |
+
+---
+
 ## ENUM-Mapping
 
 | Wert  | Bezeichnung      |
@@ -86,3 +96,4 @@ Reihenfolge absteigend nach Qualität. Im [[tabellenschema]] als `record_conditi
 - [[tabellenschema]]
 - [[er-modell]]
 - [[feature-roadmap]]
+- [[ui-ux-konzept]]
