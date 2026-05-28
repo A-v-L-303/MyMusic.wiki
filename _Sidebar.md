@@ -42,6 +42,7 @@
 - [[aspire-orchestrierung]]
 - [[fehler-und-ausnahmekonzept]]
 - [[api-endpunkte]]
+- [[navigation-konzept]]
 - [[angular-projektstruktur]]
 - [[ui-ux-konzept]]
 

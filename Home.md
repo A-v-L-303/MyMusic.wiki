@@ -47,6 +47,7 @@
 - [[aspire-orchestrierung]] - Konkrete Planung: Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
 - [[fehler-und-ausnahmekonzept]] - Fehlerklassen und deren Darstellung im Frontend (Modal, Inline, Redirect).
 - [[api-endpunkte]] - Planungsübersicht aller REST-Endpunkte mit HTTP-Methode, Pfad und Zweck.
+- [[navigation-konzept]] - Tab-Leiste, Option-Dropdown, Suchfeld, User-Bereich, Admin-Tab und Responsive-Verhalten.
 - [[angular-projektstruktur]] - Feature-basierte Ordnerstruktur, Routing-Hierarchie und Komponentenhierarchie der Angular-Anwendung.
 - [[ui-ux-konzept]] - Verbindliche UI/UX-Entscheidungen: Breadcrumbs, Delete-Bestätigung, Discogs-Flow, Empty/Loading States, Login-Flow.
 
