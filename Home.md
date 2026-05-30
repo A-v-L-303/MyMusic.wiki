@@ -1,7 +1,8 @@
 # Wiki-Index
 
 **Zusammenfassung**: Inhaltsverzeichnis für das gesamte MyMusic-Wiki. Listet alle Wiki-Seiten mit einzeiliger Beschreibung, gegliedert nach Themenbereich.
-**Zuletzt aktualisiert**: 2026-05-28
+**Zuletzt aktualisiert**: 2026-05-30
+
 
 ---
 
@@ -10,11 +11,33 @@
 - [[ausgangssituation]] - Persönlicher Kontext und Motivation für MyMusic.
 - [[projektziel]] - Primär- und Sekundärziel des Projekts.
 - [[ist-analyse]] - Aktueller Zustand der Sammlungsverwaltung.
-- [[ziele]] - Konkrete Funktionsanforderungen je Reiter.
+- [[ziele]] - Vollständige Funktionsanforderungen: CRUD je Reiter, Dashboard, Volltext-Suche, optionale Features und zurückgestellte Anforderungen.
 - [[feature-roadmap]] - MVP-Definition und Phaseneinteilung aller Features.
 - [[nicht-funktionale-anforderungen]] - Geplante Qualitätsziele: Antwortzeiten, Skalierbarkeit, Verfügbarkeit, Browser-Kompatibilität, Responsiveness und Datenmenge.
 - [[deployment-konzept]] - Deployment-Strategie für Development und Production.
 - [[backup-konzept]] - Strategie zur Datensicherung und Wiederherstellung in der Production-Umgebung.
+
+## Architektur
+
+- [[architektur-übersicht]] - Gesamtarchitektur und Layer-Aufbau.
+- [[angular-projektstruktur]] - Feature-basierte Ordnerstruktur, Routing-Hierarchie und Komponentenhierarchie der Angular-Anwendung.
+- [[navigation-konzept]] - Tab-Leiste, Option-Dropdown, Suchfeld, User-Bereich, Admin-Tab und Responsive-Verhalten.
+- [[ui-ux-konzept]] - Verbindliche UI/UX-Entscheidungen: Breadcrumbs, Delete-Bestätigung, Discogs-Flow, Empty/Loading States, Login-Flow.
+- [[onion-architektur]] - Architekturmuster für das Backend.
+- [[domain-driven-design]] - Domain-zentrischer Entwurfsansatz.
+- [[cqrs]] - Command Query Responsibility Segregation.
+- [[cqrs-framework]] - Eigenimplementierung des CQRS ohne MediatR.
+- [[repository-pattern]] - Generisches Repository für Datenzugriff.
+- [[application-layer]] - Verzeichnisstruktur, ResponseBuilder, ExceptionManager und Feature-Checkliste.
+- [[design-patterns]] - Überblick aller eingesetzten Design Patterns.
+- [[aspire-orchestrierung]] - Konkrete Planung: Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
+- [[fehler-und-ausnahmekonzept]] - Fehlerklassen und deren Darstellung im Frontend (Modal, Inline, Redirect).
+- [[api-endpunkte]] - Planungsübersicht aller REST-Endpunkte mit HTTP-Methode, Pfad und Zweck.
+
+## Entwicklung
+
+- [[codierrichtlinien]] - Namenskonventionen, Strukturregeln und Verbote für Backend und Frontend.
+- [[domain-regeln]] - Verbindliche Coding-Regeln für Entitäten und Value Objects.
 
 ## Tech-Stack
 
@@ -34,22 +57,19 @@
 - [[swagger]] - OpenAPI-Spezifikation und UI für die Endpunkte.
 - [[discogs-api]] - Externe Metadaten-API; serverseitig proxied über `/discogs/search`.
 
-## Architektur
+## Sicherheit
 
-- [[architektur-übersicht]] - Gesamtarchitektur und Layer-Aufbau.
-- [[onion-architektur]] - Architekturmuster für das Backend.
-- [[domain-driven-design]] - Domain-zentrischer Entwurfsansatz.
-- [[cqrs]] - Command Query Responsibility Segregation.
-- [[cqrs-framework]] - Eigenimplementierung des CQRS ohne MediatR.
-- [[repository-pattern]] - Generisches Repository für Datenzugriff.
-- [[application-layer]] - Verzeichnisstruktur, ResponseBuilder, ExceptionManager und Feature-Checkliste.
-- [[design-patterns]] - Überblick aller eingesetzten Design Patterns.
-- [[aspire-orchestrierung]] - Konkrete Planung: Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
-- [[fehler-und-ausnahmekonzept]] - Fehlerklassen und deren Darstellung im Frontend (Modal, Inline, Redirect).
-- [[api-endpunkte]] - Planungsübersicht aller REST-Endpunkte mit HTTP-Methode, Pfad und Zweck.
-- [[navigation-konzept]] - Tab-Leiste, Option-Dropdown, Suchfeld, User-Bereich, Admin-Tab und Responsive-Verhalten.
-- [[angular-projektstruktur]] - Feature-basierte Ordnerstruktur, Routing-Hierarchie und Komponentenhierarchie der Angular-Anwendung.
-- [[ui-ux-konzept]] - Verbindliche UI/UX-Entscheidungen: Breadcrumbs, Delete-Bestätigung, Discogs-Flow, Empty/Loading States, Login-Flow.
+- [[sicherheitskonzept]] - Status-Übersicht aller sicherheitsrelevanten Themen: Authentifizierung, Autorisierung, CORS, TLS, Secret Management u.a.
+
+## Test
+
+- [[grobe-testplanung]] - Sechs übergeordnete Prüfkriterien.
+- [[unit-tests]] - Empfehlungen für Unit Tests je Architekturschicht (Handler, Mediator, ResponseBuilder, Filter).
+
+## Datenbank
+
+- [[er-modell]] - Vollständiges ER-Modell mit allen Tabellen, Feldern und Kardinalitäten.
+- [[tabellenschema]] - PostgreSQL DDL-Schema mit Datentypen, Constraints und Fremdschlüsseln.
 
 ## Domain
 
@@ -61,24 +81,13 @@
 - [[genre]] - Musikgenres, referenziert auf Track-Ebene.
 - [[country]] - Herkunftsländer der Labels.
 
-## Datenbank
+## Design System
 
-- [[er-modell]] - Vollständiges ER-Modell mit allen Tabellen, Feldern und Kardinalitäten.
-- [[tabellenschema]] - PostgreSQL DDL-Schema mit Datentypen, Constraints und Fremdschlüsseln.
-
-## Test
-
-- [[grobe-testplanung]] - Sechs übergeordnete Prüfkriterien.
-- [[unit-tests]] - Empfehlungen für Unit Tests je Architekturschicht (Handler, Mediator, ResponseBuilder, Filter).
-
-## Sicherheit
-
-- [[sicherheitskonzept]] - Status-Übersicht aller sicherheitsrelevanten Themen: Authentifizierung, Autorisierung, CORS, TLS, Secret Management u.a.
-
-## Entwicklung
-
-- [[codierrichtlinien]] - Namenskonventionen, Strukturregeln und Verbote für Backend und Frontend.
-- [[domain-regeln]] - Verbindliche Coding-Regeln für Entitäten und Value Objects.
+- [[design-system-überblick]] - Zweck, Dateistruktur, visuelle Grundlagen und Verwendungshinweise des Design Systems.
+- [[design-tokens]] - Alle Foundation-Tokens: Farb-Skalen, semantische Farben (Light/Dark), Typografie, Abstände, Radien, Elevation und Motion.
+- [[komponenten-klassen]] - Alle CSS-Klassen: Buttons, Formfelder, Karten, Badges, Grade-Badges (Goldmine), Tabs, AppBar, Modal und Zustands-Klassen.
+- [[tailwind-integration]] - Tailwind v3-Theme-Konfiguration, Farb-Aliases, Dark-Mode-Setup und Token-Mapping auf Utility-Klassen.
+- [[ui-kit]] - Hi-Fi-Demo des Frontends: alle Oberflächen mit Mock-Daten im Browser öffenbar.
 
 ## Glossar
 

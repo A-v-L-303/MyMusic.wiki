@@ -46,6 +46,14 @@
 - [[angular-projektstruktur]]
 - [[ui-ux-konzept]]
 
+## Design System
+
+- [[design-system-überblick]]
+- [[design-tokens]]
+- [[komponenten-klassen]]
+- [[tailwind-integration]]
+- [[ui-kit]]
+
 ## Domain
 
 - [[record]]

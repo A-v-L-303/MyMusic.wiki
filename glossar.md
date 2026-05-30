@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Verbindliche Begriffsdefinitionen für MyMusic — fachliche Begriffe des Bounded Context, Architektur-Bausteine, CQRS-Begriffe und projektspezifische Komponenten.
 **Quellen**: Projektziel.md, Ziele festlegen.md, ER-Modell MyMusic.png, Architektur.md, CQRS Framework.md, Application Layer.md
-**Zuletzt aktualisiert**: 2026-05-28
+**Zuletzt aktualisiert**: 2026-05-30
 
 ---
 
@@ -18,9 +18,9 @@ MyMusic hat einen einzigen Bounded Context: die **private Musiksammlung eines Be
 
 **Typ**: Aggregate Root (Entity)
 
-Ein physischer Tonträger aus der privaten Sammlung des Benutzers — konkret eine Schallplatte oder eine CD. Record ist das zentrale Objekt der Anwendung und dient als Aggregate Root: alle zugehörigen [Tracks](record-track) werden über Record verwaltet.
+Ein physischer Tonträger aus der privaten Sammlung des Benutzers — konkret eine Schallplatte oder eine CD. Record ist das zentrale Objekt der Anwendung und dient als Aggregate Root: alle zugehörigen [[record-track|Tracks]] werden über Record verwaltet.
 
-Record hat immer genau ein [Label](label). Zusätzlich kann Record einen [Artist](artist) als Hauptkünstler haben — dies ist optional (z.B. kein Hauptkünstler bei Compilations). Das Erscheinungsjahr und das Format sind Pflichtinformationen zur eindeutigen Identifikation des Tonträgers.
+Record hat immer genau ein [[label|Label]]. Zusätzlich kann Record einen [[artist|Artist]] als Hauptkünstler haben — dies ist optional (z.B. kein Hauptkünstler bei Compilations). Das Erscheinungsjahr und das Format sind Pflichtinformationen zur eindeutigen Identifikation des Tonträgers.
 
 **Im Code**: `Record`
 **Abgrenzung**: Der Begriff "Album" wird im Fachmodell nicht verwendet. Das Format `Album` ist ein möglicher Wert des Felds `format`, aber kein eigenes Konzept.
@@ -31,9 +31,9 @@ Record hat immer genau ein [Label](label). Zusätzlich kann Record einen [Artist
 
 **Typ**: Entity (Teil des Record-Aggregats)
 
-Ein einzelner Musiktitel auf einem [Record](record). Ein Track ist immer genau einem Record zugeordnet und kann nicht eigenständig existieren. Die Position eines Tracks wird durch `record_side` (z.B. A, B) und `track_number` bestimmt.
+Ein einzelner Musiktitel auf einem [[record|Record]]. Ein Track ist immer genau einem Record zugeordnet und kann nicht eigenständig existieren. Die Position eines Tracks wird durch `record_side` (z.B. A, B) und `track_number` bestimmt.
 
-Ein Track hat einen eigenen [Artist](artist), der vom Hauptkünstler von Record abweichen kann (z.B. bei Samplern oder Feature-Künstlern). Er trägt ebenfalls ein [Genre](genre).
+Ein Track hat einen eigenen [[artist|Artist]], der vom Hauptkünstler von Record abweichen kann (z.B. bei Samplern oder Feature-Künstlern). Er trägt ebenfalls ein [[genre|Genre]].
 
 **Im Code**: `RecordTrack`
 **Abgrenzung**: "Track" allein ist das gebräuchliche Kurzwort. Im Code-Naming wird stets `RecordTrack` verwendet, um die Zugehörigkeit zum Record-Aggregat explizit zu machen.
@@ -59,7 +59,7 @@ Beide Rollen referenzieren dieselbe `Artist`-Entität und sind konzeptionell kla
 
 **Typ**: Entity
 
-Das Musiklabel, das Record veröffentlicht hat. Record ist genau einem Label zugeordnet. Ein Label hat ein [Herkunftsland](country), über das Records indirekt nach Land gefiltert werden können.
+Das Musiklabel, das Record veröffentlicht hat. Record ist genau einem Label zugeordnet. Ein Label hat ein [[country|Herkunftsland]], über das Records indirekt nach Land gefiltert werden können.
 
 **Im Code**: `Label`
 
@@ -69,7 +69,7 @@ Das Musiklabel, das Record veröffentlicht hat. Record ist genau einem Label zug
 
 **Typ**: Entity
 
-Die Musikrichtung eines [Tracks](record-track). Genre ist eine normalisierte, eigenständige Entität — kein Freitextfeld. Dadurch bleibt die Schreibweise konsistent und die Filterbarkeit ist gewährleistet.
+Die Musikrichtung eines [[record-track|Tracks]]. Genre ist eine normalisierte, eigenständige Entität — kein Freitextfeld. Dadurch bleibt die Schreibweise konsistent und die Filterbarkeit ist gewährleistet.
 
 Genre wird ausschließlich auf Track-Ebene vergeben, nicht auf Record-Ebene.
 
@@ -81,7 +81,7 @@ Genre wird ausschließlich auf Track-Ebene vergeben, nicht auf Record-Ebene.
 
 **Typ**: Entity (Stammdaten)
 
-Das Herkunftsland eines [Labels](label). Country ist eine eigenständige Entität mit einem vollständigen Ländernamen und einem Ländercode (ISO 3166). Country enthält ausschließlich Stammdaten und hat keine eigene fachliche Verhaltenslogik.
+Das Herkunftsland eines [[label|Labels]]. Country ist eine eigenständige Entität mit einem vollständigen Ländernamen und einem Ländercode (ISO 3166). Country enthält ausschließlich Stammdaten und hat keine eigene fachliche Verhaltenslogik.
 
 **Im Code**: `Country`
 **Abgrenzung**: Country hat keinen `user_id`-Bezug — es handelt sich um geteilte Stammdaten, nicht um benutzerindividuelle Daten.
@@ -102,7 +102,7 @@ Beschreibt den physischen Typ von Record. Gültige Werte (PostgreSQL-ENUM `recor
 
 **Typ**: Wert (Attribut auf Record Track)
 
-Die physische Seite eines Tonträgers, auf der ein [Track](record-track) zu finden ist. Typische Werte: `A`, `B` oder `1`, `2`, `3`. Bei CDs entfällt dieses Konzept fachlich, das Feld ist aber technisch vorhanden.
+Die physische Seite eines Tonträgers, auf der ein [[record-track|Track]] zu finden ist. Typische Werte: `A`, `B` oder `1`, `2`, `3`. Bei CDs entfällt dieses Konzept fachlich, das Feld ist aber technisch vorhanden.
 
 **Im Code**: `RecordTrack.record_side`
 
@@ -112,10 +112,10 @@ Die physische Seite eines Tonträgers, auf der ein [Track](record-track) zu find
 
 **Typ**: Wert (Enum auf Record)
 
-Der physische Zustand eines [Records](record) — Schallplatte oder CD. Die Bewertung folgt dem [Goldmine-Standard](glossar) und ist als PostgreSQL-ENUM `record_condition` abgebildet. Gültige Stufen in absteigender Qualität: `Mint`, `NM`, `VG+`, `VG`, `G+`, `G`, `P`. Standardwert: `VG`.
+Der physische Zustand eines [[record|Records]] — Schallplatte oder CD. Die Bewertung folgt dem [[glossar|Goldmine-Standard]] und ist als PostgreSQL-ENUM `record_condition` abgebildet. Gültige Stufen in absteigender Qualität: `Mint`, `NM`, `VG+`, `VG`, `G+`, `G`, `P`. Standardwert: `VG`.
 
 **Im Code**: `record.condition` (PostgreSQL-ENUM `record_condition`)
-**Siehe**: [zustandsbewertung](zustandsbewertung)
+**Siehe**: [[zustandsbewertung]]
 
 ---
 
@@ -123,9 +123,9 @@ Der physische Zustand eines [Records](record) — Schallplatte oder CD. Die Bewe
 
 **Typ**: Fachliches Bewertungssystem
 
-Branchenübliches Bewertungssystem für den physischen Zustand von Tonträgern, das von Discogs für den Marktplatz verwendet wird. Definiert sieben Zustandsstufen von `Mint` (perfekt) bis `Poor` (stark beschädigt) mit getrennten Kriterien für Vinyl und CD. In MyMusic ist der Goldmine-Standard die Grundlage für das [Condition](glossar)-Feld auf [Record](record).
+Branchenübliches Bewertungssystem für den physischen Zustand von Tonträgern, das von Discogs für den Marktplatz verwendet wird. Definiert sieben Zustandsstufen von `Mint` (perfekt) bis `Poor` (stark beschädigt) mit getrennten Kriterien für Vinyl und CD. In MyMusic ist der Goldmine-Standard die Grundlage für das [[glossar|Condition]]-Feld auf [[record|Record]].
 
-**Siehe**: [zustandsbewertung](zustandsbewertung)
+**Siehe**: [[zustandsbewertung]]
 
 ---
 
@@ -133,15 +133,15 @@ Branchenübliches Bewertungssystem für den physischen Zustand von Tonträgern, 
 
 **Typ**: Fachliches Konzept (kein eigenes Objekt im Modell)
 
-Die Gesamtheit aller [Records](record) eines Benutzers. Die Sammlung ist implizit über den `user_id`-Filter abgegrenzt. Es gibt keine eigene `Sammlung`-Entität.
+Die Gesamtheit aller [[record|Records]] eines Benutzers. Die Sammlung ist implizit über den `user_id`-Filter abgegrenzt. Es gibt keine eigene `Sammlung`-Entität.
 
 ---
 
 ### Benutzer (User)
 
-**Typ**: Identitätskonzept (extern — [keycloak](keycloak))
+**Typ**: Identitätskonzept (extern — [[keycloak]])
 
-Eine Person, die MyMusic nutzt. Der Benutzer wird nicht als eigene Datenbanktabelle geführt. Die Identität und Authentifizierung werden von [Keycloak](keycloak) verwaltet. Der `user_id`-Wert aus dem Keycloak-Token ist auf allen benutzerinduvidellen Entitäten (`Record`, `Artist`, `Label`, `Genre`, `RecordTrack`) als Spalte vorhanden und dient der Datentrennung zwischen Benutzern.
+Eine Person, die MyMusic nutzt. Der Benutzer wird nicht als eigene Datenbanktabelle geführt. Die Identität und Authentifizierung werden von [[keycloak|Keycloak]] verwaltet. Der `user_id`-Wert aus dem Keycloak-Token ist auf allen benutzerinduvidellen Entitäten (`Record`, `Artist`, `Label`, `Genre`, `RecordTrack`) als Spalte vorhanden und dient der Datentrennung zwischen Benutzern.
 
 **Im Code**: kein eigenes Domain-Objekt; `user_id` als Guid/String.
 
@@ -170,7 +170,7 @@ Eine Person, die MyMusic nutzt. Der Benutzer wird nicht als eigene Datenbanktabe
 
 Entwurfsansatz, der die fachliche Domäne ins Zentrum der Software stellt. Der Code spiegelt die Fachsprache wider — Klassen, Methoden und Strukturen entsprechen den Begriffen des Bounded Context. In MyMusic ist DDD die Grundlage des Core Layers.
 
-**Siehe**: [domain-driven-design](domain-driven-design)
+**Siehe**: [[domain-driven-design]]
 
 ---
 
@@ -180,13 +180,13 @@ Schichtenarchitektur mit konzentrischen Layern. Abhängigkeiten zeigen ausschlie
 
 MyMusic gliedert das Backend in vier Layer: Core → Application → Infrastructure → API.
 
-**Siehe**: [onion-architektur](onion-architektur)
+**Siehe**: [[onion-architektur]]
 
 ---
 
 ### Core Layer
 
-Innerster Layer der [Onion-Architektur](onion-architektur). Enthält ausschließlich fachliche Bausteine: Entities, Value Objects, Aggregates und Domain Events. Keine Abhängigkeiten zu Frameworks oder Datenbanktechnologien.
+Innerster Layer der [[onion-architektur|Onion-Architektur]]. Enthält ausschließlich fachliche Bausteine: Entities, Value Objects, Aggregates und Domain Events. Keine Abhängigkeiten zu Frameworks oder Datenbanktechnologien.
 
 ---
 
@@ -194,19 +194,19 @@ Innerster Layer der [Onion-Architektur](onion-architektur). Enthält ausschließ
 
 Zweiter Layer. Enthält Use-Cases in Form von Commands und Queries sowie deren Handler. Kapselt die Geschäftslogik und orchestriert den Zugriff auf den Core Layer und die Infrastruktur.
 
-**Siehe**: [application-layer](application-layer)
+**Siehe**: [[application-layer]]
 
 ---
 
 ### Infrastructure Layer
 
-Dritter Layer. Enthält die technischen Implementierungen: Datenbankzugriff via [entity-framework](entity-framework) auf [postgresql](postgresql), konkrete Repository-Implementierungen und externe Dienste.
+Dritter Layer. Enthält die technischen Implementierungen: Datenbankzugriff via [[entity-framework]] auf [[postgresql]], konkrete Repository-Implementierungen und externe Dienste.
 
 ---
 
 ### API Layer
 
-Äußerster Layer. Exponiert die Anwendung nach außen über HTTP-Endpunkte im Stil von [minimal-api](minimal-api). Nimmt Anfragen entgegen, leitet sie als Commands oder Queries an den Application Layer weiter und gibt die Response zurück.
+Äußerster Layer. Exponiert die Anwendung nach außen über HTTP-Endpunkte im Stil von [[minimal-api]]. Nimmt Anfragen entgegen, leitet sie als Commands oder Queries an den Application Layer weiter und gibt die Response zurück.
 
 ---
 
@@ -239,13 +239,13 @@ Objekt ohne eigene Identität — definiert allein durch seine Attributwerte. Zw
 Erzeugungsmuster für Domain-Entities und Value Objects. Der Konstruktor ist `internal` — direkte Instanziierung von außen ist nicht erlaubt. Die einzige öffentliche Einstiegsmethode ist die statische `Create(...)`-Methode. Damit ist es strukturell unmöglich, ein Objekt in einem ungültigen Zustand zu erzeugen.
 
 **Im Code**: `Artist.Create(...)`, `Record.Create(...)`, etc.
-**Siehe**: [domain-regeln](domain-regeln), [design-patterns](design-patterns)
+**Siehe**: [[domain-regeln]], [[design-patterns]]
 
 ---
 
 ### Builder Pattern
 
-Ergänzt die [Factory Method](glossar) für komplexe Objekte mit vielen optionalen Parametern. Ein innerer `Builder` nimmt die Parameter schrittweise über eine Fluent-API entgegen; `Build()` schließt die Konstruktion ab. In MyMusic eingesetzt für Value Objects und den Record-Aufbau.
+Ergänzt die [[glossar|Factory Method]] für komplexe Objekte mit vielen optionalen Parametern. Ein innerer `Builder` nimmt die Parameter schrittweise über eine Fluent-API entgegen; `Build()` schließt die Konstruktion ab. In MyMusic eingesetzt für Value Objects und den Record-Aufbau.
 
 ```csharp
 var features = Record.Create()
@@ -255,7 +255,7 @@ var features = Record.Create()
     .Build();
 ```
 
-**Siehe**: [domain-regeln](domain-regeln), [design-patterns](design-patterns)
+**Siehe**: [[domain-regeln]], [[design-patterns]]
 
 ---
 
@@ -263,7 +263,7 @@ var features = Record.Create()
 
 Domain-Regel: Eine Entität wird nach ihrer Erzeugung nicht mutiert. `Update(...)` gibt stets eine **neue Instanz** zurück — `this` bleibt unverändert. Alle Properties sind `private set` oder `private init`. Das Prinzip gilt für alle Entities im Core Layer.
 
-**Siehe**: [domain-regeln](domain-regeln)
+**Siehe**: [[domain-regeln]]
 
 ---
 
@@ -277,7 +277,7 @@ Ereignis, das eine fachlich relevante Zustandsänderung in der Domain beschreibt
 
 Entwurfsmuster, bei dem Abhängigkeiten (Services, Repositories) nicht im Objekt selbst erzeugt, sondern von außen übergeben werden. In MyMusic werden alle Handler-Abhängigkeiten (`IRepository<T>`, `ExceptionManager`, `ResponseBuilder`) per DI-Container (ASP.NET Core) bereitgestellt. Der Mediator löst Handler ebenfalls aus dem DI-Container auf.
 
-**Siehe**: [cqrs-framework](cqrs-framework), [application-layer](application-layer), [repository-pattern](repository-pattern)
+**Siehe**: [[cqrs-framework]], [[application-layer]], [[repository-pattern]]
 
 ---
 
@@ -286,7 +286,7 @@ Entwurfsmuster, bei dem Abhängigkeiten (Services, Repositories) nicht im Objekt
 ASP.NET Core Interface für globales Fehlerhandling. Fängt unbehandelte Exceptions aus der gesamten Request-Pipeline ab und gibt eine einheitliche HTTP-Antwort zurück. In MyMusic sind alle Endpoints ohne `try-catch` — die Fehlerbehandlung läuft ausschließlich über `IExceptionHandler`.
 
 **Im Code**: wird im API Layer registriert
-**Siehe**: [fehler-und-ausnahmekonzept](fehler-und-ausnahmekonzept), [minimal-api](minimal-api)
+**Siehe**: [[fehler-und-ausnahmekonzept]], [[minimal-api]]
 
 ---
 
@@ -294,7 +294,7 @@ ASP.NET Core Interface für globales Fehlerhandling. Fängt unbehandelte Excepti
 
 Offener Standard für Observability — sammelt Traces, Metrics und Logs aus verteilten Diensten. In MyMusic im `MyMusic.ServiceDefaults`-Projekt konfiguriert: alle Dienste rufen `AddServiceDefaults()` auf und erhalten damit automatisch OpenTelemetry-Instrumentierung.
 
-**Siehe**: [aspire-orchestrierung](aspire-orchestrierung), [dotnet-aspire](dotnet-aspire)
+**Siehe**: [[aspire-orchestrierung]], [[dotnet-aspire]]
 
 ---
 
@@ -302,7 +302,7 @@ Offener Standard für Observability — sammelt Traces, Metrics und Logs aus ver
 
 Mechanismus, mit dem Dienste die Adressen anderer Dienste zur Laufzeit automatisch auflösen — ohne hartcodierte URLs. In MyMusic übernimmt .NET Aspire die Service Discovery: Connection Strings und Endpunkt-URLs werden zur Laufzeit als Umgebungsvariablen injiziert. Ausnahme: der Angular-Client lädt die API-Basis-URL aus einer `runtime-config.json`.
 
-**Siehe**: [aspire-orchestrierung](aspire-orchestrierung), [dotnet-aspire](dotnet-aspire)
+**Siehe**: [[aspire-orchestrierung]], [[dotnet-aspire]]
 
 ---
 
@@ -312,7 +312,7 @@ Mechanismus, mit dem Dienste die Adressen anderer Dienste zur Laufzeit automatis
 
 Architekturprinzip, das schreibende (Command) und lesende (Query) Operationen in getrennte Pfade aufteilt. In MyMusic als Eigenentwicklung umgesetzt — kein MediatR.
 
-**Siehe**: [cqrs](cqrs), [cqrs-framework](cqrs-framework)
+**Siehe**: [[cqrs]], [[cqrs-framework]]
 
 ---
 
@@ -344,7 +344,7 @@ Verarbeitet genau einen Command oder eine Query. Wird per Dependency Injection m
 
 Zentraler Dispatcher des CQRS-Frameworks. Löst den passenden Handler per Reflection aus dem DI-Container auf und leitet den Command oder die Query weiter. Eigenentwicklung — kein MediatR.
 
-**Siehe**: [cqrs-framework](cqrs-framework)
+**Siehe**: [[cqrs-framework]]
 
 ---
 
@@ -352,7 +352,7 @@ Zentraler Dispatcher des CQRS-Frameworks. Löst den passenden Handler per Reflec
 
 Middleware-Schicht, die vor jedem Handler in der CQRS-Pipeline ausgeführt wird. In MyMusic übernimmt ein FluentValidation-Decorator die Eingabevalidierung: Er läuft vor dem eigentlichen Handler, prüft den Command gegen einen `AbstractValidator<T>` und wirft bei Fehler eine Exception (HTTP 400). Commands selbst bleiben reine DTOs ohne DataAnnotations.
 
-**Siehe**: [cqrs-framework](cqrs-framework), [fluent-validation](fluent-validation), [sicherheitskonzept](sicherheitskonzept)
+**Siehe**: [[cqrs-framework]], [[fluent-validation]], [[sicherheitskonzept]]
 
 ---
 
@@ -362,7 +362,7 @@ Middleware-Schicht, die vor jedem Handler in der CQRS-Pipeline ausgeführt wird.
 
 OAuth 2.0 Auth Flow für den Angular-Client. Der Browser erhält keinen Client Secret — stattdessen wird ein kryptografischer `code_verifier` / `code_challenge` ausgetauscht. Kein Implicit Flow. Keycloak ist der Authorization Server.
 
-**Siehe**: [sicherheitskonzept](sicherheitskonzept), [keycloak](keycloak)
+**Siehe**: [[sicherheitskonzept]], [[keycloak]]
 
 ---
 
@@ -370,15 +370,15 @@ OAuth 2.0 Auth Flow für den Angular-Client. Der Browser erhält keinen Client S
 
 JSON Web Token — von Keycloak signiertes Token, das der Angular-Client nach dem Login erhält und bei jeder API-Anfrage im `Authorization`-Header mitsendet. Die `userId` wird in MyMusic **immer** aus dem `sub`-Claim des JWT bezogen — nie aus dem Request-Body oder Routing-Parametern.
 
-**Siehe**: [sicherheitskonzept](sicherheitskonzept), [keycloak](keycloak)
+**Siehe**: [[sicherheitskonzept]], [[keycloak]]
 
 ---
 
 ### Mandantentrennung
 
-Mechanismus, der sicherstellt, dass jeder Benutzer ausschließlich seine eigenen Daten sieht. Technisch umgesetzt durch `userId` als Pflichtparameter in allen Queries und durch die [Ownership-Prüfung](glossar) in Commands. Die `userId` stammt immer aus dem [JWT / sub-Claim](glossar).
+Mechanismus, der sicherstellt, dass jeder Benutzer ausschließlich seine eigenen Daten sieht. Technisch umgesetzt durch `userId` als Pflichtparameter in allen Queries und durch die [[glossar|Ownership-Prüfung]] in Commands. Die `userId` stammt immer aus dem [[glossar|JWT / sub-Claim]].
 
-**Siehe**: [sicherheitskonzept](sicherheitskonzept)
+**Siehe**: [[sicherheitskonzept]]
 
 ---
 
@@ -391,19 +391,19 @@ MyMusic kennt zwei Rollen, vergeben als Keycloak Realm Roles:
 | User | Eigene Sammlung verwalten (CRUD auf eigene Daten) |
 | Admin | Alle User-Rechte + Benutzer inkl. aller Benutzerdaten löschen; Zugriff auf Swagger in Production |
 
-**Siehe**: [sicherheitskonzept](sicherheitskonzept), [keycloak](keycloak)
+**Siehe**: [[sicherheitskonzept]], [[keycloak]]
 
 ---
 
 ### Ownership-Prüfung
 
-Handler-Pattern zur Durchsetzung der [Mandantentrennung](glossar) bei schreibenden Operationen. Ablauf:
+Handler-Pattern zur Durchsetzung der [[glossar|Mandantentrennung]] bei schreibenden Operationen. Ablauf:
 
 1. Ressource per ID aus dem Repository laden
 2. `resource.UserId` mit der `userId` aus dem JWT vergleichen
 3. Bei Mismatch: `NotFoundException` (HTTP 404) — nicht 403, um die Existenz der Ressource nicht zu bestätigen
 
-**Siehe**: [sicherheitskonzept](sicherheitskonzept), [cqrs-framework](cqrs-framework)
+**Siehe**: [[sicherheitskonzept]], [[cqrs-framework]]
 
 ---
 
@@ -416,7 +416,7 @@ HTTP-Mechanismus, der dem Browser erlaubt, Anfragen an eine andere Domain als di
 
 Erlaubte Methoden: `GET`, `POST`, `PUT`, `DELETE`. Erlaubte Header: `Authorization`, `Content-Type`.
 
-**Siehe**: [sicherheitskonzept](sicherheitskonzept)
+**Siehe**: [[sicherheitskonzept]]
 
 ---
 
@@ -427,7 +427,7 @@ HTTP-Response-Header (oder Meta-Tag), der dem Browser vorschreibt, von welchen Q
 - **Lokal**: per `<meta http-equiv>` in `index.html`
 - **Production**: per HTTP-Response-Header vom Webserver (bevorzugt)
 
-**Siehe**: [sicherheitskonzept](sicherheitskonzept)
+**Siehe**: [[sicherheitskonzept]]
 
 ---
 
@@ -435,7 +435,7 @@ HTTP-Response-Header (oder Meta-Tag), der dem Browser vorschreibt, von welchen Q
 
 Mechanismus, der die Anzahl eingehender Anfragen pro Zeiteinheit begrenzt. In MyMusic: globales Limit von **100 Requests pro Minute pro authentifiziertem Benutzer** (`userId` aus JWT). Bei Überschreitung: HTTP 429. Implementiert über die eingebaute ASP.NET Core Middleware (`Microsoft.AspNetCore.RateLimiting`).
 
-**Siehe**: [sicherheitskonzept](sicherheitskonzept), [fehler-und-ausnahmekonzept](fehler-und-ausnahmekonzept)
+**Siehe**: [[sicherheitskonzept]], [[fehler-und-ausnahmekonzept]]
 
 ---
 
@@ -443,15 +443,15 @@ Mechanismus, der die Anzahl eingehender Anfragen pro Zeiteinheit begrenzt. In My
 
 Kurzlebiges JWT, das Keycloak nach erfolgreicher Authentifizierung ausstellt. Der Angular-Client sendet es bei jeder API-Anfrage im `Authorization`-Header. In MyMusic beträgt die Gültigkeitsdauer **5 Minuten**.
 
-**Siehe**: [sicherheitskonzept](sicherheitskonzept), [keycloak](keycloak)
+**Siehe**: [[sicherheitskonzept]], [[keycloak]]
 
 ---
 
 ### Refresh Token
 
-Token, das der Angular-Client verwendet, um ein abgelaufenes [Access Token](glossar) ohne erneuten Login zu erneuern. In MyMusic Gültigkeitsdauer: **30 Minuten (Sliding Expiry)** — der Timer wird bei jeder Nutzung zurückgesetzt.
+Token, das der Angular-Client verwendet, um ein abgelaufenes [[glossar|Access Token]] ohne erneuten Login zu erneuern. In MyMusic Gültigkeitsdauer: **30 Minuten (Sliding Expiry)** — der Timer wird bei jeder Nutzung zurückgesetzt.
 
-**Siehe**: [sicherheitskonzept](sicherheitskonzept), [keycloak](keycloak)
+**Siehe**: [[sicherheitskonzept]], [[keycloak]]
 
 ---
 
@@ -459,9 +459,9 @@ Token, das der Angular-Client verwendet, um ein abgelaufenes [Access Token](glos
 
 ### IRepository\<T\>
 
-Generisches Repository-Interface für den Datenzugriff. Wird direkt per Dependency Injection in jeden Handler injiziert. Die konkrete Implementierung liegt im Infrastructure Layer und basiert auf [entity-framework](entity-framework).
+Generisches Repository-Interface für den Datenzugriff. Wird direkt per Dependency Injection in jeden Handler injiziert. Die konkrete Implementierung liegt im Infrastructure Layer und basiert auf [[entity-framework]].
 
-**Siehe**: [repository-pattern](repository-pattern)
+**Siehe**: [[repository-pattern]]
 
 ---
 
@@ -475,7 +475,7 @@ Eigenständiger Service, der per Dependency Injection in den Handler injiziert w
 
 ### Response-DTO
 
-Datenübertragungsobjekt, das der Handler als Antwort zurückgibt. Wird vom [ResponseBuilder](glossar) aus dem Domain-Objekt erstellt. Enthält ausschließlich die für den Client relevanten Felder.
+Datenübertragungsobjekt, das der Handler als Antwort zurückgibt. Wird vom [[glossar|ResponseBuilder]] aus dem Domain-Objekt erstellt. Enthält ausschließlich die für den Client relevanten Felder.
 
 **Im Code**: `{Entität}Response`, z.B. `RecordResponse`
 
@@ -493,16 +493,141 @@ Zentraler Service für alle Exceptions der Anwendung. Wird in jeden Handler inji
 
 Service-Interface, das die `user_id` des aktuell eingeloggten Benutzers aus dem JWT-Token (sub-Claim) bereitstellt. Wird im Application Layer verwendet, um Datenzugriffe auf die eigenen Datensätze des Benutzers zu beschränken.
 
-**Siehe**: [sicherheitskonzept](sicherheitskonzept)
+**Siehe**: [[sicherheitskonzept]]
 
 ---
 
 ### EntityResponse
 
-Zweites DTO-Konzept neben dem [Response-DTO](glossar). Während `{Entität}Response` das vollständige Antwortobjekt für den Client enthält, liefert `{Entität}EntityResponse` eine flache Referenz auf eine referenzierte Entität (z.B. nur `Id` und `Name` eines Artists). Wird vom [ResponseBuilder](glossar) beim asynchronen Nachladen von Referenzen verwendet.
+Zweites DTO-Konzept neben dem [[glossar|Response-DTO]]. Während `{Entität}Response` das vollständige Antwortobjekt für den Client enthält, liefert `{Entität}EntityResponse` eine flache Referenz auf eine referenzierte Entität (z.B. nur `Id` und `Name` eines Artists). Wird vom [[glossar|ResponseBuilder]] beim asynchronen Nachladen von Referenzen verwendet.
 
 **Im Code**: `{Entität}EntityResponse`, z.B. `ArtistEntityResponse`
-**Siehe**: [application-layer](application-layer), [codierrichtlinien](codierrichtlinien)
+**Siehe**: [[application-layer]], [[codierrichtlinien]]
+
+---
+
+## Design-System-Begriffe
+
+### Design System
+
+**Typ**: Frontend-Ressource
+
+Sammlung aller visuellen Grundlagen und fertiger Komponenten-Klassen, die das Aussehen und Verhalten der MyMusic-Benutzeroberfläche verbindlich festlegen. Besteht aus Foundation-Tokens (`colors_and_type.css`), Komponenten-Klassen (`components.css`), einer Tailwind-Konfiguration und einem Hi-Fi-UI-Kit. Framework-agnostisch — reine CSS, aber vollständig [[tailwind-css|Tailwind]]-kompatibel.
+
+**Siehe**: [[design-system-überblick]]
+
+---
+
+### Design Token
+
+**Typ**: CSS-Custom-Property
+
+Benannte CSS-Variable, die einen wiederverwendbaren Designwert kapselt — z.B. eine Farbe, einen Abstand oder einen Radius. Tokens sind die kleinste Einheit des Design Systems. Änderungen an einem Token wirken sich automatisch auf alle Komponenten aus, die ihn referenzieren.
+
+Zwei Kategorien:
+- **Primitiver Token**: roher Wert einer Skala, z.B. `--green-500: #10b981`
+- **Semantischer Token**: beschreibt Zweck, nicht Wert, z.B. `--accent: var(--green-500)` — wechselt im Dark-Mode
+
+**Siehe**: [[design-tokens]]
+
+---
+
+### Semantischer Token
+
+**Typ**: Design-Token-Konzept
+
+Token, der eine Bedeutung (Rolle, Zweck) trägt statt nur einen rohen Wert. Z.B. `--bg-surface` (Kartenhintergrund) statt `--neutral-0` (weiß). Semantische Tokens wechseln ihren Wert automatisch zwischen Light- und Dark-Mode — konsumierende Komponenten brauchen keine eigene Theme-Logik.
+
+**Siehe**: [[design-tokens]]
+
+---
+
+### Emerald-Akzent
+
+**Typ**: Markenfarbe
+
+Die einzige Akzentfarbe des Design Systems: **Emerald `#10b981`** (Token `--accent`). Sparsam eingesetzt für aktive Tab-Markierungen, Fokus-Ringe, Primäraktionen, Links und kleine Highlights. Flächen mit Akzentfüllung nutzen `--accent-solid` (`#059669`), da Weiß auf `#10b981` den Kontrast nicht besteht. Text und Links auf hellen Flächen nutzen `--accent-text` (`#047857`).
+
+Keine zweite Akzentfarbe. Keine violetten oder blauen Verläufe.
+
+**Siehe**: [[design-tokens]], [[design-system-überblick]]
+
+---
+
+### Light-/Dark-Mode
+
+**Typ**: Theming-Konzept
+
+MyMusic unterstützt zwei visuelle Themes. Umschaltung:
+- Explizit: `data-theme="dark"` am `<html>`-Element aktiviert den Dark-Mode
+- Implizit: ohne Attribut folgt die App der OS-Einstellung (`prefers-color-scheme`)
+- Tailwind: steuert via `darkMode: ["selector", '[data-theme="dark"]']`
+
+Semantische Tokens wechseln automatisch — keine doppelten Klassen notwendig. Im Dark-Mode trennen vor allem Rahmen die Ebenen; Schatten werden tiefer.
+
+**Siehe**: [[design-tokens]], [[tailwind-integration]]
+
+---
+
+### Focus Ring
+
+**Typ**: Barrierefreiheits-Muster
+
+Sichtbarer Fokus-Indikator für alle interaktiven Elemente (Buttons, Inputs, Tabs). In MyMusic immer ein **3px grüner Schatten** (`box-shadow: 0 0 0 3px var(--focus-ring)`), nie ein rohes Browser-`outline`. Gilt ohne Ausnahme — kein Element darf `:focus-visible` ohne sichtbaren Ring bleiben.
+
+**Im Code**: CSS-Variable `--focus-ring` (green-500 @ 35% Deckkraft im Light-Mode, 45% im Dark-Mode)
+**Siehe**: [[komponenten-klassen]]
+
+---
+
+### Grade-Badge
+
+**Typ**: UI-Komponente
+
+Visuelle Darstellung des [[zustandsbewertung|Goldmine-Zustands]] eines [[record|Records]] in der Benutzeroberfläche. Jede Stufe hat eine eigene Farbkodierung (Grün → Amber → Rot für M/NM/VG+ → VG/G → F/P). **Immer mit Buchstabencode** (M, NM, VG+, …) — nie nur Farbe, da Barrierefreiheits-Pflicht.
+
+CSS-Klassen: `.grade-m`, `.grade-nm`, `.grade-vgp`, `.grade-vg`, `.grade-g`, `.grade-f`, `.grade-p`
+
+**Siehe**: [[komponenten-klassen]], [[zustandsbewertung]]
+
+---
+
+### Lucide
+
+**Typ**: Icon-Set
+
+Das verbindliche Icon-Set für MyMusic — [lucide.dev](https://lucide.dev). Charakteristik: 2px-Strich, runde Enden und Verbindungen. Passt zum klaren, technischen Charakter der App und zu Tailwind-Konventionen. In Production über `lucide-angular` eingebunden.
+
+Icon-Zuordnung: `dashboard=layout-dashboard`, `records=disc-3`, `artists=users`, `labels=tag`, `genres=music`, `search=search`, `add=plus`, `edit=pencil`, `delete=trash-2`, `logout=log-out`.
+
+Keine Emojis. Keine Unicode-Glyph-Icons. Filled und Outline nicht mischen.
+
+**Siehe**: [[design-system-überblick]]
+
+---
+
+### Inter
+
+**Typ**: Primäre Schriftart
+
+Durchgängig verwendete Schriftart für alle UI-Texte. Basis-Schriftgröße: **14px** (kompakter als üblich, für dichte Katalogansichten). Überschriften Semibold (600) mit engem Tracking (`-0.011em`). Eyebrow-Labels: 11px, GROSSBUCHSTABEN, `0.06em` Tracking.
+
+Ergänzt durch **JetBrains Mono** für IDs, Katalognummern und Laufzeiten (Klasse `.mono` / `.tnum` für tabellarische Ziffern).
+
+**Token**: `--font-sans`, `--font-mono`
+**Siehe**: [[design-tokens]]
+
+---
+
+### Skeleton / Shimmer
+
+**Typ**: Lade-Zustand
+
+Animierter Platzhalter, der anzeigt dass Daten geladen werden. Erscheint als grau glänzende Fläche mit Shimmer-Effekt (Gradient, der von rechts nach links zieht, 1.4s). Karten und Inhaltsbereiche erscheinen erst, wenn echte Daten vorliegen — kein leeres Rendering.
+
+CSS-Klasse: `.skeleton`. Ergänzender Spinner: `.spinner` (22×22px, dünner grüner Kreis-Ring, 0.7s rotation).
+
+**Siehe**: [[komponenten-klassen]], [[ui-ux-konzept]]
 
 ---
 
@@ -513,7 +638,7 @@ Zweites DTO-Konzept neben dem [Response-DTO](glossar). Während `{Entität}Respo
 Reaktives State-Management-Konzept in Angular 21. Ein Signal ist ein Wert-Container, der seine Abhängigen automatisch benachrichtigt, wenn sich der Wert ändert. In MyMusic wird der gesamte Zustand in der Angular-Anwendung über Signals verwaltet. Signals ersetzen manuelle `subscribe()`-Aufrufe und `ngOnInit`.
 
 **Im Code**: `signal(...)`, `.update(data => ...)` — direktes Mutieren ist verboten
-**Siehe**: [codierrichtlinien](codierrichtlinien), [angular-projektstruktur](angular-projektstruktur)
+**Siehe**: [[codierrichtlinien]], [[angular-projektstruktur]]
 
 ---
 
@@ -522,7 +647,7 @@ Reaktives State-Management-Konzept in Angular 21. Ein Signal ist ein Wert-Contai
 Angular-Utility zum deklarativen Laden von Daten über HTTP. Kapselt den Lade-Zyklus (loading, success, error) als Signal und startet automatisch neu, wenn sich abhängige Signale ändern. In MyMusic Pflichtmuster für das Laden von Listendaten — `ngOnInit` + `subscribe()` ist verboten.
 
 **Im Code**: `{entität}Resource`, z.B. `recordsResource`
-**Siehe**: [codierrichtlinien](codierrichtlinien), [angular-projektstruktur](angular-projektstruktur)
+**Siehe**: [[codierrichtlinien]], [[angular-projektstruktur]]
 
 ---
 
@@ -531,7 +656,7 @@ Angular-Utility zum deklarativen Laden von Daten über HTTP. Kapselt den Lade-Zy
 Angular-Komponente ohne `NgModule`. In Angular 21 der Standard. In MyMusic sind alle Komponenten `standalone: true` — `NgModule`-Komponenten sind verboten.
 
 **Im Code**: `@Component({ standalone: true, ... })`
-**Siehe**: [codierrichtlinien](codierrichtlinien), [angular-projektstruktur](angular-projektstruktur)
+**Siehe**: [[codierrichtlinien]], [[angular-projektstruktur]]
 
 ---
 
@@ -539,7 +664,7 @@ Angular-Komponente ohne `NgModule`. In Angular 21 der Standard. In MyMusic sind 
 
 Routingstrategie, bei der Feature-Module erst beim ersten Navigieren in das Feature geladen werden — nicht beim App-Start. In MyMusic lädt `app.routes.ts` jedes Feature lazy über `loadRoutes()`.
 
-**Siehe**: [angular-projektstruktur](angular-projektstruktur)
+**Siehe**: [[angular-projektstruktur]]
 
 ---
 
@@ -548,16 +673,16 @@ Routingstrategie, bei der Feature-Module erst beim ersten Navigieren in das Feat
 Angular Route Guards, die den Zugriff auf geschützte Routen prüfen. Der `AuthGuard` blockiert nicht eingeloggte Benutzer und leitet auf den Login weiter. Der `AdminGuard` schützt die `/admin`-Route und prüft die Keycloak-Rolle `admin` direkt im JWT-Token — ohne Backend-Call.
 
 **Im Code**: `core/AuthGuard`, `core/AdminGuard`
-**Siehe**: [navigation-konzept](navigation-konzept), [sicherheitskonzept](sicherheitskonzept)
+**Siehe**: [[navigation-konzept]], [[sicherheitskonzept]]
 
 ---
 
 ### HTTP-Interceptor (Angular)
 
-Angular-Middleware, die jede ausgehende HTTP-Anfrage abfängt und das [Access Token](glossar) (JWT) automatisch im `Authorization`-Header anhängt. Liegt im `core/`-Ordner der Angular-Anwendung. Kein manuelles Token-Handling in Services oder Komponenten notwendig.
+Angular-Middleware, die jede ausgehende HTTP-Anfrage abfängt und das [[glossar|Access Token]] (JWT) automatisch im `Authorization`-Header anhängt. Liegt im `core/`-Ordner der Angular-Anwendung. Kein manuelles Token-Handling in Services oder Komponenten notwendig.
 
 **Im Code**: `core/` (HTTP-Interceptor)
-**Siehe**: [angular-projektstruktur](angular-projektstruktur), [sicherheitskonzept](sicherheitskonzept)
+**Siehe**: [[angular-projektstruktur]], [[sicherheitskonzept]]
 
 ---
 
@@ -567,7 +692,7 @@ Angular-Middleware, die jede ausgehende HTTP-Anfrage abfängt und das [Access To
 
 Test-Double, das ein reales Objekt durch eine kontrollierte Attrappe ersetzt. In MyMusic werden `IRepository<T>`-Implementierungen in Handler-Unit-Tests durch Mocks ersetzt — keine echte Datenbankverbindung notwendig. Ermöglicht isoliertes Testen einzelner Handler.
 
-**Siehe**: [unit-tests](unit-tests), [repository-pattern](repository-pattern)
+**Siehe**: [[unit-tests]], [[repository-pattern]]
 
 ---
 
@@ -575,7 +700,7 @@ Test-Double, das ein reales Objekt durch eine kontrollierte Attrappe ersetzt. In
 
 Test, der mehrere Schichten gemeinsam prüft — typischerweise Handler mit echter Datenbankanbindung (In-Memory-EF oder echte Testdatenbank). In MyMusic sind Repository-Implementierungen gegen PostgreSQL, Keycloak-Integration und Minimal API Routing Ziele für Integrationstests — nicht für Unit Tests.
 
-**Siehe**: [unit-tests](unit-tests), [grobe-testplanung](grobe-testplanung)
+**Siehe**: [[unit-tests]], [[grobe-testplanung]]
 
 ---
 
@@ -583,7 +708,7 @@ Test, der mehrere Schichten gemeinsam prüft — typischerweise Handler mit echt
 
 Test, der die vollständige Anwendung (Frontend + Backend + Datenbank) als Blackbox prüft — so wie ein echter Benutzer sie bedient. In MyMusic werden Angular-Komponenten und Frontend-Filterfunktionen als E2E-Test-Ziele eingestuft, nicht als Unit-Test-Ziele.
 
-**Siehe**: [unit-tests](unit-tests), [grobe-testplanung](grobe-testplanung)
+**Siehe**: [[unit-tests]], [[grobe-testplanung]]
 
 ---
 
@@ -599,38 +724,42 @@ Drei Aspire-spezifische Solution-Projekte mit fest definierten Verantwortlichkei
 
 Die API startet erst, wenn der Migrator-Job erfolgreich abgeschlossen ist (`.WaitFor()`).
 
-**Siehe**: [aspire-orchestrierung](aspire-orchestrierung), [dotnet-aspire](dotnet-aspire)
+**Siehe**: [[aspire-orchestrierung]], [[dotnet-aspire]]
 
 ---
 
 ## Verwandte Seiten
 
-- [domain-driven-design](domain-driven-design)
-- [onion-architektur](onion-architektur)
-- [cqrs](cqrs)
-- [cqrs-framework](cqrs-framework)
-- [application-layer](application-layer)
-- [repository-pattern](repository-pattern)
-- [domain-regeln](domain-regeln)
-- [design-patterns](design-patterns)
-- [record](record)
-- [record-track](record-track)
-- [artist](artist)
-- [label](label)
-- [genre](genre)
-- [country](country)
-- [zustandsbewertung](zustandsbewertung)
-- [er-modell](er-modell)
-- [architektur-übersicht](architektur-übersicht)
-- [aspire-orchestrierung](aspire-orchestrierung)
-- [sicherheitskonzept](sicherheitskonzept)
-- [keycloak](keycloak)
-- [fluent-validation](fluent-validation)
-- [codierrichtlinien](codierrichtlinien)
-- [angular-projektstruktur](angular-projektstruktur)
-- [navigation-konzept](navigation-konzept)
-- [fehler-und-ausnahmekonzept](fehler-und-ausnahmekonzept)
-- [unit-tests](unit-tests)
-- [grobe-testplanung](grobe-testplanung)
-- [dotnet-aspire](dotnet-aspire)
-- [minimal-api](minimal-api)
+- [[domain-driven-design]]
+- [[onion-architektur]]
+- [[cqrs]]
+- [[cqrs-framework]]
+- [[application-layer]]
+- [[repository-pattern]]
+- [[domain-regeln]]
+- [[design-patterns]]
+- [[record]]
+- [[record-track]]
+- [[artist]]
+- [[label]]
+- [[genre]]
+- [[country]]
+- [[zustandsbewertung]]
+- [[er-modell]]
+- [[architektur-übersicht]]
+- [[aspire-orchestrierung]]
+- [[sicherheitskonzept]]
+- [[keycloak]]
+- [[fluent-validation]]
+- [[codierrichtlinien]]
+- [[angular-projektstruktur]]
+- [[navigation-konzept]]
+- [[fehler-und-ausnahmekonzept]]
+- [[unit-tests]]
+- [[grobe-testplanung]]
+- [[dotnet-aspire]]
+- [[minimal-api]]
+- [[design-system-überblick]]
+- [[design-tokens]]
+- [[komponenten-klassen]]
+- [[tailwind-integration]]
