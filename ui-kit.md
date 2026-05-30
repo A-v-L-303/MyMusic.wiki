@@ -48,6 +48,18 @@ Das UI-Kit ist eine vollständige, browseröffenbare Nachbildung des MyMusic-Fro
 
 ---
 
+## Design-Prototyp
+
+### Records-Übersicht
+
+![Records-Übersicht](photo_2026-05-30_17-48-03.jpg)
+
+### Record-Detail-Modal
+
+![Record-Detail-Modal](photo_2026-05-30_17-48-03 (2).jpg)
+
+---
+
 ## Verwandte Seiten
 
 - [[design-system-überblick]]
