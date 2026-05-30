@@ -56,7 +56,7 @@ Das UI-Kit ist eine vollständige, browseröffenbare Nachbildung des MyMusic-Fro
 
 ### Record-Detail-Modal
 
-![Record-Detail-Modal](photo_2026-05-30_17-48-03 (2).jpg)
+![Record-Detail-Modal](photo_2026-05-30_17-48-03-2.jpg)
 
 ---
 
