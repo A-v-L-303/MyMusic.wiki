@@ -1,7 +1,6 @@
 # Record
 
 **Zusammenfassung**: Zentrale Domain-Entität von MyMusic. Repräsentiert einen Tonträger (Schallplatte, CD etc.) aus der privaten Sammlung. Wird im Reiter Record als Card angezeigt.
-**Quellen**: Projektziel.md, Ziele festlegen.md, ER-Modell MyMusic.png, feature-roadmap.md
 **Zuletzt aktualisiert**: 2026-05-23
 
 ---

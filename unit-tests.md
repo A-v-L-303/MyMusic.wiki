@@ -1,7 +1,6 @@
 # Unit Tests
 
 **Zusammenfassung**: Empfehlungen für sinnvolle Unit Tests im MyMusic-Backend, abgeleitet aus der CQRS-Architektur, dem eigenen Mediator und dem Repository-Pattern.
-**Quellen**: CQRS Framework.md, Domain Regeln.md, Grobe Testplanung.md, ER-Modell MyMusic.png, Ziele festlegen.md
 **Zuletzt aktualisiert**: 2026-05-21
 
 ---

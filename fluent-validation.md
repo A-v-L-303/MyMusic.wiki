@@ -1,7 +1,6 @@
 # FluentValidation
 
 **Zusammenfassung**: Validierungsbibliothek für .NET. In MyMusic als Pipeline-Decorator vor jedem CQRS-Handler eingesetzt — Commands bleiben reine DTOs ohne DataAnnotations.
-**Quellen**: CQRS Framework.md, Codierrichtlinien.md, Sicherheitskonzept (wiki)
 **Zuletzt aktualisiert**: 2026-05-23
 
 ---

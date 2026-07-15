@@ -1,7 +1,6 @@
 # Application Layer
 
 **Zusammenfassung**: Aufbau und Konventionen des Application Layers in MyMusic — Verzeichnisstruktur, ResponseBuilder, ExceptionManager und Checkliste für neue Features.
-**Quellen**: Application Layer.md
 **Zuletzt aktualisiert**: 2026-05-21
 
 ---

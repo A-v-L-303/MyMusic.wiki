@@ -1,7 +1,6 @@
 # Artist
 
 **Zusammenfassung**: Domain-Entität für Künstler in MyMusic. Wird im Reiter Artist in einer Tabelle angezeigt.
-**Quellen**: Ziele festlegen.md, ER-Modell MyMusic.png
 **Zuletzt aktualisiert**: 2026-05-21
 
 ---

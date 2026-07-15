@@ -1,7 +1,6 @@
 # Docker
 
 **Zusammenfassung**: Docker ist die Containerisierungs-Basis für beide Umgebungen von MyMusic — Development und Production.
-**Quellen**: deployment-konzept.md, tech-stack-anwendung.md, aspire-orchestrierung-planung.md
 **Zuletzt aktualisiert**: 2026-05-23
 
 ---

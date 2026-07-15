@@ -1,7 +1,6 @@
 # CQRS-Framework
 
 **Zusammenfassung**: Eigenimplementierung von CQRS in MyMusic ohne MediatR. Der Mediator löst Handler per Reflection aus dem DI-Container auf. Definiert Konventionen für Interfaces, Commands, Queries und Handler.
-**Quellen**: CQRS Framework.md
 **Zuletzt aktualisiert**: 2026-05-21
 
 ---
@@ -16,15 +15,11 @@ Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflec
 - Query implementiert `IQuery<TResponse>`
 - Handler implementiert `ICommandHandler<TCommand, TResponse>` bzw. `IQueryHandler<TQuery, TResponse>`
 
-(Quelle: CQRS Framework.md)
-
 ## Commands
 
 - Properties mit Setter — keine DataAnnotations, Validierung erfolgt über FluentValidation als Pipeline-Decorator (siehe [[sicherheitskonzept]])
 - Verschachtelte Feature-Request-Objekte als `record`
 - Delete-Commands: nur Konstruktor mit ID, kein Setter
-
-(Quelle: CQRS Framework.md)
 
 ## Queries
 
@@ -32,8 +27,6 @@ Eigene Implementierung - **kein MediatR**. Der Mediator löst Handler per Reflec
 - `GetAll`-Query nimmt immer `userId`
 - `GetById`-Query nimmt immer die Entitäts-ID
 - Rückgabetyp `GetAll`: `IEnumerable<T>` (nicht `List<T>`)
-
-(Quelle: CQRS Framework.md)
 
 ## Handler
 

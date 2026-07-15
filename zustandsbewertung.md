@@ -1,7 +1,6 @@
 # Zustandsbewertung
 
 **Zusammenfassung**: Beschreibung der Zustandsstufen für Tonträger (Vinyl, CD) nach dem Goldmine-Standard, wie er auf Discogs verwendet wird.
-**Quellen**: Wie Sie den Zustand von Tonträgern bewerten.md
 **Zuletzt aktualisiert**: 2026-05-28
 
 ---

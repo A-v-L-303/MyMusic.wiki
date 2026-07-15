@@ -1,8 +1,7 @@
 # Codierrichtlinien
 
 **Zusammenfassung**: Verbindliche Namenskonventionen, Strukturregeln und Verbote für Backend (.NET/C#) und Frontend (Angular).
-**Quellen**: `raw/Codierrichtlinien.md`
-**Zuletzt aktualisiert**: 2026-05-18
+**Zuletzt aktualisiert**: 2026-07-15
 
 ---
 
@@ -35,7 +34,11 @@
 ## Backend – Strukturregeln
 
 - **Eine Klasse pro Datei** (Ausnahme: eng verwandte Records im selben File)
-- **`GlobalUsing.cs`** — neue Namespaces dort eintragen, nicht in einzelnen Dateien
+- **`GlobalUsing.cs`**: Jedes Projekt erhält eine eigene `GlobalUsing.cs` im Projektstamm. Alle `using`-Direktiven werden dort als `global using` gepflegt — nicht in den einzelnen Dateien.
+  *Ausnahme*: Projekte mit nur einer einzigen C#-Datei. Dort stehen die `using`-Direktiven in der Datei selbst; eine `GlobalUsing.cs` wird nicht angelegt. Betrifft derzeit `MyMusic.Api`, `MyMusic.AppHost`, `MyMusic.Migrator` und `MyMusic.ServiceDefaults`.
+- **Namespaces**: File-scoped (`namespace X;`) nach dem Schema `{Projektname}.{Ordnerpfad ab Projektstamm}` — der Namespace spiegelt die Ordnerstruktur.
+  Beispiel: `namespace MyMusic.Infrastructure.Persistence;` für `src/MyMusic.Infrastructure/Persistence/MyMusicDbContext.cs`
+  *Ausnahme*: `MyMusic.ServiceDefaults/Extensions.cs` verwendet `namespace Microsoft.Extensions.Hosting;`. Das ist eine Vorgabe des Aspire-Templates, damit `AddServiceDefaults()` ohne zusätzliches `using` erreichbar ist — siehe [[aspire-orchestrierung]].
 - **Domain-Schicht**: Konstruktor `internal`, `Create(...)` einzige public Factory, `Update(...)` gibt neue Instanz zurück
 - **Application-Schicht**: Handler hängen nur von `ExceptionManager` und `ResponseBuilder` ab — siehe [[application-layer]]
 - **API-Schicht**: Alle Endpoint-Methoden `private static`, `.RequireAuthorization()` auf Gruppe, kein `try-catch` — siehe [[minimal-api]]
@@ -44,6 +47,8 @@
 
 | Verboten                                | Stattdessen                     |
 | --------------------------------------- | ------------------------------- |
+| Block-Namespace `namespace X { … }`     | File-scoped `namespace X;`      |
+| `using`-Direktiven in einzelnen Dateien | `global using` in `GlobalUsing.cs` |
 | `public` Setter auf Domain-Properties   | `private set` / `private init`  |
 | `new Entity()` außerhalb der Domain     | `Entity.Create(...)`            |
 | Exception-Konstruktion im Handler       | `_exception.NotFound(...)` etc. |
@@ -101,6 +106,7 @@
 - [[cqrs-framework]]
 - [[repository-pattern]]
 - [[minimal-api]]
+- [[aspire-orchestrierung]]
 - [[angular]]
 - [[domain-regeln]]
 - [[design-patterns]]

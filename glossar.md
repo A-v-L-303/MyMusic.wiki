@@ -1,7 +1,6 @@
 # Glossar / Ubiquitäre Sprache
 
 **Zusammenfassung**: Verbindliche Begriffsdefinitionen für MyMusic — fachliche Begriffe des Bounded Context, Architektur-Bausteine, CQRS-Begriffe und projektspezifische Komponenten.
-**Quellen**: Projektziel.md, Ziele festlegen.md, ER-Modell MyMusic.png, Architektur.md, CQRS Framework.md, Application Layer.md
 **Zuletzt aktualisiert**: 2026-07-15
 
 ---

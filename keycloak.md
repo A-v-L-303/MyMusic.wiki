@@ -1,7 +1,6 @@
 # Keycloak
 
 **Zusammenfassung**: Open-Source-Identitäts- und Zugriffsmanagement. In MyMusic in Version 26.5 für Authentifizierung und Autorisierung vorgesehen.
-**Quellen**: Tech Stack Anwendung.md, aspire-orchestrierung-planung.md
 **Zuletzt aktualisiert**: 2026-05-19
 
 ---

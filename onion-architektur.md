@@ -1,7 +1,6 @@
 # Onion-Architektur
 
 **Zusammenfassung**: Architekturmuster mit konzentrischen Layern, in dem Abhängigkeiten nur nach innen zeigen und der Domain-Kern unabhängig von Infrastruktur bleibt. In MyMusic Grundlage der Backend-Struktur.
-**Quellen**: Architektur.md
 **Zuletzt aktualisiert**: 2026-05-16
 
 ---

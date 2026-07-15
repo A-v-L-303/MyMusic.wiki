@@ -1,7 +1,6 @@
 # Ziele
 
 **Zusammenfassung**: Vollständige Funktionsanforderungen an die Webanwendung MyMusic, gegliedert nach Reiter und Priorität.
-**Quellen**: Ziele festlegen.md, features.md
 **Zuletzt aktualisiert**: 2026-05-22
 
 ---
@@ -20,8 +19,6 @@ Es existiert eine Webanwendung zur Verwaltung einer Schallplatten- und CD-Sammlu
 - Paginierung der Card-Ansicht.
 - Record-Detailansicht mit Track-Liste (Unteransicht, kein eigener Reiter).
 
-(Quelle: Ziele festlegen.md, features.md)
-
 Siehe [[record]] für die Entität.
 
 ## Reiter Artist
@@ -31,8 +28,6 @@ Siehe [[record]] für die Entität.
 - Filterung nach Name und Label.
 - Sortierung nach Name.
 - Paginierung der Tabellenansicht.
-
-(Quelle: Ziele festlegen.md, features.md)
 
 Siehe [[artist]] für die Entität.
 
@@ -44,8 +39,6 @@ Siehe [[artist]] für die Entität.
 - Sortierung nach Name.
 - Paginierung der Tabellenansicht.
 
-(Quelle: Ziele festlegen.md, features.md)
-
 Siehe [[label]] für die Entität.
 
 ## Reiter Genre
@@ -54,8 +47,6 @@ Siehe [[label]] für die Entität.
 - Ein Genre hinzufügen, bearbeiten und entfernen.
 - Filterung nach Name.
 
-(Quelle: features.md)
-
 Siehe [[genre]] für die Entität.
 
 ## Track-Verwaltung (Unteransicht von Record)
@@ -63,8 +54,6 @@ Siehe [[genre]] für die Entität.
 - Tracks werden in der Record-Detailansicht aufgelistet.
 - Einen Track hinzufügen, bearbeiten und entfernen.
 - Kein eigenständiger Reiter.
-
-(Quelle: features.md)
 
 Siehe [[record-track]] für die Entität.
 
@@ -76,14 +65,10 @@ Siehe [[record-track]] für die Entität.
 - Top Labels nach Anzahl Records.
 - Verteilung der Records nach Erscheinungsjahr als Balkendiagramm.
 
-(Quelle: features.md)
-
 ## Volltext-Suche
 
 - Globale Suche über alle Reiter hinweg.
 - Suchergebnis zeigt passende Records, Artists und Labels in einer kombinierten Ansicht.
-
-(Quelle: features.md)
 
 ## Discogs-API-Integration
 

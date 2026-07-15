@@ -1,6 +1,7 @@
 # Wiki-Index
 
 **Zusammenfassung**: Inhaltsverzeichnis für das gesamte MyMusic-Wiki. Listet alle Wiki-Seiten mit einzeiliger Beschreibung, gegliedert nach Themenbereich.
+**Quellen**: -
 **Zuletzt aktualisiert**: 2026-05-30
 
 
@@ -36,7 +37,7 @@
 
 ## Entwicklung
 
-- [[codierrichtlinien]] - Namenskonventionen, Strukturregeln und Verbote für Backend und Frontend.
+- [[codierrichtlinien]] - Namenskonventionen, Strukturregeln (GlobalUsing, Namespaces) und Verbote für Backend und Frontend.
 - [[domain-regeln]] - Verbindliche Coding-Regeln für Entitäten und Value Objects.
 
 ## Tech-Stack

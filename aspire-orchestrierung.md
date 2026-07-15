@@ -1,7 +1,6 @@
 # Aspire-Orchestrierung
 
 **Zusammenfassung**: Konkrete Planung der .NET Aspire-Orchestrierung für MyMusic — Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
-**Quellen**: aspire-orchestrierung-planung.md
 **Zuletzt aktualisiert**: 2026-05-23 (Keycloak-Konfiguration entschieden)
 
 ---
