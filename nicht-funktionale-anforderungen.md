@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Geplante Qualitätsziele für MyMusic als produktive Multi-User-Webanwendung — Antwortzeiten, Skalierbarkeit, Verfügbarkeit, Browser-Kompatibilität, Responsiveness und Datenmenge.
 **Quellen**: -
-**Zuletzt aktualisiert**: 2026-05-21
+**Zuletzt aktualisiert**: 2026-07-15
 
 ---
 
@@ -47,7 +47,7 @@ Health Checks sind in `MyMusic.ServiceDefaults` vorgesehen
 ## Browser-Kompatibilität
 
 Geplante Unterstützung: letzte zwei Hauptversionen von Chrome, Firefox, Edge
-und Safari. [[angular]] 21 setzt diese Einschränkung durch seine eigene
+und Safari. [[angular]] 22 setzt diese Einschränkung durch seine eigene
 Browser-Support-Policy bereits durch. Internet Explorer und Legacy Edge
 (EdgeHTML) sind nicht vorgesehen.
 
