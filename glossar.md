@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Verbindliche Begriffsdefinitionen für MyMusic — fachliche Begriffe des Bounded Context, Architektur-Bausteine, CQRS-Begriffe und projektspezifische Komponenten.
 **Quellen**: Projektziel.md, Ziele festlegen.md, ER-Modell MyMusic.png, Architektur.md, CQRS Framework.md, Application Layer.md
-**Zuletzt aktualisiert**: 2026-05-30
+**Zuletzt aktualisiert**: 2026-07-15
 
 ---
 
@@ -635,7 +635,7 @@ CSS-Klasse: `.skeleton`. Ergänzender Spinner: `.spinner` (22×22px, dünner gr�
 
 ### Signals (Angular)
 
-Reaktives State-Management-Konzept in Angular 21. Ein Signal ist ein Wert-Container, der seine Abhängigen automatisch benachrichtigt, wenn sich der Wert ändert. In MyMusic wird der gesamte Zustand in der Angular-Anwendung über Signals verwaltet. Signals ersetzen manuelle `subscribe()`-Aufrufe und `ngOnInit`.
+Reaktives State-Management-Konzept in Angular 22. Ein Signal ist ein Wert-Container, der seine Abhängigen automatisch benachrichtigt, wenn sich der Wert ändert. In MyMusic wird der gesamte Zustand in der Angular-Anwendung über Signals verwaltet. Signals ersetzen manuelle `subscribe()`-Aufrufe und `ngOnInit`.
 
 **Im Code**: `signal(...)`, `.update(data => ...)` — direktes Mutieren ist verboten
 **Siehe**: [[codierrichtlinien]], [[angular-projektstruktur]]
@@ -653,7 +653,7 @@ Angular-Utility zum deklarativen Laden von Daten über HTTP. Kapselt den Lade-Zy
 
 ### Standalone Component (Angular)
 
-Angular-Komponente ohne `NgModule`. In Angular 21 der Standard. In MyMusic sind alle Komponenten `standalone: true` — `NgModule`-Komponenten sind verboten.
+Angular-Komponente ohne `NgModule`. In Angular 22 der Standard. In MyMusic sind alle Komponenten `standalone: true` — `NgModule`-Komponenten sind verboten.
 
 **Im Code**: `@Component({ standalone: true, ... })`
 **Siehe**: [[codierrichtlinien]], [[angular-projektstruktur]]

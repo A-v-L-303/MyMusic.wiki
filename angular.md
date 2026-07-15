@@ -1,14 +1,16 @@
 # Angular
 
-**Zusammenfassung**: Frontend-Framework von Google. In MyMusic in Version 21 als Client-Anwendung im Frontend-Layer.
+**Zusammenfassung**: Frontend-Framework von Google. In MyMusic in Version 22 als Client-Anwendung im Frontend-Layer.
 **Quellen**: Tech Stack Anwendung.md, Architektur.md, Änderung Tech-Stack.md, aspire-orchestrierung-planung.md
-**Zuletzt aktualisiert**: 2026-05-23
+**Zuletzt aktualisiert**: 2026-07-15
 
 ---
 
 ## Verwendung in MyMusic
 
-Der Client ist eine Angular-21-Anwendung. Sie konsumiert die Backend-Endpunkte direkt. Für das Styling wird [[tailwind-css]] eingesetzt.
+Der Client ist eine Angular-22-Anwendung. Sie konsumiert die Backend-Endpunkte direkt. Für das Styling wird [[tailwind-css]] eingesetzt.
+
+Hinweis: Am 2026-07-15 wurde die Version von Angular 21 auf Angular 22 angehoben. Begründung: Mehrere in Angular 21 noch experimentelle Features haben in Angular 22 Produktivstatus. Die ursprünglichen Quelldokumente nennen noch Version 21.
 
 ## Aspire-Integration
 

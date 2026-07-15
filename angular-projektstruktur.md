@@ -1,7 +1,7 @@
 # Angular Projektstruktur
 
-**Zusammenfassung**: Feature-basierte Ordnerstruktur, Routing-Hierarchie und Komponentenhierarchie der Angular-21-Anwendung.
-**Zuletzt aktualisiert**: 2026-05-23
+**Zusammenfassung**: Feature-basierte Ordnerstruktur, Routing-Hierarchie und Komponentenhierarchie der Angular-22-Anwendung.
+**Zuletzt aktualisiert**: 2026-07-15
 
 ---
 
