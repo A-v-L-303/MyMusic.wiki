@@ -11,6 +11,7 @@
 - **Code-Bezeichner** (Klassen, Methoden, Properties): Englisch
 - **Fehlermeldungen und Log-Nachrichten**: Deutsch
 - **Keine Abkürzungen** — `ArtistId` statt `ArtId`
+- **Maximale Zeilenlänge**: 120 Zeichen. Lange Ausdrücke, Methodenaufrufe mit mehreren Parametern, Bedingungen oder verkettete Aufrufe (z. B. LINQ, RxJS) werden auf mehrere Zeilen umgebrochen — keine durchgehenden Zeilen über dem Limit.
 - **Kommentare**: Grundsätzlich werden keine Kommentare geschrieben. Eine Ausnahme gilt nur, wenn ein Kommentar absolut notwendig ist — z. B. wenn der Zweck einer Methode nicht aus dem Code selbst ersichtlich ist. Kommentare, die nur beschreiben, was der Code tut, sind nicht erlaubt.
 
 ---
