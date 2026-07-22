@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Verbindliche Namenskonventionen, Strukturregeln und Verbote für Backend (.NET/C#) und Frontend (Angular).
 **Quellen**: `raw/Codierrichtlinien.md`; Regeln zu `GlobalUsing.cs` und Namespaces: Entscheidung des Projektinhabers (2026-07-15)
-**Zuletzt aktualisiert**: 2026-07-15
+**Zuletzt aktualisiert**: 2026-07-22
 
 ---
 
@@ -11,7 +11,7 @@
 - **Code-Bezeichner** (Klassen, Methoden, Properties): Englisch
 - **Fehlermeldungen und Log-Nachrichten**: Deutsch
 - **Keine Abkürzungen** — `ArtistId` statt `ArtId`
-- **Kommentare** nur wenn das *Warum* nicht offensichtlich ist — kein Was erklären
+- **Kommentare**: Grundsätzlich werden keine Kommentare geschrieben. Eine Ausnahme gilt nur, wenn ein Kommentar absolut notwendig ist — z. B. wenn der Zweck einer Methode nicht aus dem Code selbst ersichtlich ist. Kommentare, die nur beschreiben, was der Code tut, sind nicht erlaubt.
 
 ---
 
@@ -57,7 +57,7 @@
 | PostgreSQL-Code in Application-Schicht  | `IRepository<T>` — siehe [[repository-pattern]] |
 | `MediatR`                               | Eigener `IMediator` — siehe [[cqrs-framework]] |
 | Controller-Klassen                      | Minimal API Endpoints           |
-| Kommentare die das Was erklären         | Aussagekräftige Bezeichner      |
+| Kommentare außer bei absoluter Notwendigkeit (z. B. nicht ersichtlicher Zweck einer Methode) | Aussagekräftige Bezeichner |
 
 ---
 
