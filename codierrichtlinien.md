@@ -1,8 +1,8 @@
 # Codierrichtlinien
 
 **Zusammenfassung**: Verbindliche Namenskonventionen, Strukturregeln und Verbote für Backend (.NET/C#) und Frontend (Angular).
-**Quellen**: `raw/Codierrichtlinien.md`; Regeln zu `GlobalUsing.cs` und Namespaces: Entscheidung des Projektinhabers (2026-07-15)
-**Zuletzt aktualisiert**: 2026-07-22
+**Quellen**: `raw/Codierrichtlinien.md`; Regeln zu `GlobalUsing.cs` und Namespaces: Entscheidung des Projektinhabers (2026-07-15); Regel zu vertikalen Leerzeilen: Entscheidung des Projektinhabers (2026-07-24)
+**Zuletzt aktualisiert**: 2026-07-24
 
 ---
 
@@ -12,7 +12,8 @@
 - **Fehlermeldungen und Log-Nachrichten**: Deutsch
 - **Keine Abkürzungen** — `ArtistId` statt `ArtId`
 - **Maximale Zeilenlänge**: 120 Zeichen. Lange Ausdrücke, Methodenaufrufe mit mehreren Parametern, Bedingungen oder verkettete Aufrufe (z. B. LINQ, RxJS) werden auf mehrere Zeilen umgebrochen — keine durchgehenden Zeilen über dem Limit.
-- **Kommentare**: Grundsätzlich werden keine Kommentare geschrieben. Eine Ausnahme gilt nur, wenn ein Kommentar absolut notwendig ist — z. B. wenn der Zweck einer Methode nicht aus dem Code selbst ersichtlich ist. Kommentare, die nur beschreiben, was der Code tut, sind nicht erlaubt.
+- **Kommentare**: Grundsätzlich werden keine Kommentare geschrieben. Eine Ausnahme gilt nur, wenn ein Kommentar absolut notwendig ist — z. B. wenn der Zweck einer Methode nicht aus dem Code selbst ersichtlich ist. Kommentare, die nur beschreiben, was der Code tut, sind nicht erlaubt. Ausdrücklich **erlaubt** sind darüber hinaus: System-Kommentare (z. B. automatisch beim Erstellen eines Projekts erzeugte Kommentare), Assertion-Rationale-Kommentare in Tests und XML-Dokumentationskommentare für Methoden. Ausdrücklich **verboten** ist es, in Kommentaren auf das Wiki zu verweisen.
+- **Vertikale Leerzeilen (C#)**: Eine Leerzeile trennt logisch getrennte Codeabschnitte innerhalb einer Methode (z. B. Variablendeklaration, Validierung, Kernlogik, Rückgabewert). Keine Leerzeile zwischen eng zusammengehörigen Anweisungen (z. B. eine Bedingung und die direkt davon abhängige Zuweisung). Nie mehr als eine Leerzeile hintereinander.
 
 ---
 
