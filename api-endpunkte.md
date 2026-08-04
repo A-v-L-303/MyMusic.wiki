@@ -1,18 +1,22 @@
 # API-Endpunkte
 
 **Zusammenfassung**: Planungsübersicht aller REST-Endpunkte der MyMusic-Anwendung mit HTTP-Methode, Pfad und Zweck. Kein Implementierungsdetail.
-**Quellen**: ziele.md, er-modell.md
-**Zuletzt aktualisiert**: 2026-05-22
+**Quellen**: ziele.md, er-modell.md, Korrektur nach Block-2-Umsetzung (2026-07-29), Klärung Paginierung (2026-08-04)
+**Zuletzt aktualisiert**: 2026-08-04
 
 ---
 
 ## Basis-URL
 
 ```
-/api/v1
+/api
 ```
 
-Versionierungspräfix als Basis für spätere Erweiterungen.
+Ursprünglich war hier ein Versionierungspräfix `/api/v1` geplant. Die tatsächliche
+Umsetzung (Block 0b: `GET /api/me`; Block 2: `/api/genres`) verwendet aber kein
+Versionspräfix. Korrigiert am 2026-07-29, um Doku und Code deckungsgleich zu
+halten — die Pfade in den folgenden Tabellen (`/genres`, `/records` usw.) hängen
+direkt an `/api`, nicht an `/api/v1`.
 
 ---
 
@@ -93,7 +97,7 @@ Countries haben keine CRUD-Maske. Sie werden als Referenz für das Label-Formula
 
 | Methode | Pfad | Beschreibung |
 |---|---|---|
-| GET | /dashboard | Aggregierte Statistiken (Anzahl Records je Format, Artists, Labels, Genres, Top-Artists, Top-Labels, Jahresverteilung) |
+| GET | /dashboard | Aggregierte Statistiken (Anzahl Records je Format, Artists, Labels, Genres, Top-Artists, Top-Labels, Jahresverteilung) — keine Paginierung, da aggregierte/Top-N-Daten statt einer durchblätterbaren Liste |
 
 ---
 
@@ -101,7 +105,7 @@ Countries haben keine CRUD-Maske. Sie werden als Referenz für das Label-Formula
 
 | Methode | Pfad | Beschreibung |
 |---|---|---|
-| GET | /search?q=... | Suche über Records, Artists und Labels in einer kombinierten Antwort |
+| GET | /search?q=... | Suche über Records, Artists und Labels in einer kombinierten Antwort, paginiert |
 
 ---
 
@@ -112,6 +116,37 @@ Siehe [[discogs-api]] für Details zur Designentscheidung.
 | Methode | Pfad | Beschreibung |
 |---|---|---|
 | GET | /discogs/search?q=... | Discogs-Metadaten-Lookup (serverseitig proxyen — API-Token bleibt im Backend) |
+
+---
+
+## Paginierung
+
+Gilt für alle paginierten Listen-Endpunkte (Records, Artists, Labels, Genres,
+Suche). Geklärt am 2026-08-04, nachdem Paginierung an mehreren Stellen im
+Wiki zwar erwähnt, aber nirgends technisch spezifiziert war.
+
+**Query-Parameter**:
+
+| Parameter | Bedeutung | Default | Maximum |
+|---|---|---|---|
+| `page` | Seitennummer, 1-basiert | 1 | – |
+| `pageSize` | Anzahl Einträge pro Seite | 20 | 100 |
+
+**Response-Form**: `{Entität}ListResponse` (Namensschema analog zu
+`{Entität}Response`/`{Entität}EntityResponse`, siehe [[codierrichtlinien]])
+mit den Feldern:
+
+| Feld | Bedeutung |
+|---|---|
+| `Items` | Die Einträge der aktuellen Seite |
+| `TotalCount` | Gesamtanzahl aller Treffer (über alle Seiten) |
+| `Page` | Aktuelle Seitennummer |
+| `PageSize` | Verwendete Seitengröße |
+| `TotalPages` | Gesamtanzahl Seiten |
+
+**Ausgeschlossen**: `GET /countries` (vollständige Referenzliste) und
+`GET /dashboard` (aggregierte/Top-N-Daten) — siehe jeweilige Begründung in
+den Tabellen oben.
 
 ---
 

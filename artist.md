@@ -1,24 +1,25 @@
 # Artist
 
 **Zusammenfassung**: Domain-Entität für Künstler in MyMusic. Wird im Reiter Artist in einer Tabelle angezeigt.
-**Quellen**: Ziele festlegen.md, ER-Modell MyMusic.png
-**Zuletzt aktualisiert**: 2026-05-21
+**Quellen**: Klärung Paginierung (2026-08-04)
+**Zuletzt aktualisiert**: 2026-08-04
 
 ---
 
 ## Operationen
 
-Im Reiter Artist sind möglich (Quelle: Ziele festlegen.md):
+Im Reiter Artist sind möglich:
 
 - Hinzufügen
 - Bearbeiten
 - Entfernen
 - Anzeige aller Artists in einer Tabelle
 - Filterung nach Name und Label
+- Paginierung der Tabellenansicht (siehe [[api-endpunkte]])
 
 ## Attribute
 
-Aus dem ER-Modell (Quelle: ER-Modell MyMusic.png):
+Aus dem ER-Modell:
 
 | Feld | Beschreibung |
 |---|---|

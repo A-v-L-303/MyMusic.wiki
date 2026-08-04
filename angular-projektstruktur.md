@@ -1,8 +1,8 @@
 # Angular Projektstruktur
 
 **Zusammenfassung**: Feature-basierte Ordnerstruktur, Routing-Hierarchie und Komponentenhierarchie der Angular-22-Anwendung.
-**Quellen**: -
-**Zuletzt aktualisiert**: 2026-07-15
+**Quellen**: -, Klärung Paginierung (2026-08-04)
+**Zuletzt aktualisiert**: 2026-08-04
 
 ---
 
@@ -48,7 +48,7 @@ src/app/
 | `/artists` | ArtistsComponent | Tabellenansicht |
 | `/labels` | LabelsComponent | Tabellenansicht |
 | `/genres` | GenresComponent | Tabellenansicht |
-| `/search` | SearchComponent | Kombinierte Ergebnisansicht; URL: `/search?q=...` |
+| `/search` | SearchComponent | Kombinierte Ergebnisansicht, paginiert; URL: `/search?q=...` |
 | `/admin` | AdminComponent | Nur Rolle `admin`; User-Verwaltung (Liste, Delete) |
 
 Add/Edit erfolgt in allen Features über ein Modal — keine eigenen `/new`- oder `/edit`-Routen.
@@ -104,7 +104,7 @@ LabelsComponent
 ```
 GenresComponent
 ├── GenreFilterComponent       -- Filter nach Name
-├── GenreTableComponent        -- Tabelle
+├── GenreTableComponent        -- Tabelle + Paginierung
 └── GenreFormComponent         -- Add/Edit als Modal
 ```
 
@@ -122,9 +122,9 @@ DashboardComponent
 
 ```
 SearchComponent                -- Kombinierte Ergebnisansicht (/search?q=...)
-├── SearchResultRecordsComponent
-├── SearchResultArtistsComponent
-└── SearchResultLabelsComponent
+├── SearchResultRecordsComponent   -- paginiert
+├── SearchResultArtistsComponent   -- paginiert
+└── SearchResultLabelsComponent    -- paginiert
 ```
 
 ---
