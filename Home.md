@@ -91,6 +91,10 @@
 - [[tailwind-integration]] - Tailwind v3-Theme-Konfiguration, Farb-Aliases, Dark-Mode-Setup und Token-Mapping auf Utility-Klassen.
 - [[ui-kit]] - Hi-Fi-Demo des Frontends: alle Oberflächen mit Mock-Daten im Browser öffenbar.
 
+## User Stories
+
+- [[user-stories-genre]] - Szenarien mit Akzeptanzkriterien für den Genre-Slice (Liste, Filter, Anlegen, Bearbeiten, Löschen, Mandantentrennung).
+
 ## Glossar
 
 - [[glossar]] - Verbindliche Begriffsdefinitionen: Bounded Context, Architektur-Bausteine, CQRS und projektspezifische Komponenten.

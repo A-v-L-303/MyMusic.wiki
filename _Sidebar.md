@@ -84,6 +84,10 @@
 - [[tailwind-integration]]
 - [[ui-kit]]
 
+## User Stories
+
+- [[user-stories-genre]]
+
 ## Glossar
 
 - [[glossar]]

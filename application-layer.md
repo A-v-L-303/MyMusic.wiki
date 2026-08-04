@@ -1,8 +1,8 @@
 # Application Layer
 
 **Zusammenfassung**: Aufbau und Konventionen des Application Layers in MyMusic — Verzeichnisstruktur, ResponseBuilder, ExceptionManager und Checkliste für neue Features.
-**Quellen**: Application Layer.md
-**Zuletzt aktualisiert**: 2026-05-21
+**Quellen**: Application Layer.md, Ist-Stand-Abgleich Repository/Paginierung (2026-08-04), Block-2-Umsetzung Genre (2026-08-04)
+**Zuletzt aktualisiert**: 2026-08-04
 
 ---
 
@@ -20,14 +20,39 @@ Application/Features/{Kategorie}/{Entität}/
 │   ├── Update/   ← Update{Entität}Command.cs + Handler
 │   └── Delete/   ← Delete{Entität}Command.cs + Handler
 ├── Queries/
-│   ├── GetAll/   ← GetAll{Entitäten}Query.cs + Handler
-│   └── GetById/  ← Get{Entität}ByIdQuery.cs + Handler
+│   ├── GetAll/    ← GetAll{Entitäten}Query.cs + Handler
+│   ├── GetById/   ← Get{Entität}ByIdQuery.cs + Handler
+│   └── GetPaged/  ← GetPaged{Entitäten}Query.cs + Handler (nur bei paginierten Listen, siehe [[cqrs-framework]])
 └── ResponseDtos/
     ├── {Entität}Response.cs
     └── Builder/{Entität}ResponseBuilder.cs
 ```
 
 Jedes Feature ist vollständig in seinem Unterordner gekapselt. Kein Handler greift in den Ordner eines anderen Features (Quelle: Application Layer.md).
+
+### Kategorie-Konvention
+
+Geklärt bei der Umsetzung von Block 2 (Genre), da `{Kategorie}` bis dahin nur
+den Sonderfall `System` (für `CurrentUser`, ein technisches Querschnitts-Feature
+ohne DB-Tabelle) kannte. Für fachliche Entitäten mit eigener Tabelle gilt:
+
+- **`Stammdaten`**: Genre, Country, Label, Artist — eigenständige Referenz-
+  Entitäten, die von `Record`/`RecordTrack` referenziert werden.
+- Record und RecordTrack erhalten voraussichtlich eine eigene Kategorie
+  (z. B. `Sammlung`), sobald deren Slice (6) ansteht — noch nicht entschieden.
+
+### Namenskollision Feature-Namespace und Domain-Entität
+
+Für Genre (und jede künftige Entität mit demselben Muster) fällt der letzte
+Namespace-Abschnitt des Application-Features (`...Features.Stammdaten.Genre`)
+mit dem Klassennamen der Domain-Entität (`Genre`) zusammen. Ein `global using`
+auf den Domain-Namespace löst den bloßen Bezeichner `Genre` dadurch nicht auf
+die Klasse auf, sondern auf das eigene Namespace-Segment (`CS0118`). Lösung:
+Jede Entität bekommt in `MyMusic.Application/GlobalUsing.cs` einen Alias
+`{Entität}Entity` (z. B. `GenreEntity`), über den der Application Layer die
+Domain-Klasse referenziert. Technische Details und geprüfte Alternativen:
+`docs/adr/0006-domain-entity-materialisierung-und-namenskollision.md` im
+Anwendungs-Repository.
 
 ## Response Builder
 

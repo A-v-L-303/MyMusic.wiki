@@ -1,8 +1,8 @@
 # Domain Regeln
 
 **Zusammenfassung**: Verbindliche Coding-Regeln für alle Entitäten und Value Objects im Domain Layer von MyMusic.
-**Quellen**: Domain Regeln.md
-**Zuletzt aktualisiert**: 2026-05-21
+**Quellen**: Domain Regeln.md, Block-2-Umsetzung Genre (2026-08-04)
+**Zuletzt aktualisiert**: 2026-08-04
 
 ---
 
@@ -17,6 +17,18 @@ Domain/
 └── Contracts/Repository/
     └── IRepository.cs
 ```
+
+`{Kategorie}` folgt derselben Konvention wie im Application Layer (siehe
+[[application-layer]], Abschnitt „Kategorie-Konvention") — für Genre, Country,
+Label und Artist gilt `Stammdaten`.
+
+### Materialisierung durch EF Core
+
+Der `internal`-Konstruktor mit dem vollen Parametersatz (inkl. `id`) dient EF
+Core zugleich als Constructor-Binding-Ziel beim Lesen aus der Datenbank — kein
+zusätzlicher parameterloser Konstruktor und keine öffentlichen Setter nötig.
+Details: `docs/adr/0006-domain-entity-materialisierung-und-namenskollision.md`
+im Anwendungs-Repository.
 
 ## Entitäten (Aggregate)
 
