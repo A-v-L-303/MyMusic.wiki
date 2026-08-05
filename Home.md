@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Inhaltsverzeichnis für das gesamte MyMusic-Wiki. Listet alle Wiki-Seiten mit einzeiliger Beschreibung, gegliedert nach Themenbereich.
 **Quellen**: -
-**Zuletzt aktualisiert**: 2026-05-30
+**Zuletzt aktualisiert**: 2026-08-05
 
 
 ---
@@ -82,6 +82,7 @@
 - [[label]] - Musiklabels.
 - [[genre]] - Musikgenres, referenziert auf Track-Ebene.
 - [[country]] - Herkunftsländer der Labels.
+- [[country-referenzdaten]] - Vollständige Länder-Referenzliste (Code, Name) für die Country-Entität.
 
 ## Design System
 
