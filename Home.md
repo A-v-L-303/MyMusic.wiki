@@ -95,6 +95,7 @@
 ## User Stories
 
 - [[user-stories-genre]] - Szenarien mit Akzeptanzkriterien für den Genre-Slice (Liste, Filter, Anlegen, Bearbeiten, Löschen, Mandantentrennung).
+- [[user-stories-country]] - Szenario mit Akzeptanzkriterien für den Country-Slice (Länderliste abrufen, read-only Referenzdaten).
 
 ## Glossar
 
