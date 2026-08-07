@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Open-Source-Identitäts- und Zugriffsmanagement. In MyMusic in Version 26.5 für Authentifizierung und Autorisierung vorgesehen.
 **Quellen**: Tech Stack Anwendung.md, aspire-orchestrierung-planung.md
-**Zuletzt aktualisiert**: 2026-05-23
+**Zuletzt aktualisiert**: 2026-08-06
 
 ---
 
@@ -17,6 +17,8 @@ Konfigurationsentscheidungen (siehe [[aspire-orchestrierung]]):
 - **Health Check**: HTTP-Check auf `/health/ready`, API wartet via `WaitFor()` auf Keycloak-Readiness.
 - **Realm/Client-Import**: Per `--import-realm`-Flag beim Containerstart, JSON-Datei versioniert im Repository unter `/keycloak/`.
 - **Admin-Credentials**: Aspire-Parameter mit `secret: true`, Wert über `dotnet user-secrets` im AppHost — kein Hardcode, kein Commit.
+- **Datenvolume (Dev)**: Explizites Docker-Volume `mymusic-keycloak-data` auf `/opt/keycloak/data`, damit Benutzerkonten über Container-Neustarts hinweg erhalten bleiben. Weicht bewusst von Production ab, wo Keycloak an eine PostgreSQL-Datenbank angebunden wird (siehe [[backup-konzept]]).
+- **Port-Konfiguration**: Feste Host-Ports `8080` (http) und `9000` (management) statt der von Aspire sonst zufällig vergebenen Ports — die Keycloak-URL bleibt dadurch über Neustarts hinweg stabil.
 
 ## Bezug zu CQRS
 

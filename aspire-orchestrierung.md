@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Konkrete Planung der .NET Aspire-Orchestrierung für MyMusic — Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
 **Quellen**: aspire-orchestrierung-planung.md
-**Zuletzt aktualisiert**: 2026-05-23
+**Zuletzt aktualisiert**: 2026-08-06
 
 ---
 
@@ -73,17 +73,23 @@ Angular ist der Sonderfall: Aspire kann den API-Endpunkt nicht direkt in den Ang
 
 Aspire-Container sind per Default ephemer — PostgreSQL-Daten gehen bei jedem Neustart verloren. Für die Entwicklung muss ein explizites Volume an den PostgreSQL-Container gebunden werden.
 
+Keycloak erhält ebenfalls ein explizites Docker-Volume für `/opt/keycloak/data` (`WithVolume()`, da Keycloak als generische Container-Ressource läuft) — damit bleiben in Keycloak angelegte Benutzerkonten über Neustarts hinweg erhalten. Das ist eine bewusste Dev-only-Entscheidung und weicht von der für Production dokumentierten Lösung ab: Dort wird Keycloak an eine echte PostgreSQL-Datenbank angebunden (siehe [[backup-konzept]]), nicht an seine eingebaute Datei-DB.
+
 ---
 
 ## Keycloak-Konfiguration
 
-Alle drei Punkte entschieden:
+Alle fünf Punkte entschieden:
 
 **Health Check**: Keycloak-Container wird mit einem HTTP-Health-Check auf `/health/ready` konfiguriert (Endpunkt ist in Keycloak 26.x standardmäßig aktiv). Die API wartet via `WaitFor()` auf den Keycloak-Container — sie startet erst, wenn Keycloak den Status "ready" meldet.
 
 **JSON-Import-Prozess**: Keycloak wird beim Start mit dem `--import-realm`-Flag gestartet. Die Realm-JSON-Datei liegt versioniert im Repository unter `/keycloak/` und wird in den Container gemountet. Keycloak importiert beim Start automatisch alle Dateien aus dem Import-Verzeichnis — reproduzierbar und ohne manuelle Schritte.
 
 **Admin-Credentials**: Verwaltet als Aspire-Parameter mit `secret: true`. Der Wert wird lokal über `dotnet user-secrets` im AppHost gesetzt — kein Hardcode im Code, kein Commit ins Repository. Der Parameter wird als Umgebungsvariable in den Keycloak-Container injiziert.
+
+**Datenvolume (Dev)**: Explizites Docker-Volume `mymusic-keycloak-data` auf `/opt/keycloak/data`, damit Benutzerkonten (z. B. ein manuell angelegter Testaccount) über Container-Neustarts hinweg erhalten bleiben. Für Production ist stattdessen eine echte PostgreSQL-Datenbank vorgesehen (siehe [[backup-konzept]]) — Dev und Production nutzen hier bewusst unterschiedliche Mechanismen.
+
+**Port-Konfiguration**: Die beiden Keycloak-Endpunkte `http` und `management` erhalten feste Host-Ports (`8080` bzw. `9000`, identisch zu den container-internen Ports) statt der von Aspire sonst zufällig vergebenen Host-Ports. Ohne festen Port wechselt die Keycloak-URL bei jedem Neustart des AppHosts, was feste Referenzen (Bookmarks, Postman, Redirect-URIs) unbrauchbar macht.
 
 Entschieden (siehe [[sicherheitskonzept]]):
 

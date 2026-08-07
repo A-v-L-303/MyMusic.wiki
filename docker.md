@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Docker ist die Containerisierungs-Basis für beide Umgebungen von MyMusic — Development und Production.
 **Quellen**: deployment-konzept.md, tech-stack-anwendung.md, aspire-orchestrierung-planung.md
-**Zuletzt aktualisiert**: 2026-05-23
+**Zuletzt aktualisiert**: 2026-08-06
 
 ---
 
@@ -24,6 +24,8 @@ PostgreSQL und Seq haben First-Party-Aspire-Integrationen und werden ebenfalls a
 ### Docker Volumes (Dev)
 
 Aspire-Container sind per Default ephemer. Um PostgreSQL-Daten über Neustarts hinaus zu erhalten, muss ein explizites Docker Volume an den PostgreSQL-Container gebunden werden.
+
+Auch [[keycloak]] erhält in Dev ein explizites Docker Volume (`/opt/keycloak/data`), damit Benutzerkonten Neustarts überstehen. Das ist eine reine Dev-Entscheidung: In Production (siehe unten) wird Keycloak stattdessen an eine PostgreSQL-Datenbank angebunden (siehe [[backup-konzept]]).
 
 ## Production
 
