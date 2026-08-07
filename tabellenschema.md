@@ -59,7 +59,8 @@ CREATE TABLE country (
 CREATE TABLE artist (
     id          INTEGER      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     artist_name VARCHAR(120) NOT NULL,
-    user_id     UUID         NOT NULL
+    user_id     UUID         NOT NULL,
+    UNIQUE (user_id, artist_name)
 );
 ```
 
@@ -159,6 +160,7 @@ CREATE TABLE record_track (
 - **`album_cover BYTEA`**: Speichert Bilddaten als PostgreSQL-Binärtyp. Effizienter als Base64-String in der DB (~25% weniger Speicher). EF Core mappt auf `byte[]`. Der API-Layer kodiert bei Bedarf nach Base64 für den Client.
 - **`genre` `UNIQUE (user_id, genre)`**: Der Genre-Name muss nur innerhalb der Sammlung eines Benutzers eindeutig sein, nicht global — konsistent mit der sonst strikten Mandantentrennung (Klärung 2026-07-29, siehe [[genre]]).
 - **`label` `UNIQUE (user_id, label_name)`**: Analog zu `genre` — der Label-Name muss nur innerhalb der Sammlung eines Benutzers eindeutig sein, nicht global (Klärung 2026-08-07, siehe [[label]]).
+- **`artist` `UNIQUE (user_id, artist_name)`**: Analog zu `genre` und `label` — der Artist-Name muss nur innerhalb der Sammlung eines Benutzers eindeutig sein, nicht global (Klärung 2026-08-07, siehe [[artist]]).
 - **`record_track.genre_id` `ON DELETE RESTRICT`**: Ein Genre, das noch von mindestens einem Track referenziert wird, darf nicht gelöscht werden — die Anwendung prüft das bereits vor dem Löschversuch im Handler und meldet HTTP 409; der DB-Constraint ist die zusätzliche Absicherung auf Datenbankebene (Klärung 2026-07-29, siehe [[user-stories-genre]]).
 
 ---
@@ -175,3 +177,5 @@ CREATE TABLE record_track (
 - [[postgresql]]
 - [[entity-framework]]
 - [[user-stories-genre]]
+- [[user-stories-label]]
+- [[user-stories-artist]]

@@ -90,6 +90,7 @@
 - [[user-stories-genre]]
 - [[user-stories-country]]
 - [[user-stories-label]]
+- [[user-stories-artist]]
 
 ## Glossar
 

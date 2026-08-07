@@ -97,6 +97,7 @@
 - [[user-stories-genre]] - Szenarien mit Akzeptanzkriterien für den Genre-Slice (Liste, Filter, Anlegen, Bearbeiten, Löschen, Mandantentrennung).
 - [[user-stories-country]] - Szenario mit Akzeptanzkriterien für den Country-Slice (Länderliste abrufen, read-only Referenzdaten).
 - [[user-stories-label]] - Szenarien mit Akzeptanzkriterien für den Label-Slice (Liste, Filter nach Name/Land, Anlegen, Bearbeiten, Löschen, Mandantentrennung).
+- [[user-stories-artist]] - Szenarien mit Akzeptanzkriterien für den Artist-Slice (Liste, Filter nach Name, Anlegen, Bearbeiten, Löschen, Mandantentrennung; Label-Filter zurückgestellt auf Slice 6).
 
 ## Glossar
 
