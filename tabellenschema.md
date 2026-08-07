@@ -1,8 +1,8 @@
 # Tabellenschema
 
 **Zusammenfassung**: PostgreSQL DDL-Schema für alle MyMusic-Tabellen mit konkreten Datentypen, Constraints und Fremdschlüsselbeziehungen.
-**Quellen**: ENTWURF-tabellenschema.md
-**Zuletzt aktualisiert**: 2026-05-23
+**Quellen**: Klärung 2026-07-29, Klärung 2026-08-07
+**Zuletzt aktualisiert**: 2026-08-07
 
 ---
 
@@ -73,7 +73,8 @@ CREATE TABLE label (
     country_id  INTEGER      NOT NULL REFERENCES country(id),
     label_name  VARCHAR(60)  NOT NULL,
     information VARCHAR(255),
-    user_id     UUID         NOT NULL
+    user_id     UUID         NOT NULL,
+    UNIQUE (user_id, label_name)
 );
 ```
 
@@ -85,7 +86,8 @@ CREATE TABLE label (
 CREATE TABLE genre (
     id      INTEGER     GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     genre   VARCHAR(50) NOT NULL,
-    user_id UUID        NOT NULL
+    user_id UUID        NOT NULL,
+    UNIQUE (user_id, genre)
 );
 ```
 
@@ -117,7 +119,7 @@ CREATE TABLE record_track (
     id           INTEGER      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     record_id    INTEGER      NOT NULL REFERENCES record(id) ON DELETE CASCADE,
     artist_id    INTEGER      NOT NULL REFERENCES artist(id),  -- immer gesetzt: bei Compilation je Track, sonst gleich wie Record-Artist
-    genre_id     INTEGER      NOT NULL REFERENCES genre(id),
+    genre_id     INTEGER      NOT NULL REFERENCES genre(id) ON DELETE RESTRICT,
     track_name   VARCHAR(150) NOT NULL,
     record_side  VARCHAR(20)  NOT NULL DEFAULT '0',            -- '0' = keine Seite (z.B. CD); sonst 'A', 'B', '1', '2', ...
     track_number SMALLINT     NOT NULL,
@@ -137,7 +139,7 @@ CREATE TABLE record_track (
 | record       | artist  | record.artist_id       | FK  | nullable                    |
 | record_track | record  | record_track.record_id | FK  | NOT NULL, ON DELETE CASCADE |
 | record_track | artist  | record_track.artist_id | FK  | NOT NULL                    |
-| record_track | genre   | record_track.genre_id  | FK  | NOT NULL                    |
+| record_track | genre   | record_track.genre_id  | FK  | NOT NULL, ON DELETE RESTRICT|
 
 ---
 
@@ -155,6 +157,9 @@ CREATE TABLE record_track (
 - **`record_format` als ENUM**: Werte sind kontrolliert und endlich; verhindert Freitext-Chaos in der DB.
 - **`record_condition` als ENUM**: Zustandsbewertung des physischen Tonträgers in absteigender Qualität: Mint, NM, VG+, VG, G+, G, P. Default `'VG'`, da unbekannte Zustände im mittleren Bereich angesiedelt werden. NOT NULL, da jeder Record bewertet sein muss.
 - **`album_cover BYTEA`**: Speichert Bilddaten als PostgreSQL-Binärtyp. Effizienter als Base64-String in der DB (~25% weniger Speicher). EF Core mappt auf `byte[]`. Der API-Layer kodiert bei Bedarf nach Base64 für den Client.
+- **`genre` `UNIQUE (user_id, genre)`**: Der Genre-Name muss nur innerhalb der Sammlung eines Benutzers eindeutig sein, nicht global — konsistent mit der sonst strikten Mandantentrennung (Klärung 2026-07-29, siehe [[genre]]).
+- **`label` `UNIQUE (user_id, label_name)`**: Analog zu `genre` — der Label-Name muss nur innerhalb der Sammlung eines Benutzers eindeutig sein, nicht global (Klärung 2026-08-07, siehe [[label]]).
+- **`record_track.genre_id` `ON DELETE RESTRICT`**: Ein Genre, das noch von mindestens einem Track referenziert wird, darf nicht gelöscht werden — die Anwendung prüft das bereits vor dem Löschversuch im Handler und meldet HTTP 409; der DB-Constraint ist die zusätzliche Absicherung auf Datenbankebene (Klärung 2026-07-29, siehe [[user-stories-genre]]).
 
 ---
 
@@ -169,3 +174,4 @@ CREATE TABLE record_track (
 - [[country]]
 - [[postgresql]]
 - [[entity-framework]]
+- [[user-stories-genre]]

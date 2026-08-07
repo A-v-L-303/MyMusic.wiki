@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Inhaltsverzeichnis für das gesamte MyMusic-Wiki. Listet alle Wiki-Seiten mit einzeiliger Beschreibung, gegliedert nach Themenbereich.
 **Quellen**: -
-**Zuletzt aktualisiert**: 2026-08-05
+**Zuletzt aktualisiert**: 2026-08-07
 
 
 ---
@@ -96,6 +96,7 @@
 
 - [[user-stories-genre]] - Szenarien mit Akzeptanzkriterien für den Genre-Slice (Liste, Filter, Anlegen, Bearbeiten, Löschen, Mandantentrennung).
 - [[user-stories-country]] - Szenario mit Akzeptanzkriterien für den Country-Slice (Länderliste abrufen, read-only Referenzdaten).
+- [[user-stories-label]] - Szenarien mit Akzeptanzkriterien für den Label-Slice (Liste, Filter nach Name/Land, Anlegen, Bearbeiten, Löschen, Mandantentrennung).
 
 ## Glossar
 

@@ -89,6 +89,7 @@
 
 - [[user-stories-genre]]
 - [[user-stories-country]]
+- [[user-stories-label]]
 
 ## Glossar
 
