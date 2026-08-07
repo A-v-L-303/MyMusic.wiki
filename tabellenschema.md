@@ -1,7 +1,7 @@
 # Tabellenschema
 
 **Zusammenfassung**: PostgreSQL DDL-Schema für alle MyMusic-Tabellen mit konkreten Datentypen, Constraints und Fremdschlüsselbeziehungen.
-**Quellen**: Klärung 2026-07-29, Klärung 2026-08-07
+**Quellen**: Klärung 2026-07-29, Klärung 2026-08-07, Klärung Record/Tracks (2026-08-07)
 **Zuletzt aktualisiert**: 2026-08-07
 
 ---
@@ -122,10 +122,11 @@ CREATE TABLE record_track (
     artist_id    INTEGER      NOT NULL REFERENCES artist(id),  -- immer gesetzt: bei Compilation je Track, sonst gleich wie Record-Artist
     genre_id     INTEGER      NOT NULL REFERENCES genre(id) ON DELETE RESTRICT,
     track_name   VARCHAR(150) NOT NULL,
-    record_side  VARCHAR(20)  NOT NULL DEFAULT '0',            -- '0' = keine Seite (z.B. CD); sonst 'A', 'B', '1', '2', ...
+    record_side  VARCHAR(3)   NOT NULL DEFAULT '0',            -- '0' = keine Seite (z.B. CD); sonst 'A', 'B', '1', '2', ... (1-3 Zeichen, nur Buchstaben/Ziffern)
     track_number SMALLINT     NOT NULL,
     information  VARCHAR(255),
-    user_id      UUID         NOT NULL
+    user_id      UUID         NOT NULL,
+    UNIQUE (record_id, record_side, track_number)
 );
 ```
 
@@ -152,7 +153,7 @@ CREATE TABLE record_track (
 - **`information VARCHAR(255)`**: Freitextfeld mit definierter Maximallänge, nullable.
 - **`record.artist_id` nullable**: Compilations und Sampler haben keinen einzelnen Record-Artist — nur die Tracks haben je einen Artist.
 - **`record_track.artist_id` NOT NULL**: Jeder Track hat immer einen Artist. Bei normalen Alben wird der Record-Artist hier wiederholt; bei Compilations ist es der jeweilige Track-Artist.
-- **`record_side VARCHAR(20) DEFAULT '0'`**: String, da Seitenbezeichnung alphanumerisch sein kann (A, B, 1, 2, ...) und ein Album mehr als 8 Seiten haben kann. Default '0' = keine Seite (z.B. CD).
+- **`record_side VARCHAR(3) DEFAULT '0'`**: String, da Seitenbezeichnung alphanumerisch sein kann (A, B, 1, 2, ...). Länge auf 1 bis 3 Zeichen begrenzt, nur Buchstaben oder Ziffern, keine Sonderzeichen (Klärung Record/Tracks, 2026-08-07 — ursprünglich VARCHAR(20) geplant, das war deutlich zu großzügig bemessen). Default '0' = keine Seite (z.B. CD).
 - **`ON DELETE CASCADE` auf `record_track.record_id`**: Tracks sind ohne Record sinnlos — werden mitgelöscht.
 - **`country` ohne `user_id`**: Länderliste ist global, nicht benutzerspezifisch.
 - **`record_format` als ENUM**: Werte sind kontrolliert und endlich; verhindert Freitext-Chaos in der DB.
@@ -162,6 +163,8 @@ CREATE TABLE record_track (
 - **`label` `UNIQUE (user_id, label_name)`**: Analog zu `genre` — der Label-Name muss nur innerhalb der Sammlung eines Benutzers eindeutig sein, nicht global (Klärung 2026-08-07, siehe [[label]]).
 - **`artist` `UNIQUE (user_id, artist_name)`**: Analog zu `genre` und `label` — der Artist-Name muss nur innerhalb der Sammlung eines Benutzers eindeutig sein, nicht global (Klärung 2026-08-07, siehe [[artist]]).
 - **`record_track.genre_id` `ON DELETE RESTRICT`**: Ein Genre, das noch von mindestens einem Track referenziert wird, darf nicht gelöscht werden — die Anwendung prüft das bereits vor dem Löschversuch im Handler und meldet HTTP 409; der DB-Constraint ist die zusätzliche Absicherung auf Datenbankebene (Klärung 2026-07-29, siehe [[user-stories-genre]]).
+- **`record` ohne `UNIQUE`-Constraint**: Anders als bei Genre, Label und Artist sind Duplikate bei Records bewusst erlaubt — ein Benutzer kann dasselbe Album mehrfach besitzen (z. B. zwei Pressungen), siehe [[user-stories-record]] (Klärung Record/Tracks, 2026-08-07).
+- **`record_track` `UNIQUE (record_id, record_side, track_number)`**: Ein Tracklisten-Platz (Seite + Nummer) darf innerhalb eines Records nur einmal vergeben werden — verhindert z. B. zwei Tracks als „A1" auf demselben Record (Klärung Record/Tracks, 2026-08-07, siehe [[user-stories-record]]).
 
 ---
 
@@ -179,3 +182,4 @@ CREATE TABLE record_track (
 - [[user-stories-genre]]
 - [[user-stories-label]]
 - [[user-stories-artist]]
+- [[user-stories-record]]

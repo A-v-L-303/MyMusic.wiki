@@ -91,6 +91,7 @@
 - [[user-stories-country]]
 - [[user-stories-label]]
 - [[user-stories-artist]]
+- [[user-stories-record]]
 
 ## Glossar
 

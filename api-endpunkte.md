@@ -1,8 +1,8 @@
 # API-Endpunkte
 
 **Zusammenfassung**: Planungsübersicht aller REST-Endpunkte der MyMusic-Anwendung mit HTTP-Methode, Pfad und Zweck. Kein Implementierungsdetail.
-**Quellen**: ziele.md, er-modell.md, Korrektur nach Block-2-Umsetzung (2026-07-29), Klärung Paginierung (2026-08-04)
-**Zuletzt aktualisiert**: 2026-08-04
+**Quellen**: ziele.md, er-modell.md, Korrektur nach Block-2-Umsetzung (2026-07-29), Klärung Paginierung (2026-08-04), Klärung Record/Tracks (2026-08-07)
+**Zuletzt aktualisiert**: 2026-08-07
 
 ---
 
@@ -24,12 +24,22 @@ direkt an `/api`, nicht an `/api/v1`.
 
 | Methode | Pfad | Beschreibung |
 |---|---|---|
-| GET | /records | Liste mit Filter (name, artistId, labelId, year, country), Sortierung und Paginierung |
+| GET | /records | Liste mit Filter (name, artistId, labelId, yearFrom, yearTo, countryId), wählbarer Sortierung und Paginierung |
 | GET | /records/{id} | Detailansicht inkl. Track-Liste |
 | POST | /records | Record anlegen |
 | PUT | /records/{id} | Record bearbeiten |
 | DELETE | /records/{id} | Record löschen |
-| POST | /records/{id}/cover | Album-Cover hochladen (multipart/form-data) |
+| POST | /records/{id}/cover | Album-Cover hochladen (multipart/form-data, JPEG/PNG, max. 5 MB) |
+
+**Filter** (Klärung 2026-08-07): `countryId` filtert über die Beziehung
+`record.label_id → label.country_id` (Record hat kein eigenes Länderfeld,
+siehe [[record]]); `yearFrom`/`yearTo` filtern `release_year` als Zeitraum
+(nicht als Einzeljahr).
+
+**Sortierung** (Klärung 2026-08-07): Anders als bei Genre/Label/Artist (feste
+Sortierung nach Name) ist bei Records die Sortierung über die Query-Parameter
+`sortBy` (`name` | `releaseYear` | `format`) und `sortDirection` (`asc` |
+`desc`) wählbar. Default: `sortBy=name`, `sortDirection=asc`.
 
 ---
 
