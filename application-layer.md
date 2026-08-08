@@ -1,8 +1,8 @@
 # Application Layer
 
 **Zusammenfassung**: Aufbau und Konventionen des Application Layers in MyMusic — Verzeichnisstruktur, ResponseBuilder, ExceptionManager und Checkliste für neue Features.
-**Quellen**: Application Layer.md, Ist-Stand-Abgleich Repository/Paginierung (2026-08-04), Block-2-Umsetzung Genre (2026-08-04)
-**Zuletzt aktualisiert**: 2026-08-04
+**Quellen**: Application Layer.md, Ist-Stand-Abgleich Repository/Paginierung (2026-08-04), Block-2-Umsetzung Genre (2026-08-04), Verifikation Kategorie-Konvention gegen Code Block 6a (2026-08-08)
+**Zuletzt aktualisiert**: 2026-08-08
 
 ---
 
@@ -38,8 +38,10 @@ ohne DB-Tabelle) kannte. Für fachliche Entitäten mit eigener Tabelle gilt:
 
 - **`Stammdaten`**: Genre, Country, Label, Artist — eigenständige Referenz-
   Entitäten, die von `Record`/`RecordTrack` referenziert werden.
-- Record und RecordTrack erhalten voraussichtlich eine eigene Kategorie
-  (z. B. `Sammlung`), sobald deren Slice (6) ansteht — noch nicht entschieden.
+- **`Sammlung`**: Record, RecordTrack — mit Block 6a (Record) tatsächlich
+  verwendete Kategorie, gegen den Code verifiziert
+  (`Application/Features/Sammlung/Record/`,
+  `Application/Features/Sammlung/RecordTrack/`). Entscheidung damit final.
 
 ### Namenskollision Feature-Namespace und Domain-Entität
 

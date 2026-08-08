@@ -1,8 +1,8 @@
 # Label
 
 **Zusammenfassung**: Entität für Musiklabels in MyMusic. Wird im Reiter Label in einer Tabelle angezeigt.
-**Quellen**: Klärung Paginierung (2026-08-04), Klärung Namensregeln (2026-08-07)
-**Zuletzt aktualisiert**: 2026-08-07
+**Quellen**: Klärung Paginierung (2026-08-04), Klärung Namensregeln (2026-08-07), Verifikation Löschreferenzprüfung gegen Code Block 6d / PR #34 (2026-08-08)
+**Zuletzt aktualisiert**: 2026-08-08
 
 ---
 
@@ -58,9 +58,11 @@ Prüfung erfolgt in Domain und Application.
 - n:1 zu [[country]] — ein Label hat ein Herkunftsland
 - 1:n zu [[record]] — ein Label kann mehreren Records zugeordnet sein. Da
   `record.label_id` `NOT NULL` ist, kann ein referenziertes Label nicht
-  gelöscht werden — analog zur Referenzprüfung bei [[genre]] kann das aber
-  erst real geprüft werden, sobald die `record`-Tabelle existiert (Slice 6,
-  siehe [[user-stories-label]]).
+  gelöscht werden — analog zur Referenzprüfung bei [[genre]]. Mit Block 6d
+  (Löschreferenz-Nachträge, PR #34) real umgesetzt und gegen den Code
+  verifiziert: `DeleteLabelCommandHandler` prüft vor dem Löschen auf
+  referenzierende Records (`record.label_id`) und wirft bei Verwendung
+  HTTP 409.
 
 ## Verwandte Seiten
 

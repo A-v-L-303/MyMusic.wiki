@@ -1,8 +1,8 @@
 # Artist
 
 **Zusammenfassung**: Domain-Entität für Künstler in MyMusic. Wird im Reiter Artist in einer Tabelle angezeigt.
-**Quellen**: Klärung Paginierung (2026-08-04), Klärung Namensregeln und Label-Filter (2026-08-07)
-**Zuletzt aktualisiert**: 2026-08-07
+**Quellen**: Klärung Paginierung (2026-08-04), Klärung Namensregeln und Label-Filter (2026-08-07), Verifikation Label-Filter und Löschreferenzprüfung gegen Code Block 6d / PR #34 (2026-08-08)
+**Zuletzt aktualisiert**: 2026-08-08
 
 ---
 
@@ -14,7 +14,7 @@ Im Reiter Artist sind möglich:
 - Bearbeiten
 - Entfernen
 - Anzeige aller Artists in einer Tabelle
-- Filterung nach Name und Label (Label-Filter zurückgestellt auf Slice 6, siehe „Geklärt am 2026-08-07" unten)
+- Filterung nach Name und Label (Label-Filter mit Block 6d umgesetzt, siehe „Geklärt am 2026-08-07" unten)
 - Paginierung der Tabellenansicht (siehe [[api-endpunkte]])
 
 ## Attribute
@@ -47,12 +47,15 @@ Mindestlänge/Zeichenset (Postgres-Regex und .NET-Unicode-Matching sind nicht
 deckungsgleich) — die Prüfung erfolgt in Domain und Application.
 
 Zusätzlich geklärt: Der laut [[api-endpunkte]] geforderte Filter „nach Label"
-bei `GET /artists` kann fachlich nicht direkt umgesetzt werden — die
+bei `GET /artists` lässt sich fachlich nicht direkt umsetzen — die
 `artist`-Tabelle hat keine `label_id`-Spalte, die Beziehung zu Label besteht
 laut [[tabellenschema]] nur indirekt über `record.artist_id → record.label_id`.
-Da `record` erst mit Slice 6 entsteht, wird dieser Filter im Artist-Slice
-zurückgestellt (siehe [[user-stories-artist]], US-A2) — analog zur
-Löschreferenzprüfung bei [[genre]] und [[label]].
+Da `record` erst mit Slice 6 entsteht, wurde dieser Filter im Artist-Slice
+zunächst zurückgestellt (siehe [[user-stories-artist]], US-A2). Mit Block 6d
+(Löschreferenz-/Filter-Nachträge, PR #34) real umgesetzt und gegen den Code
+verifiziert: `GetPagedArtistsQueryHandler` löst über
+`ResolveArtistIdsForLabelAsync` die zu einer `labelId` gehörenden Artist-Ids
+indirekt über `record.label_id` auf und filtert die Artist-Liste darüber.
 
 ## Beziehungen
 
@@ -64,9 +67,12 @@ Löschreferenzprüfung bei [[genre]] und [[label]].
 
 Da beide Fremdschlüssel ohne `ON DELETE CASCADE` definiert sind (siehe
 [[tabellenschema]]), kann ein referenzierter Artist nicht gelöscht werden —
-analog zur Referenzprüfung bei [[genre]] und [[label]] kann das aber erst
-real geprüft werden, sobald `record` und `record_track` existieren (Slice 6,
-siehe [[user-stories-artist]]).
+analog zur Referenzprüfung bei [[genre]] und [[label]]. Mit Block 6d
+(Löschreferenz-Nachträge, PR #34) real umgesetzt und gegen den Code
+verifiziert: `DeleteArtistCommandHandler` prüft zuerst auf referenzierende
+Records (`record.artist_id`) und danach — nur falls keine Records
+referenzieren — auf referenzierende Tracks (`record_track.artist_id`); in
+beiden Fällen HTTP 409.
 
 ## Verwandte Seiten
 
