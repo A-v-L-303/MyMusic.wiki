@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Konkrete Planung der .NET Aspire-Orchestrierung für MyMusic — Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
 **Quellen**: aspire-orchestrierung-planung.md
-**Zuletzt aktualisiert**: 2026-08-08
+**Zuletzt aktualisiert**: 2026-08-06
 
 ---
 
@@ -21,7 +21,7 @@
 | Dienst | Aspire-Typ |
 |---|---|
 | [[keycloak]] | `AddContainer()` mit offiziellem Image |
-| [[angular]]-Frontend | `AddJavaScriptApp()` aus dem Paket `Aspire.Hosting.JavaScript` (Dev) / Container (Prod) — nicht `AddNpmApp()`, das mit `Aspire.Hosting.NodeJs` bei Version 9.5.2 eingefroren wurde |
+| [[angular]]-Frontend | `AddNpmApp()` (Dev) / Container (Prod) |
 
 ---
 
