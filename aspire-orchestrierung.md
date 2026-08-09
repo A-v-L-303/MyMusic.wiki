@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Konkrete Planung der .NET Aspire-Orchestrierung für MyMusic — Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
 **Quellen**: aspire-orchestrierung-planung.md
-**Zuletzt aktualisiert**: 2026-08-06
+**Zuletzt aktualisiert**: 2026-08-09
 
 ---
 
@@ -21,7 +21,7 @@
 | Dienst | Aspire-Typ |
 |---|---|
 | [[keycloak]] | `AddContainer()` mit offiziellem Image |
-| [[angular]]-Frontend | `AddNpmApp()` (Dev) / Container (Prod) |
+| [[angular]]-Frontend | `AddJavaScriptApp()` aus dem Paket `Aspire.Hosting.JavaScript` (Dev) / Container (Prod) — nicht `AddNpmApp()`, das mit `Aspire.Hosting.NodeJs` bei Version 9.5.2 eingefroren wurde |
 
 ---
 
@@ -64,8 +64,9 @@ Der Migrator ist ein einmaliger Job — kein Dauerdienst. Die API startet erst, 
 | API | Keycloak Authority URL | Env-Variable via `WithEnvironment()` |
 | Migrator | PostgreSQL Connection String | Aspire inject (automatisch) |
 | Angular | API Base URL | `runtime-config.json` (Laufzeit, nicht Build-Zeit) |
+| Angular | Keycloak Authority URL | `runtime-config.json`, analog zur API-Basis-URL |
 
-Angular ist der Sonderfall: Aspire kann den API-Endpunkt nicht direkt in den Angular-Build injizieren. Angular lädt eine `runtime-config.json` beim App-Start — der Wert darin kommt aus der Aspire-Umgebung.
+Angular ist der Sonderfall: Aspire kann weder den API-Endpunkt noch die Keycloak-Authority-URL direkt in den Angular-Build injizieren. Angular lädt eine `runtime-config.json` beim App-Start — beide Werte darin kommen aus der Aspire-Umgebung.
 
 ---
 
@@ -90,6 +91,8 @@ Alle fünf Punkte entschieden:
 **Datenvolume (Dev)**: Explizites Docker-Volume `mymusic-keycloak-data` auf `/opt/keycloak/data`, damit Benutzerkonten (z. B. ein manuell angelegter Testaccount) über Container-Neustarts hinweg erhalten bleiben. Für Production ist stattdessen eine echte PostgreSQL-Datenbank vorgesehen (siehe [[backup-konzept]]) — Dev und Production nutzen hier bewusst unterschiedliche Mechanismen.
 
 **Port-Konfiguration**: Die beiden Keycloak-Endpunkte `http` und `management` erhalten feste Host-Ports (`8080` bzw. `9000`, identisch zu den container-internen Ports) statt der von Aspire sonst zufällig vergebenen Host-Ports. Ohne festen Port wechselt die Keycloak-URL bei jedem Neustart des AppHosts, was feste Referenzen (Bookmarks, Postman, Redirect-URIs) unbrauchbar macht.
+
+Seit der Umsetzung des Angular-Login-Flows (siehe [[user-stories-authentifizierung]]) gilt dieselbe Begründung auch für das Angular-Frontend: Sein Host-Port ist ebenfalls fest auf `4200` gepinnt (statt des von Aspire sonst vergebenen dynamischen Ports), weil der Keycloak-Realm-Client `mymusic-angular` seine `redirectUris`/`webOrigins` hart auf `http://localhost:4200` hinterlegt hat — ein wechselnder Port hätte den Login-Flow beim Start über den AppHost unbrauchbar gemacht.
 
 Entschieden (siehe [[sicherheitskonzept]]):
 
@@ -118,3 +121,4 @@ Die API bekommt keine DDL-Rechte. Das verhindert, dass Anwendungscode versehentl
 - [[serilog-seq]]
 - [[minimal-api]]
 - [[architektur-übersicht]]
+- [[user-stories-authentifizierung]]

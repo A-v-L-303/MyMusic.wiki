@@ -92,6 +92,7 @@
 - [[user-stories-label]]
 - [[user-stories-artist]]
 - [[user-stories-record]]
+- [[user-stories-authentifizierung]]
 
 ## Glossar
 
