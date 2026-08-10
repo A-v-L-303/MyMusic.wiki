@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Überblick aller sicherheitsrelevanten Themen für MyMusic als Webanwendung — was bereits entschieden ist und was noch geklärt werden muss.
 **Quellen**: -
-**Zuletzt aktualisiert**: 2026-07-21
+**Zuletzt aktualisiert**: 2026-08-10
 
 ---
 
@@ -16,6 +16,7 @@
 | Token-Lebensdauer | entschieden |
 | JWT-Validierung im API Layer | entschieden (AddJwtBearer, sub-Claim) |
 | Rollenkonzept | entschieden (User, Admin) |
+| Benutzerprofil-Pflichtfelder (Keycloak) | entschieden (nur Benutzername + E-Mail) |
 | Mandantentrennung | entschieden |
 | HTTPS/TLS | entschieden (Production: Terminierung am Reverse Proxy) |
 | CORS | entschieden |
@@ -60,6 +61,12 @@ Zwei Rollen, als **Keycloak Realm Roles** vergeben. Die Rollenvergabe erfolgt di
 |---|---|
 | User | Eigene Sammlung verwalten (CRUD auf eigene Daten) |
 | Admin | Alle User-Rechte + Benutzer inkl. aller Benutzerdaten löschen |
+
+## Benutzerprofil-Pflichtfelder
+
+Beim Anlegen eines Benutzers sind nur **Benutzername** und **E-Mail** Pflichtfelder.
+Vorname und Nachname sind nicht erforderlich — MyMusic ist eine private
+Sammlungsverwaltung, für die kein echter Name benötigt wird.
 
 ## Mandantentrennung
 

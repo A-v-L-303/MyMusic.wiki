@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Überblick über das MyMusic Design System — Zweck, Struktur, visuelle Grundlagen und Verwendungshinweise.
 **Quellen**: `raw/design_system/README.md`
-**Zuletzt aktualisiert**: 2026-05-30
+**Zuletzt aktualisiert**: 2026-08-10
 
 ---
 
@@ -21,7 +21,7 @@ Es ist klar, kompakt und **datenorientiert**: scannbare Dichte statt Dekoration,
 | `colors_and_type.css` | Foundation-Tokens: Farben (Light+Dark), Typografie, Abstände, Radien, Elevation |
 | `components.css` | Komponenten-Klassen: Buttons, Felder, Karten, Badges, Tabs, AppBar, Modal, States |
 | `tailwind/tailwind.config.js` | Tailwind v3-Theme — mappt alle Tokens auf Utility-Klassen |
-| `assets/mark.svg` | Markenzeichen (grüne Musiknoten), themen-unabhängig |
+| `assets/mark.svg` | Markenzeichen (grüne Musiknoten), themen-unabhängig; wird auch als Favicon der Anwendung eingebunden |
 | `preview/*.html` | 17 HTML-Previews je Token-Gruppe und Komponente |
 | `ui_kits/web/` | Hi-Fi-Nachbildung des Frontends (`index.html` + `components.jsx`) |
 
@@ -81,6 +81,7 @@ Alle Details siehe [[design-tokens]].
 2. Inter (Google Fonts oder self-hosted woff2) und Lucide laden.
 3. Standard-Theme = Light; Dark-Mode via `data-theme="dark"` am `<html>` oder OS-Präferenz (`prefers-color-scheme`).
 4. Komponieren mit den Klassen `.btn`, `.input`, `.card`, `.badge`, `.grade`, `.tab`, `.modal` — **oder** utility-first mit Tailwind (siehe [[tailwind-integration]]).
+5. `mark.svg` zusätzlich als Favicon einbinden (Browser-Tab-Icon) — nicht nur inline im Header.
 
 ---
 

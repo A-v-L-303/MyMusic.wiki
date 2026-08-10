@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Vollständige Planung der Navigationsstruktur — Tab-Leiste, Option-Dropdown, Suchfeld, User-Bereich, Admin-Tab und Responsive-Verhalten.
 **Quellen**: Planungsdiskussion
-**Zuletzt aktualisiert**: 2026-05-23
+**Zuletzt aktualisiert**: 2026-08-10
 
 ---
 
@@ -12,10 +12,10 @@
 
 | Bereich | Inhalt (links → rechts) |
 |---|---|
-| **Kopfzeile** | Logo · „MyMusic" · Suchfeld · Button „Admin" · Button „Username" · Button „Logout" |
+| **Kopfzeile** | Logo · „MyMusic" · Suchfeld · Light/Dark-Toggle · Button „Admin" · Button „Username" · Button „Logout" |
 | **Tab-Leiste** | Tab „Dashboard" · Tab „Records" · Tab „Option ▾" |
 
-Buttons in der Kopfzeile: Label only, kein Icon. Tabs in der Tab-Leiste: Icon + Label.
+Buttons in der Kopfzeile: Label only, kein Icon — Ausnahme: der Light/Dark-Toggle ist ein Icon-Button ohne Label. Tabs in der Tab-Leiste: Icon + Label.
 
 ---
 
@@ -25,17 +25,23 @@ Enthält von links nach rechts:
 
 - App-Logo + Schriftzug "MyMusic" (links)
 - Suchfeld (mittig/rechts, immer sichtbar)
+- Light/Dark-Toggle — Icon-Button (Sonne/Mond, kein Label), schaltet zwischen Light- und Dark-Theme um; Auswahl wird in `localStorage` gespeichert (siehe [[ui-kit]])
 - Button "Admin" — nur sichtbar für Rolle `admin`, Label only, kein Icon
 - Button "Username" (eingeloggt) oder Button "Login" (nicht eingeloggt) — Label only, kein Icon
 - Button "Logout" — Label only, kein Icon
 
-Admin, Username/Login und Logout sind Buttons, keine Tabs.
+Admin, Username/Login und Logout sind Buttons, keine Tabs. Der Light/Dark-Toggle ist ebenfalls ein Button, bildet aber als Icon-Button die Ausnahme vom Label-only-Muster der übrigen Kopfzeilen-Buttons.
 
 ---
 
 ## Tab-Leiste
 
-Sitzt unterhalb der Kopfzeile. Jeder Tab zeigt Icon + Label. Die Reihenfolge ist verbindlich:
+Sitzt unterhalb der Kopfzeile, horizontal zentriert. Nimmt **nicht** die volle
+verfügbare Breite ein — die Breite richtet sich am Inhalt aus (shrink-to-fit),
+nicht an der vollen Fensterbreite und nicht am 1080px-Seiten-Container.
+Alle Tabs haben dieselbe Breite (Geklärt am 2026-08-10).
+
+Jeder Tab zeigt Icon + Label. Die Reihenfolge ist verbindlich:
 
 | Position | Tab | Sichtbar für |
 |---|---|---|
@@ -133,3 +139,4 @@ Das Benutzerprofil hat keine eigene Route — es wird als Modal in `NavComponent
 - [[keycloak]]
 - [[sicherheitskonzept]]
 - [[fehler-und-ausnahmekonzept]]
+- [[ui-kit]]

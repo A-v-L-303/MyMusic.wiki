@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Verbindliche UI/UX-Entscheidungen zu Interaktionsmustern, Zuständen und Flows in MyMusic.
 **Quellen**: Planungsdiskussion
-**Zuletzt aktualisiert**: 2026-05-28
+**Zuletzt aktualisiert**: 2026-08-10
 
 ---
 
@@ -46,6 +46,44 @@ Während Daten geladen werden, wird eine **animierte Ladeanzeige** angezeigt. Di
 ## Login-Flow
 
 Nach dem Keycloak-Redirect landet der User auf der **zuletzt besuchten Seite** (nicht pauschal auf `/dashboard`). Die zuletzt besuchte URL wird vor dem Redirect gespeichert und nach erfolgreicher Authentifizierung wiederhergestellt.
+
+---
+
+## Seiten-Layout: Tabellen-Slices (Artist, Label, Genre)
+
+Geklärt am 2026-08-10.
+
+Tabellenseiten (Artists, Labels, Genres) verwenden denselben Seiten-Container
+wie die Records-Ansicht (siehe Hi-Fi-Kit `raw/design_system/ui_kits/web/`):
+`max-width: 1080px`, horizontal zentriert, `padding: 24px 24px 64px`.
+
+**Toolbar**: Gleiches Muster wie bei Records — Überschrift + Anzahl-Badge
+links, Aktionen rechtsbündig in derselben Zeile.
+
+**Filter-Leiste**: Sitzt inline in der Toolbar, rechts, in der Reihenfolge
+Filterfelder → Anlegen-Button (Anlegen-Button bildet den äußersten rechten
+Abschluss). Gilt für Artist (Name, Land), Label (Name, Land) und Genre
+(Name) — die geringe Feldanzahl passt in eine Zeile.
+
+**Tabelle**: Feste, ausgewogene Spaltenbreiten (nicht zu schmal, nicht zu
+breit) statt voller Containerbreite; die Tabelle ist horizontal innerhalb
+des Containers zentriert.
+
+**Paginierung**: Unterhalb der Tabelle, rechtsbündig, mit nummerierten
+Seiten.
+
+---
+
+## Filter-Leiste Records (Ergänzung)
+
+Geklärt am 2026-08-10.
+
+Die volle Filter-Leiste bei Records (Name, Artist, Label, Jahr, Land — siehe
+[[angular-projektstruktur]]) sitzt abweichend vom Tabellen-Muster **nicht**
+inline in der Toolbar, sondern in einer eigenen Zeile unterhalb der Toolbar
+— fünf Felder wären in der Toolbar-Zeile zu eng. Das im Hi-Fi-Kit gezeigte
+Toolbar-Layout (nur Format-Umschalter + „Platte hinzufügen") bleibt davon
+unberührt, ergänzt um die eigene Filterzeile darunter.
 
 ---
 
