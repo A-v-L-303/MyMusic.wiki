@@ -1,21 +1,32 @@
 # Navigation-Konzept
 
-**Zusammenfassung**: Vollständige Planung der Navigationsstruktur — Tab-Leiste, Option-Dropdown, Suchfeld, User-Bereich, Admin-Tab und Responsive-Verhalten.
+**Zusammenfassung**: Vollständige Planung der Navigationsstruktur — einzeilige Kopfzeile mit Brand, Navigation, Option-Dropdown, Suchfeld, Admin-Button, User-Bereich und Responsive-Verhalten.
 **Quellen**: Planungsdiskussion
-**Zuletzt aktualisiert**: 2026-08-10
+**Zuletzt aktualisiert**: 2026-08-13
 
 ---
 
 ## Struktur (NavComponent)
 
-`NavComponent` besteht aus zwei horizontalen Bereichen, die beide immer sichtbar sind:
+`NavComponent` besteht aus einem einzigen horizontalen Bereich, der immer sichtbar ist:
 
 | Bereich | Inhalt (links → rechts) |
 |---|---|
-| **Kopfzeile** | Logo · „MyMusic" · Suchfeld · Light/Dark-Toggle · Button „Admin" · Button „Username" · Button „Logout" |
-| **Tab-Leiste** | Tab „Dashboard" · Tab „Records" · Tab „Option ▾" |
+| **Kopfzeile** | Logo · „MyMusic" · Tab „Dashboard" · Tab „Records" · Tab „Option ▾" · Suchfeld · Light/Dark-Toggle · Button „Admin" · Button „Username" · Button „Logout" |
 
-Buttons in der Kopfzeile: Label only, kein Icon — Ausnahme: der Light/Dark-Toggle ist ein Icon-Button ohne Label. Tabs in der Tab-Leiste: Icon + Label.
+Buttons in der Kopfzeile: Label only, kein Icon — Ausnahme: der Light/Dark-Toggle ist ein Icon-Button ohne Label. Tabs in der Navigation: Icon + Label.
+
+Geklärt am 2026-08-13: Kopfzeile und Tab-Leiste wurden zu einer einzigen Zeile zusammengeführt — die Navigation sitzt jetzt links in der Kopfzeile, direkt nach dem Brand-Logo, statt als eigene Zeile darunter.
+
+---
+
+## Kopfzeilen-Breite
+
+Geklärt am 2026-08-13.
+
+Der Kopfzeilen-**Hintergrund** (`.appbar`) bleibt randlos über die volle Fensterbreite, wie bisher. Der Kopfzeilen-**Inhalt** (Brand, Navigation, Suchfeld, rechte Button-Gruppe) sitzt dagegen in einem `max-width: 1080px`, horizontal zentrierten Container — exakt dieselbe Breite wie der `.page`-Seiteninhalt-Container (siehe [[ui-ux-konzept]], Abschnitt „Seiten-Layout: Tabellen-Slices"). Dadurch schließen Brand-Logo links und der letzte Button rechts optisch bündig mit dem Seiteninhalt darunter ab, statt an den Fensterrand zu stoßen.
+
+Referenzmuster für die Anordnung (Struktur, nicht Farben/Optik): Kopfzeile der Bootstrap-Dokumentations-Website — Brand+Navigation links, Suche mittig, Icons/Buttons rechts, alles in einer randlosen Leiste mit breitenbegrenztem, zentriertem Inhalt.
 
 ---
 
@@ -24,7 +35,8 @@ Buttons in der Kopfzeile: Label only, kein Icon — Ausnahme: der Light/Dark-Tog
 Enthält von links nach rechts:
 
 - App-Logo + Schriftzug "MyMusic" (links)
-- Suchfeld (mittig/rechts, immer sichtbar)
+- **Navigation** — Tab „Dashboard" · Tab „Records" · Tab „Option ▾" (Details siehe Abschnitt „Navigation" weiter unten)
+- Suchfeld (immer sichtbar)
 - Light/Dark-Toggle — Icon-Button (Sonne/Mond, kein Label), schaltet zwischen Light- und Dark-Theme um; Auswahl wird in `localStorage` gespeichert (siehe [[ui-kit]])
 - Button "Admin" — nur sichtbar für Rolle `admin`, Label only, kein Icon
 - Button "Username" (eingeloggt) oder Button "Login" (nicht eingeloggt) — Label only, kein Icon
@@ -34,12 +46,9 @@ Admin, Username/Login und Logout sind Buttons, keine Tabs. Der Light/Dark-Toggle
 
 ---
 
-## Tab-Leiste
+## Navigation
 
-Sitzt unterhalb der Kopfzeile, horizontal zentriert. Nimmt **nicht** die volle
-verfügbare Breite ein — die Breite richtet sich am Inhalt aus (shrink-to-fit),
-nicht an der vollen Fensterbreite und nicht am 1080px-Seiten-Container.
-Alle Tabs haben dieselbe Breite (Geklärt am 2026-08-10).
+Sitzt links in der Kopfzeile, direkt nach dem Brand-Logo (Geklärt am 2026-08-13 — vorher eigene, zentrierte Tab-Leiste unterhalb der Kopfzeile). Alle Tabs haben dieselbe Breite (Geklärt am 2026-08-10).
 
 Jeder Tab zeigt Icon + Label. Die Reihenfolge ist verbindlich:
 
@@ -59,9 +68,19 @@ Trigger: Klick (kein Hover). Enthält:
 
 Das Dropdown heißt "Option" — nicht "Verwaltung".
 
-### Admin-Tab
+---
 
-Eigener Tab, sitzt rechts von den Haupt-Tabs, vor dem User-Bereich. Wird per Angular-`AdminGuard` ausgeblendet, wenn der eingeloggte Benutzer die Keycloak-Rolle `admin` nicht besitzt. Der Guard liest die Rolle aus dem JWT-Token — kein zusätzlicher Backend-Call.
+## Suchfeld
+
+Das Suchfeld sitzt in der Kopfzeile, immer sichtbar. Es ist kein eigener Tab. Bei Eingabe und Bestätigung öffnet sich `/search?q=...` mit der kombinierten Ergebnisansicht.
+
+Zugehörige Komponente: `SearchComponent` (Feature `search/`).
+
+---
+
+## Admin-Button
+
+Geklärt am 2026-08-13: Admin ist ein Button, kein Tab — sitzt rechts in der Kopfzeile, vor dem User-Bereich, nicht Teil der Navigation links. Wird per Angular-`AdminGuard` ausgeblendet, wenn der eingeloggte Benutzer die Keycloak-Rolle `admin` nicht besitzt. Der Guard liest die Rolle aus dem JWT-Token — kein zusätzlicher Backend-Call.
 
 **Funktion des Admin-Bereichs:**
 
@@ -75,17 +94,9 @@ Eigener Tab, sitzt rechts von den Haupt-Tabs, vor dem User-Bereich. Wird per Ang
 
 ---
 
-## Suchfeld
-
-Das Suchfeld sitzt in der Kopfzeile, immer sichtbar. Es ist kein eigener Tab. Bei Eingabe und Bestätigung öffnet sich `/search?q=...` mit der kombinierten Ergebnisansicht.
-
-Zugehörige Komponente: `SearchComponent` (Feature `search/`).
-
----
-
 ## User-Bereich
 
-Rechts in der Kopfzeile, nach dem Admin-Tab:
+Rechts in der Kopfzeile, nach dem Admin-Button:
 
 | Zustand | Darstellung |
 |---|---|
@@ -113,6 +124,8 @@ Zeigt:
 | Desktop / Tablet | Icon + Label, alle Tabs sichtbar |
 | Schmaler Viewport | Nur Icons, Hamburger-Menü für ausgeblendete Tabs |
 
+Bezieht sich auf die Navigation in der Kopfzeile (siehe oben). Vor dem 2026-08-13 war dies die separate Tab-Leiste — inhaltlich unverändert, nur die Position hat sich geändert.
+
 ---
 
 ## Logging-Zugang (Seq)
@@ -136,6 +149,7 @@ Das Benutzerprofil hat keine eigene Route — es wird als Modal in `NavComponent
 ## Verwandte Seiten
 
 - [[angular-projektstruktur]]
+- [[ui-ux-konzept]]
 - [[keycloak]]
 - [[sicherheitskonzept]]
 - [[fehler-und-ausnahmekonzept]]

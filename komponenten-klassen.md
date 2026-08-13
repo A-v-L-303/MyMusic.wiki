@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Alle CSS-Klassen des MyMusic Design Systems — Buttons, Formfelder, Karten, Badges, Grade-Badges (Goldmine), Tabs, Navigation, Modal und Zustands-Klassen.
 **Quellen**: `raw/design_system/components.css`
-**Zuletzt aktualisiert**: 2026-05-30
+**Zuletzt aktualisiert**: 2026-08-13
 
 ---
 
@@ -154,6 +154,8 @@ Im Dark-Mode: M/NM/VG+ → Grün-Töne; VG/G → Amber-Töne; G+/P → Rot-Töne
 - `.brand span` — Wortmarke „MyMusic", Bold, 16px
 
 Laut [[navigation-konzept]]: Header-Buttons (Admin, Benutzername, Logout) sind **reine Labels** ohne Icon.
+
+**Breite (Geklärt am 2026-08-13):** Der `.appbar`-Hintergrund bleibt randlos über die volle Fensterbreite. Der Inhalt der Appbar (Brand, Navigation, Suchfeld, rechte Button-Gruppe) sitzt zusätzlich in einem `max-width: 1080px`, zentrierten Container — dieselbe Breite wie `.page` (siehe [[ui-ux-konzept]]). Das Referenz-CSS in `raw/design_system/components.css` definiert `.appbar` bisher ohne diese Breitenbegrenzung; die Datei bleibt unverändert, die Begrenzung ist eine dokumentierte Abweichung vom Hi-Fi-Kit.
 
 ---
 

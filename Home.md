@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Inhaltsverzeichnis für das gesamte MyMusic-Wiki. Listet alle Wiki-Seiten mit einzeiliger Beschreibung, gegliedert nach Themenbereich.
 **Quellen**: -
-**Zuletzt aktualisiert**: 2026-08-09
+**Zuletzt aktualisiert**: 2026-08-13
 
 
 ---
@@ -23,7 +23,7 @@
 
 - [[architektur-übersicht]] - Gesamtarchitektur und Layer-Aufbau.
 - [[angular-projektstruktur]] - Feature-basierte Ordnerstruktur, Routing-Hierarchie und Komponentenhierarchie der Angular-Anwendung.
-- [[navigation-konzept]] - Tab-Leiste, Option-Dropdown, Suchfeld, User-Bereich, Admin-Tab und Responsive-Verhalten.
+- [[navigation-konzept]] - Einzeilige Kopfzeile (Brand, Navigation, Option-Dropdown, Suchfeld, Admin-Button, User-Bereich), Breitenbegrenzung auf 1080px und Responsive-Verhalten.
 - [[ui-ux-konzept]] - Verbindliche UI/UX-Entscheidungen: Breadcrumbs, Delete-Bestätigung, Discogs-Flow, Empty/Loading States, Login-Flow.
 - [[onion-architektur]] - Architekturmuster für das Backend.
 - [[domain-driven-design]] - Domain-zentrischer Entwurfsansatz.
