@@ -8,7 +8,7 @@
 
 ## Verwendung in MyMusic
 
-Keycloak 26.5 ist Teil des Tech Stacks. Es läuft als Container-Ressource und wird über [[aspire-orchestrierung]] gestartet (`AddContainer()` mit offiziellem Image).
+Keycloak 26.5 ist Teil des Tech Stacks (Quelle: Tech Stack Anwendung.md). Es läuft als Container-Ressource und wird über [[aspire-orchestrierung]] gestartet (`AddContainer()` mit offiziellem Image).
 
 Die API-Verbindung zu Keycloak erfolgt über eine Env-Variable (`WithEnvironment()`) — Aspire injiziert die Authority URL nicht automatisch.
 
@@ -23,7 +23,7 @@ Konfigurationsentscheidungen (siehe [[aspire-orchestrierung]]):
 
 ## Bezug zu CQRS
 
-Queries vom Typ `GetAll` nehmen immer eine `userId`. Diese `userId` stammt typischerweise aus dem authentifizierten Kontext, der durch Keycloak bereitgestellt wird.
+Queries vom Typ `GetAll` nehmen immer eine `userId` (Quelle: CQRS Framework.md). Diese `userId` stammt typischerweise aus dem authentifizierten Kontext, der durch Keycloak bereitgestellt wird.
 
 ## Verwandte Seiten
 

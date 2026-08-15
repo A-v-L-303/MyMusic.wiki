@@ -53,8 +53,11 @@ Siehe [[label]] für die Entität.
 - Alle Genres werden in einer Tabelle angezeigt.
 - Ein Genre hinzufügen, bearbeiten und entfernen.
 - Filterung nach Name.
+- Sortierung nach Name.
+- Paginierung der Tabellenansicht.
 
-(Quelle: features.md)
+(Quelle: features.md; Paginierung und Sortierung ergänzt am 2026-07-29 zur Auflösung
+eines Widerspruchs zu [[api-endpunkte]], siehe [[user-stories-genre]])
 
 Siehe [[genre]] für die Entität.
 

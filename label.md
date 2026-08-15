@@ -1,14 +1,14 @@
 # Label
 
 **Zusammenfassung**: Entität für Musiklabels in MyMusic. Wird im Reiter Label in einer Tabelle angezeigt.
-**Quellen**: Klärung Paginierung (2026-08-04), Klärung Namensregeln (2026-08-07), Verifikation Löschreferenzprüfung gegen Code Block 6d / PR #34 (2026-08-08)
+**Quellen**: Ziele festlegen.md, ER-Modell MyMusic.png, Klärung Paginierung (2026-08-04), Klärung Namensregeln (2026-08-07), Verifikation Löschreferenzprüfung gegen Code Block 6d / PR #34 (2026-08-08)
 **Zuletzt aktualisiert**: 2026-08-08
 
 ---
 
 ## Operationen
 
-Im Reiter Label sind möglich:
+Im Reiter Label sind möglich (Quelle: Ziele festlegen.md):
 
 - Hinzufügen
 - Bearbeiten
@@ -19,7 +19,7 @@ Im Reiter Label sind möglich:
 
 ## Attribute
 
-Aus dem ER-Modell, Namensregeln ergänzt nach Klärung 2026-08-07:
+Aus dem ER-Modell (Quelle: ER-Modell MyMusic.png), Namensregeln ergänzt nach Klärung 2026-08-07:
 
 | Feld | Beschreibung |
 |---|---|

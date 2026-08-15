@@ -1,7 +1,7 @@
 # Tabellenschema
 
 **Zusammenfassung**: PostgreSQL DDL-Schema für alle MyMusic-Tabellen mit konkreten Datentypen, Constraints und Fremdschlüsselbeziehungen.
-**Quellen**: Klärung 2026-07-29, Klärung 2026-08-07, Klärung Record/Tracks (2026-08-07)
+**Quellen**: ENTWURF-tabellenschema.md, Klärung 2026-07-29, Klärung 2026-08-07, Klärung Record/Tracks (2026-08-07)
 **Zuletzt aktualisiert**: 2026-08-07
 
 ---

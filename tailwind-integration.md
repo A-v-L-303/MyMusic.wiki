@@ -8,7 +8,7 @@
 
 ## Überblick
 
-Die Datei `tailwind/tailwind.config.js` ist eine Brücke zwischen den CSS-Custom-Properties aus [`colors_and_type.css`](design-tokens) und den Tailwind-Utility-Klassen. Sie erweitert das Tailwind-Theme (`theme.extend`) — alle Standard-Tailwind-Klassen bleiben erhalten.
+Die Datei `tailwind/tailwind.config.js` ist eine Brücke zwischen den CSS-Custom-Properties aus [[`colors_and_type.css`|design-tokens]] und den Tailwind-Utility-Klassen. Sie erweitert das Tailwind-Theme (`theme.extend`) — alle Standard-Tailwind-Klassen bleiben erhalten.
 
 ---
 

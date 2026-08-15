@@ -29,7 +29,7 @@ Es ist klar, kompakt und **datenorientiert**: scannbare Dichte statt Dekoration,
 
 ## Produktkontext
 
-MyMusic katalogisiert Platten (LPs und CDs) mit Tracks, einer **Zustandsbewertung nach [Goldmine-Standard](zustandsbewertung)** (Mint → Poor), Künstler, Label, Genre und Herkunftsland. Datensätze können über die [Discogs-API](discogs-api) angereichert werden.
+MyMusic katalogisiert Platten (LPs und CDs) mit Tracks, einer **Zustandsbewertung nach [[Goldmine-Standard|zustandsbewertung]]** (Mint → Poor), Künstler, Label, Genre und Herkunftsland. Datensätze können über die [[Discogs-API|discogs-api]] angereichert werden.
 
 Zentrale Oberflächen:
 
@@ -38,10 +38,10 @@ Zentrale Oberflächen:
 - **Record-Detail** (`/records/:id`) — Pressungs-Details + Tracklist
 - **Option ▾** (Dropdown) — Verwaltung von Künstlern, Labels, Genres
 - **Suche** (`/search?q=`) — kombinierte Ergebnisse, immer sichtbares Suchfeld im Header
-- **Admin** (`/admin`, rollenbasiert) — Benutzerverwaltung via [Keycloak](keycloak)
+- **Admin** (`/admin`, rollenbasiert) — Benutzerverwaltung via [[Keycloak|keycloak]]
 - **Modals** — RecordForm (mit verschachteltem Discogs-Suchmodal), Löschbestätigung, Benutzerprofil
 
-Technischer Kontext: [Angular](angular) + [Tailwind CSS](tailwind-css) im Frontend; [.NET Minimal API](minimal-api) + [PostgreSQL](postgresql) im Backend; [Keycloak](keycloak) für Authentifizierung.
+Technischer Kontext: [[Angular|angular]] + [[Tailwind CSS|tailwind-css]] im Frontend; [[.NET Minimal API|minimal-api]] + [[PostgreSQL|postgresql]] im Backend; [[Keycloak|keycloak]] für Authentifizierung.
 
 ---
 

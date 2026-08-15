@@ -1,8 +1,8 @@
 # Fehler- und Ausnahmekonzept
 
 **Zusammenfassung**: Definiert die Fehlerklassen der Anwendung MyMusic und legt fest, wie jede Klasse dem Benutzer präsentiert wird.
-**Quellen**: Gespräch 2026-05-20
-**Zuletzt aktualisiert**: 2026-05-20
+**Quellen**: Gespräch 2026-05-20, Klärung 2026-07-29, Klärung 2026-08-07
+**Zuletzt aktualisiert**: 2026-08-07
 
 ---
 
@@ -16,6 +16,12 @@ Benutzer gibt ungültige Daten ein (Pflichtfeld leer, Wert außerhalb des erlaub
 - Keine Modal-Unterbrechung
 - Kein Browser-Konsolen-Log
 
+**Ausnahme Datei-Upload** (Klärung 2026-08-07, siehe [[user-stories-record]]
+US-R8): Validierungsfehler bei einem Cover-Upload (falsches Format, Datei
+größer als 5 MB) werden abweichend von der obigen Regel als **Modal**
+dargestellt, nicht Inline — ein Datei-Upload hat kein klassisches
+Eingabefeld, an dem ein Inline-Fehler sinnvoll platziert werden könnte.
+
 ### Nicht gefunden (HTTP 404)
 
 Ressource existiert nicht oder wurde zwischenzeitlich gelöscht (z.B. direkter URL-Aufruf eines gelöschten Records).
@@ -26,7 +32,9 @@ Ressource existiert nicht oder wurde zwischenzeitlich gelöscht (z.B. direkter U
 
 ### Konflikt (HTTP 409)
 
-Doppelter Eintrag, z.B. Genre-Name bereits vorhanden.
+Doppelter Eintrag (z.B. Genre-Name bereits vorhanden) oder Löschung einer noch
+referenzierten Ressource (z.B. Genre, das noch von `record_track`-Einträgen
+verwendet wird, siehe [[user-stories-genre]]).
 
 - Darstellung: Modal mit Fehlermeldung
 - Bestätigung: OK-Klick
@@ -83,3 +91,5 @@ Konsolen-Logging ist ausschließlich im **Development-Modus** aktiv. In Producti
 - [[sicherheitskonzept]]
 - [[serilog-seq]]
 - [[minimal-api]]
+- [[user-stories-genre]]
+- [[user-stories-record]]

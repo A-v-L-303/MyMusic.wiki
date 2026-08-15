@@ -8,7 +8,7 @@
 
 ## Zweck
 
-Das UI-Kit unter `raw/design_system/ui_kits/web/` ist eine vollständige, browseröffenbare Nachbildung des MyMusic-Frontends. Es demonstriert, wie die [Komponenten-Klassen](komponenten-klassen) in echten Produktoberflächen zusammenspielen — kein Storybook mit isolierten Komponenten, sondern das reale Interface mit Mock-Daten.
+Das UI-Kit unter `raw/design_system/ui_kits/web/` ist eine vollständige, browseröffenbare Nachbildung des MyMusic-Frontends. Es demonstriert, wie die [[Komponenten-Klassen|komponenten-klassen]] in echten Produktoberflächen zusammenspielen — kein Storybook mit isolierten Komponenten, sondern das reale Interface mit Mock-Daten.
 
 ---
 
@@ -53,11 +53,11 @@ Das UI-Kit unter `raw/design_system/ui_kits/web/` ist eine vollständige, browse
 
 ### Records-Übersicht
 
-![Records-Übersicht](photo_2026-05-30_17-48-03.jpg)
+![[photo_2026-05-30_17-48-03.jpg]]
 
 ### Record-Detail-Modal
 
-![Record-Detail-Modal](photo_2026-05-30_17-48-03-2.jpg)
+![[photo_2026-05-30_17-48-03 (2).jpg]]
 
 ---
 

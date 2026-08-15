@@ -1,8 +1,8 @@
 # Komponenten-Klassen
 
 **Zusammenfassung**: Alle CSS-Klassen des MyMusic Design Systems — Buttons, Formfelder, Karten, Badges, Grade-Badges (Goldmine), Tabs, Navigation, Modal und Zustands-Klassen.
-**Quellen**: `raw/design_system/components.css`
-**Zuletzt aktualisiert**: 2026-08-13
+**Quellen**: `raw/design_system/components.css`, Korrektur gegen `src/frontend/src/styles/design-system/components.css` (2026-08-14)
+**Zuletzt aktualisiert**: 2026-08-14
 
 ---
 
@@ -113,7 +113,7 @@ Basis-Klasse: `.badge` — 20px Höhe, 0 8px Padding, 11px Schrift, Semibold, `-
 
 Basis-Klasse: `.grade` — 20px Höhe, `--radius-sm`, 11px, Bold, 700 Gewicht.
 
-Alle Stufen laut [Goldmine-Standard](zustandsbewertung):
+Alle Stufen laut [[Goldmine-Standard|zustandsbewertung]]:
 
 | Klasse | Stufe | Light: Farbe | Semantik |
 |---|---|---|---|
@@ -121,7 +121,7 @@ Alle Stufen laut [Goldmine-Standard](zustandsbewertung):
 | `.grade-nm` | Near Mint | Grün (`#ecfdf5` / `#047857`) | |
 | `.grade-vgp` | Very Good Plus | Grün (`#f0fdf4` / `#15803d`) | |
 | `.grade-vg` | Very Good | Amber (`#fffbeb` / `#b45309`) | |
-| `.grade-gplus` | Good Plus | Rot (`#fef2f2` / `#b91c1c`) | |
+| `.grade-f` | Good Plus | Rot (`#fef2f2` / `#b91c1c`) | |
 | `.grade-g` | Good | Amber-Orange (`#fff7ed` / `#c2410c`) | |
 | `.grade-p` | Poor | Dunkelrot (`#fef2f2` / `#991b1b`) | Schlechteste Bewertung |
 

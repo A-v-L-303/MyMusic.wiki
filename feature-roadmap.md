@@ -50,8 +50,12 @@ Mindestumfang für eine erste lauffähige Version.
 ### Genres
 
 - CRUD
-- Tabellenansicht
+- Tabellenansicht mit Paginierung
 - Filterung nach Name
+- Sortierung nach Name
+
+(Paginierung und Sortierung ergänzt am 2026-07-29 zur Auflösung eines Widerspruchs
+zu [[api-endpunkte]], siehe [[user-stories-genre]])
 
 ### Authentifizierung
 

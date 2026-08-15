@@ -1,8 +1,8 @@
 # API-Endpunkte
 
 **Zusammenfassung**: Planungsübersicht aller REST-Endpunkte der MyMusic-Anwendung mit HTTP-Methode, Pfad und Zweck. Kein Implementierungsdetail.
-**Quellen**: ziele.md, er-modell.md, Korrektur nach Block-2-Umsetzung (2026-07-29), Klärung Paginierung (2026-08-04), Klärung Record/Tracks (2026-08-07)
-**Zuletzt aktualisiert**: 2026-08-07
+**Quellen**: ziele.md, er-modell.md, Korrektur nach Block-2-Umsetzung (2026-07-29), Klärung Paginierung (2026-08-04), Klärung Record/Tracks (2026-08-07), Klärung unpaginierte `/all`-Endpunkte (2026-08-14), Klärung Format-Filter (2026-08-14)
+**Zuletzt aktualisiert**: 2026-08-14
 
 ---
 
@@ -24,7 +24,7 @@ direkt an `/api`, nicht an `/api/v1`.
 
 | Methode | Pfad | Beschreibung |
 |---|---|---|
-| GET | /records | Liste mit Filter (name, artistId, labelId, yearFrom, yearTo, countryId), wählbarer Sortierung und Paginierung |
+| GET | /records | Liste mit Filter (name, artistId, labelId, yearFrom, yearTo, countryId, format), wählbarer Sortierung und Paginierung |
 | GET | /records/{id} | Detailansicht inkl. Track-Liste |
 | POST | /records | Record anlegen |
 | PUT | /records/{id} | Record bearbeiten |
@@ -35,6 +35,14 @@ direkt an `/api`, nicht an `/api/v1`.
 `record.label_id → label.country_id` (Record hat kein eigenes Länderfeld,
 siehe [[record]]); `yearFrom`/`yearTo` filtern `release_year` als Zeitraum
 (nicht als Einzeljahr).
+
+**Format-Filter** (Klärung 2026-08-14): `format` filtert exakt auf einen der
+zehn `record_format`-Werte (kein Gruppieren nach Vinyl/CD — diese Gruppierung
+existiert im Datenmodell nicht). Ohne Angabe oder bei einem unbekannten Wert
+wirkt kein Filter (kein HTTP 400, analog zu `sortBy`/`sortDirection` —
+Queries werden im CQRS-Framework nicht validiert, siehe
+[[cqrs-framework]]). Im Frontend als natives Dropdown-Filterfeld
+umgesetzt, Default "Alle" (siehe [[ui-ux-konzept]]).
 
 **Sortierung** (Klärung 2026-08-07): Anders als bei Genre/Label/Artist (feste
 Sortierung nach Name) ist bei Records die Sortierung über die Query-Parameter
@@ -62,6 +70,7 @@ Tracks werden nicht einzeln abgerufen — sie kommen als Teil der Antwort von `G
 | Methode | Pfad | Beschreibung |
 |---|---|---|
 | GET | /artists | Liste mit Filter (name, labelId), Sortierung und Paginierung |
+| GET | /artists/all | Vollständige, alphabetisch sortierte Liste des angemeldeten Benutzers — ohne Paginierung, für Referenz-/Auswahlzwecke (siehe Klärung unten) |
 | GET | /artists/{id} | Einzelner Artist |
 | POST | /artists | Artist anlegen |
 | PUT | /artists/{id} | Artist bearbeiten |
@@ -74,6 +83,7 @@ Tracks werden nicht einzeln abgerufen — sie kommen als Teil der Antwort von `G
 | Methode | Pfad | Beschreibung |
 |---|---|---|
 | GET | /labels | Liste mit Filter (name, countryId), Sortierung und Paginierung |
+| GET | /labels/all | Vollständige, alphabetisch sortierte Liste des angemeldeten Benutzers — ohne Paginierung, für Referenz-/Auswahlzwecke (siehe Klärung unten) |
 | GET | /labels/{id} | Einzelnes Label |
 | POST | /labels | Label anlegen |
 | PUT | /labels/{id} | Label bearbeiten |
@@ -86,10 +96,37 @@ Tracks werden nicht einzeln abgerufen — sie kommen als Teil der Antwort von `G
 | Methode | Pfad | Beschreibung |
 |---|---|---|
 | GET | /genres | Liste mit Filter (name) und Paginierung |
+| GET | /genres/all | Vollständige, alphabetisch sortierte Liste des angemeldeten Benutzers — ohne Paginierung, für Referenz-/Auswahlzwecke (siehe Klärung unten) |
 | GET | /genres/{id} | Einzelnes Genre |
 | POST | /genres | Genre anlegen |
 | PUT | /genres/{id} | Genre bearbeiten |
 | DELETE | /genres/{id} | Genre löschen |
+
+**Klärung 2026-08-14 (`/all`-Endpunkte für Artist, Label, Genre)**: Beim
+Vorbereiten des Records-Frontend-Slices fiel auf, dass `GET /artists`,
+`GET /labels` und `GET /genres` als Auswahlgrundlage für Dropdowns
+(RecordForm, RecordTrack-Formulare) ungeeignet sind — sie sind auf
+`pageSize` ≤ 100 gedeckelt (siehe Abschnitt „Paginierung" unten), Benutzer
+mit mehr Einträgen würden unbemerkt unvollständige Auswahllisten sehen. Wie
+bei [[country]] (`GET /countries`) gibt es daher zusätzlich einen
+unpaginierten `/all`-Endpunkt je Entität. Anders als bei Country (keine
+`user_id`) filtert `/all` bei Artist, Label und Genre mandantengetrennt nach
+dem angemeldeten Benutzer — konsistent mit der in [[cqrs-framework]] bereits
+dokumentierten Grundregel „`GetAll`-Query nimmt immer `userId`". Die
+bestehenden paginierten Endpunkte bleiben unverändert und werden weiterhin
+für die jeweiligen Tabellenansichten (Artists/Labels/Genres) verwendet.
+
+**Klärung 2026-08-15 (tatsächliche Verwendung der `/all`-Endpunkte)**: Das
+umgesetzte `RecordForm` (Block 6g) weicht vom oben beschriebenen Zweck ab —
+Label und Artist werden dort über Autocomplete mit dem paginierten
+`GET /labels`/`GET /artists` (Freitext-Suche, `getPaged`) ausgewählt, nicht
+über `/labels/all`/`/artists/all`. Für das Track-Formular (Block 6j) wurde
+mit dem Projektinhaber geklärt: **Genre** wird über `GET /genres/all` als
+`<select>`-Dropdown gelöst (kleine, überschaubare Liste, entspricht dem
+ursprünglich dokumentierten Zweck), **Artist** dagegen ebenfalls über
+Autocomplete mit `GET /artists` (identisch zum bereits etablierten
+Artist-Feld in `RecordForm`, da Artist-Listen groß werden können). Die
+`/labels/all`- und `/artists/all`-Endpunkte bleiben damit aktuell ungenutzt.
 
 ---
 
@@ -154,7 +191,9 @@ mit den Feldern:
 | `PageSize` | Verwendete Seitengröße |
 | `TotalPages` | Gesamtanzahl Seiten |
 
-**Ausgeschlossen**: `GET /countries` (vollständige Referenzliste) und
+**Ausgeschlossen**: `GET /countries` (vollständige Referenzliste),
+`GET /artists/all`, `GET /labels/all`, `GET /genres/all` (vollständige,
+mandantengefilterte Referenzlisten für Dropdown-/Auswahlzwecke) und
 `GET /dashboard` (aggregierte/Top-N-Daten) — siehe jeweilige Begründung in
 den Tabellen oben.
 

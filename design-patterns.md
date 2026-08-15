@@ -1,8 +1,8 @@
 # Design Patterns
 
 **Zusammenfassung**: Überblick aller in MyMusic eingesetzten Design Patterns mit Zweck und Ablageort.
-**Quellen**: Design-Patterns.md
-**Zuletzt aktualisiert**: 2026-05-18
+**Quellen**: Design-Patterns.md, Ist-Stand-Abgleich Repository/Paginierung (2026-08-04)
+**Zuletzt aktualisiert**: 2026-08-04
 
 ---
 
@@ -47,7 +47,7 @@ var features = Record.Create()
 | Artefakt         | Schicht        | Pfad                           |
 |------------------|----------------|--------------------------------|
 | `IRepository<T>` | Domain         | `Domain/Contracts/Repository/` |
-| `Repository<T>`  | Infrastructure | `Repository/Repositories/`     |
+| `Repository<T>`  | Infrastructure | `Infrastructure/Persistence/Repositories/` |
 
 Details: [[repository-pattern]].
 

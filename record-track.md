@@ -1,7 +1,7 @@
 # Record Track
 
 **Zusammenfassung**: Entität für einzelne Tracks eines Records. Erlaubt trackgenaue Zuordnung von Artist und Genre.
-**Quellen**: Klärung Record/Tracks (2026-08-07)
+**Quellen**: ER-Modell MyMusic.png, features.md, Klärung Record/Tracks (2026-08-07)
 **Zuletzt aktualisiert**: 2026-08-07
 
 ---
@@ -34,7 +34,7 @@ Namens- und Wertregeln ergänzt nach Klärung 2026-08-07:
 
 ## UI-Anforderungen
 
-Track-Verwaltung ist keine eigener Reiter, sondern eine Unteransicht der Record-Detailansicht. Funktionen: hinzufügen, bearbeiten, entfernen.
+Track-Verwaltung ist keine eigener Reiter, sondern eine Unteransicht der Record-Detailansicht. Funktionen: hinzufügen, bearbeiten, entfernen. (Quelle: features.md)
 
 ## Hinweis: Doppelte Artist-Referenz
 

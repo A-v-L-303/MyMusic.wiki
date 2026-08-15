@@ -8,7 +8,7 @@
 
 ## Beschreibung
 
-Country ist eine eigenständige Entität und repräsentiert das Herkunftsland eines [Labels](label). Über diese Beziehung lassen sich Records indirekt nach Land filtern (Quelle: Ziele festlegen.md).
+Country ist eine eigenständige Entität und repräsentiert das Herkunftsland eines [[Labels|label]]. Über diese Beziehung lassen sich Records indirekt nach Land filtern (Quelle: Ziele festlegen.md).
 
 ## Attribute
 

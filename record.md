@@ -1,18 +1,18 @@
 # Record
 
 **Zusammenfassung**: Zentrale Domain-Entität von MyMusic. Repräsentiert einen Tonträger (Schallplatte, CD etc.) aus der privaten Sammlung. Wird im Reiter Record als Card angezeigt.
-**Quellen**: feature-roadmap.md, Klärung Paginierung (2026-08-04), Klärung Record/Tracks (2026-08-07)
+**Quellen**: Projektziel.md, Ziele festlegen.md, ER-Modell MyMusic.png, feature-roadmap.md, Klärung Paginierung (2026-08-04), Klärung Record/Tracks (2026-08-07)
 **Zuletzt aktualisiert**: 2026-08-07
 
 ---
 
 ## Beschreibung
 
-Ein Record ist eine Schallplatte oder eine CD aus der privaten Sammlung.
+Ein Record ist eine Schallplatte oder eine CD aus der privaten Sammlung (Quelle: Projektziel.md).
 
 ## Operationen
 
-Im Reiter Record sind möglich:
+Im Reiter Record sind möglich (Quelle: Ziele festlegen.md):
 
 - Hinzufügen
 - Bearbeiten
@@ -24,7 +24,7 @@ Im Reiter Record sind möglich:
 
 ## Attribute
 
-Aus dem ER-Modell, Namens- und Wertregeln ergänzt nach Klärung 2026-08-07:
+Aus dem ER-Modell (Quelle: ER-Modell MyMusic.png), Namens- und Wertregeln ergänzt nach Klärung 2026-08-07:
 
 | Feld | Beschreibung |
 |---|---|

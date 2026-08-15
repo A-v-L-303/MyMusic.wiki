@@ -18,9 +18,9 @@ MyMusic hat einen einzigen Bounded Context: die **private Musiksammlung eines Be
 
 **Typ**: Aggregate Root (Entity)
 
-Ein physischer Tonträger aus der privaten Sammlung des Benutzers — konkret eine Schallplatte oder eine CD. Record ist das zentrale Objekt der Anwendung und dient als Aggregate Root: alle zugehörigen [[record-track|Tracks]] werden über Record verwaltet.
+Ein physischer Tonträger aus der privaten Sammlung des Benutzers — konkret eine Schallplatte oder eine CD. Record ist das zentrale Objekt der Anwendung und dient als Aggregate Root: alle zugehörigen [[Tracks|record-track]] werden über Record verwaltet.
 
-Record hat immer genau ein [[label|Label]]. Zusätzlich kann Record einen [[artist|Artist]] als Hauptkünstler haben — dies ist optional (z.B. kein Hauptkünstler bei Compilations). Das Erscheinungsjahr und das Format sind Pflichtinformationen zur eindeutigen Identifikation des Tonträgers.
+Record hat immer genau ein [[Label|label]]. Zusätzlich kann Record einen [[Artist|artist]] als Hauptkünstler haben — dies ist optional (z.B. kein Hauptkünstler bei Compilations). Das Erscheinungsjahr und das Format sind Pflichtinformationen zur eindeutigen Identifikation des Tonträgers.
 
 **Im Code**: `Record`
 **Abgrenzung**: Der Begriff "Album" wird im Fachmodell nicht verwendet. Das Format `Album` ist ein möglicher Wert des Felds `format`, aber kein eigenes Konzept.
@@ -31,9 +31,9 @@ Record hat immer genau ein [[label|Label]]. Zusätzlich kann Record einen [[arti
 
 **Typ**: Entity (Teil des Record-Aggregats)
 
-Ein einzelner Musiktitel auf einem [[record|Record]]. Ein Track ist immer genau einem Record zugeordnet und kann nicht eigenständig existieren. Die Position eines Tracks wird durch `record_side` (z.B. A, B) und `track_number` bestimmt.
+Ein einzelner Musiktitel auf einem [[Record|record]]. Ein Track ist immer genau einem Record zugeordnet und kann nicht eigenständig existieren. Die Position eines Tracks wird durch `record_side` (z.B. A, B) und `track_number` bestimmt.
 
-Ein Track hat einen eigenen [[artist|Artist]], der vom Hauptkünstler von Record abweichen kann (z.B. bei Samplern oder Feature-Künstlern). Er trägt ebenfalls ein [[genre|Genre]].
+Ein Track hat einen eigenen [[Artist|artist]], der vom Hauptkünstler von Record abweichen kann (z.B. bei Samplern oder Feature-Künstlern). Er trägt ebenfalls ein [[Genre|genre]].
 
 **Im Code**: `RecordTrack`
 **Abgrenzung**: "Track" allein ist das gebräuchliche Kurzwort. Im Code-Naming wird stets `RecordTrack` verwendet, um die Zugehörigkeit zum Record-Aggregat explizit zu machen.
@@ -59,7 +59,7 @@ Beide Rollen referenzieren dieselbe `Artist`-Entität und sind konzeptionell kla
 
 **Typ**: Entity
 
-Das Musiklabel, das Record veröffentlicht hat. Record ist genau einem Label zugeordnet. Ein Label hat ein [[country|Herkunftsland]], über das Records indirekt nach Land gefiltert werden können.
+Das Musiklabel, das Record veröffentlicht hat. Record ist genau einem Label zugeordnet. Ein Label hat ein [[Herkunftsland|country]], über das Records indirekt nach Land gefiltert werden können.
 
 **Im Code**: `Label`
 
@@ -69,7 +69,7 @@ Das Musiklabel, das Record veröffentlicht hat. Record ist genau einem Label zug
 
 **Typ**: Entity
 
-Die Musikrichtung eines [[record-track|Tracks]]. Genre ist eine normalisierte, eigenständige Entität — kein Freitextfeld. Dadurch bleibt die Schreibweise konsistent und die Filterbarkeit ist gewährleistet.
+Die Musikrichtung eines [[Tracks|record-track]]. Genre ist eine normalisierte, eigenständige Entität — kein Freitextfeld. Dadurch bleibt die Schreibweise konsistent und die Filterbarkeit ist gewährleistet.
 
 Genre wird ausschließlich auf Track-Ebene vergeben, nicht auf Record-Ebene.
 
@@ -81,7 +81,7 @@ Genre wird ausschließlich auf Track-Ebene vergeben, nicht auf Record-Ebene.
 
 **Typ**: Entity (Stammdaten)
 
-Das Herkunftsland eines [[label|Labels]]. Country ist eine eigenständige Entität mit einem vollständigen Ländernamen und einem Ländercode (ISO 3166). Country enthält ausschließlich Stammdaten und hat keine eigene fachliche Verhaltenslogik.
+Das Herkunftsland eines [[Labels|label]]. Country ist eine eigenständige Entität mit einem vollständigen Ländernamen und einem Ländercode (ISO 3166). Country enthält ausschließlich Stammdaten und hat keine eigene fachliche Verhaltenslogik.
 
 **Im Code**: `Country`
 **Abgrenzung**: Country hat keinen `user_id`-Bezug — es handelt sich um geteilte Stammdaten, nicht um benutzerindividuelle Daten.
@@ -102,7 +102,7 @@ Beschreibt den physischen Typ von Record. Gültige Werte (PostgreSQL-ENUM `recor
 
 **Typ**: Wert (Attribut auf Record Track)
 
-Die physische Seite eines Tonträgers, auf der ein [[record-track|Track]] zu finden ist. Typische Werte: `A`, `B` oder `1`, `2`, `3`. Bei CDs entfällt dieses Konzept fachlich, das Feld ist aber technisch vorhanden.
+Die physische Seite eines Tonträgers, auf der ein [[Track|record-track]] zu finden ist. Typische Werte: `A`, `B` oder `1`, `2`, `3`. Bei CDs entfällt dieses Konzept fachlich, das Feld ist aber technisch vorhanden.
 
 **Im Code**: `RecordTrack.record_side`
 
@@ -112,7 +112,7 @@ Die physische Seite eines Tonträgers, auf der ein [[record-track|Track]] zu fin
 
 **Typ**: Wert (Enum auf Record)
 
-Der physische Zustand eines [[record|Records]] — Schallplatte oder CD. Die Bewertung folgt dem [[glossar|Goldmine-Standard]] und ist als PostgreSQL-ENUM `record_condition` abgebildet. Gültige Stufen in absteigender Qualität: `Mint`, `NM`, `VG+`, `VG`, `G+`, `G`, `P`. Standardwert: `VG`.
+Der physische Zustand eines [[Records|record]] — Schallplatte oder CD. Die Bewertung folgt dem [[Goldmine-Standard|glossar]] und ist als PostgreSQL-ENUM `record_condition` abgebildet. Gültige Stufen in absteigender Qualität: `Mint`, `NM`, `VG+`, `VG`, `G+`, `G`, `P`. Standardwert: `VG`.
 
 **Im Code**: `record.condition` (PostgreSQL-ENUM `record_condition`)
 **Siehe**: [[zustandsbewertung]]
@@ -123,7 +123,7 @@ Der physische Zustand eines [[record|Records]] — Schallplatte oder CD. Die Bew
 
 **Typ**: Fachliches Bewertungssystem
 
-Branchenübliches Bewertungssystem für den physischen Zustand von Tonträgern, das von Discogs für den Marktplatz verwendet wird. Definiert sieben Zustandsstufen von `Mint` (perfekt) bis `Poor` (stark beschädigt) mit getrennten Kriterien für Vinyl und CD. In MyMusic ist der Goldmine-Standard die Grundlage für das [[glossar|Condition]]-Feld auf [[record|Record]].
+Branchenübliches Bewertungssystem für den physischen Zustand von Tonträgern, das von Discogs für den Marktplatz verwendet wird. Definiert sieben Zustandsstufen von `Mint` (perfekt) bis `Poor` (stark beschädigt) mit getrennten Kriterien für Vinyl und CD. In MyMusic ist der Goldmine-Standard die Grundlage für das [[Condition|glossar]]-Feld auf [[Record|record]].
 
 **Siehe**: [[zustandsbewertung]]
 
@@ -133,7 +133,7 @@ Branchenübliches Bewertungssystem für den physischen Zustand von Tonträgern, 
 
 **Typ**: Fachliches Konzept (kein eigenes Objekt im Modell)
 
-Die Gesamtheit aller [[record|Records]] eines Benutzers. Die Sammlung ist implizit über den `user_id`-Filter abgegrenzt. Es gibt keine eigene `Sammlung`-Entität.
+Die Gesamtheit aller [[Records|record]] eines Benutzers. Die Sammlung ist implizit über den `user_id`-Filter abgegrenzt. Es gibt keine eigene `Sammlung`-Entität.
 
 ---
 
@@ -141,7 +141,7 @@ Die Gesamtheit aller [[record|Records]] eines Benutzers. Die Sammlung ist impliz
 
 **Typ**: Identitätskonzept (extern — [[keycloak]])
 
-Eine Person, die MyMusic nutzt. Der Benutzer wird nicht als eigene Datenbanktabelle geführt. Die Identität und Authentifizierung werden von [[keycloak|Keycloak]] verwaltet. Der `user_id`-Wert aus dem Keycloak-Token ist auf allen benutzerinduvidellen Entitäten (`Record`, `Artist`, `Label`, `Genre`, `RecordTrack`) als Spalte vorhanden und dient der Datentrennung zwischen Benutzern.
+Eine Person, die MyMusic nutzt. Der Benutzer wird nicht als eigene Datenbanktabelle geführt. Die Identität und Authentifizierung werden von [[Keycloak|keycloak]] verwaltet. Der `user_id`-Wert aus dem Keycloak-Token ist auf allen benutzerinduvidellen Entitäten (`Record`, `Artist`, `Label`, `Genre`, `RecordTrack`) als Spalte vorhanden und dient der Datentrennung zwischen Benutzern.
 
 **Im Code**: kein eigenes Domain-Objekt; `user_id` als Guid/String.
 
@@ -186,7 +186,7 @@ MyMusic gliedert das Backend in vier Layer: Core → Application → Infrastruct
 
 ### Core Layer
 
-Innerster Layer der [[onion-architektur|Onion-Architektur]]. Enthält ausschließlich fachliche Bausteine: Entities, Value Objects, Aggregates und Domain Events. Keine Abhängigkeiten zu Frameworks oder Datenbanktechnologien.
+Innerster Layer der [[Onion-Architektur|onion-architektur]]. Enthält ausschließlich fachliche Bausteine: Entities, Value Objects, Aggregates und Domain Events. Keine Abhängigkeiten zu Frameworks oder Datenbanktechnologien.
 
 ---
 
@@ -245,7 +245,7 @@ Erzeugungsmuster für Domain-Entities und Value Objects. Der Konstruktor ist `in
 
 ### Builder Pattern
 
-Ergänzt die [[glossar|Factory Method]] für komplexe Objekte mit vielen optionalen Parametern. Ein innerer `Builder` nimmt die Parameter schrittweise über eine Fluent-API entgegen; `Build()` schließt die Konstruktion ab. In MyMusic eingesetzt für Value Objects und den Record-Aufbau.
+Ergänzt die [[Factory Method|glossar]] für komplexe Objekte mit vielen optionalen Parametern. Ein innerer `Builder` nimmt die Parameter schrittweise über eine Fluent-API entgegen; `Build()` schließt die Konstruktion ab. In MyMusic eingesetzt für Value Objects und den Record-Aufbau.
 
 ```csharp
 var features = Record.Create()
@@ -376,7 +376,7 @@ JSON Web Token — von Keycloak signiertes Token, das der Angular-Client nach de
 
 ### Mandantentrennung
 
-Mechanismus, der sicherstellt, dass jeder Benutzer ausschließlich seine eigenen Daten sieht. Technisch umgesetzt durch `userId` als Pflichtparameter in allen Queries und durch die [[glossar|Ownership-Prüfung]] in Commands. Die `userId` stammt immer aus dem [[glossar|JWT / sub-Claim]].
+Mechanismus, der sicherstellt, dass jeder Benutzer ausschließlich seine eigenen Daten sieht. Technisch umgesetzt durch `userId` als Pflichtparameter in allen Queries und durch die [[Ownership-Prüfung|glossar]] in Commands. Die `userId` stammt immer aus dem [[JWT / sub-Claim|glossar]].
 
 **Siehe**: [[sicherheitskonzept]]
 
@@ -397,7 +397,7 @@ MyMusic kennt zwei Rollen, vergeben als Keycloak Realm Roles:
 
 ### Ownership-Prüfung
 
-Handler-Pattern zur Durchsetzung der [[glossar|Mandantentrennung]] bei schreibenden Operationen. Ablauf:
+Handler-Pattern zur Durchsetzung der [[Mandantentrennung|glossar]] bei schreibenden Operationen. Ablauf:
 
 1. Ressource per ID aus dem Repository laden
 2. `resource.UserId` mit der `userId` aus dem JWT vergleichen
@@ -449,7 +449,7 @@ Kurzlebiges JWT, das Keycloak nach erfolgreicher Authentifizierung ausstellt. De
 
 ### Refresh Token
 
-Token, das der Angular-Client verwendet, um ein abgelaufenes [[glossar|Access Token]] ohne erneuten Login zu erneuern. In MyMusic Gültigkeitsdauer: **30 Minuten (Sliding Expiry)** — der Timer wird bei jeder Nutzung zurückgesetzt.
+Token, das der Angular-Client verwendet, um ein abgelaufenes [[Access Token|glossar]] ohne erneuten Login zu erneuern. In MyMusic Gültigkeitsdauer: **30 Minuten (Sliding Expiry)** — der Timer wird bei jeder Nutzung zurückgesetzt.
 
 **Siehe**: [[sicherheitskonzept]], [[keycloak]]
 
@@ -475,7 +475,7 @@ Eigenständiger Service, der per Dependency Injection in den Handler injiziert w
 
 ### Response-DTO
 
-Datenübertragungsobjekt, das der Handler als Antwort zurückgibt. Wird vom [[glossar|ResponseBuilder]] aus dem Domain-Objekt erstellt. Enthält ausschließlich die für den Client relevanten Felder.
+Datenübertragungsobjekt, das der Handler als Antwort zurückgibt. Wird vom [[ResponseBuilder|glossar]] aus dem Domain-Objekt erstellt. Enthält ausschließlich die für den Client relevanten Felder.
 
 **Im Code**: `{Entität}Response`, z.B. `RecordResponse`
 
@@ -499,7 +499,7 @@ Service-Interface, das die `user_id` des aktuell eingeloggten Benutzers aus dem 
 
 ### EntityResponse
 
-Zweites DTO-Konzept neben dem [[glossar|Response-DTO]]. Während `{Entität}Response` das vollständige Antwortobjekt für den Client enthält, liefert `{Entität}EntityResponse` eine flache Referenz auf eine referenzierte Entität (z.B. nur `Id` und `Name` eines Artists). Wird vom [[glossar|ResponseBuilder]] beim asynchronen Nachladen von Referenzen verwendet.
+Zweites DTO-Konzept neben dem [[Response-DTO|glossar]]. Während `{Entität}Response` das vollständige Antwortobjekt für den Client enthält, liefert `{Entität}EntityResponse` eine flache Referenz auf eine referenzierte Entität (z.B. nur `Id` und `Name` eines Artists). Wird vom [[ResponseBuilder|glossar]] beim asynchronen Nachladen von Referenzen verwendet.
 
 **Im Code**: `{Entität}EntityResponse`, z.B. `ArtistEntityResponse`
 **Siehe**: [[application-layer]], [[codierrichtlinien]]
@@ -512,7 +512,7 @@ Zweites DTO-Konzept neben dem [[glossar|Response-DTO]]. Während `{Entität}Resp
 
 **Typ**: Frontend-Ressource
 
-Sammlung aller visuellen Grundlagen und fertiger Komponenten-Klassen, die das Aussehen und Verhalten der MyMusic-Benutzeroberfläche verbindlich festlegen. Besteht aus Foundation-Tokens (`colors_and_type.css`), Komponenten-Klassen (`components.css`), einer Tailwind-Konfiguration und einem Hi-Fi-UI-Kit. Framework-agnostisch — reine CSS, aber vollständig [[tailwind-css|Tailwind]]-kompatibel.
+Sammlung aller visuellen Grundlagen und fertiger Komponenten-Klassen, die das Aussehen und Verhalten der MyMusic-Benutzeroberfläche verbindlich festlegen. Besteht aus Foundation-Tokens (`colors_and_type.css`), Komponenten-Klassen (`components.css`), einer Tailwind-Konfiguration und einem Hi-Fi-UI-Kit. Framework-agnostisch — reine CSS, aber vollständig [[Tailwind|tailwind-css]]-kompatibel.
 
 **Siehe**: [[design-system-überblick]]
 
@@ -584,7 +584,7 @@ Sichtbarer Fokus-Indikator für alle interaktiven Elemente (Buttons, Inputs, Tab
 
 **Typ**: UI-Komponente
 
-Visuelle Darstellung des [[zustandsbewertung|Goldmine-Zustands]] eines [[record|Records]] in der Benutzeroberfläche. Jede Stufe hat eine eigene Farbkodierung (Grün → Amber → Rot für M/NM/VG+ → VG/G → F/P). **Immer mit Buchstabencode** (M, NM, VG+, …) — nie nur Farbe, da Barrierefreiheits-Pflicht.
+Visuelle Darstellung des [[Goldmine-Zustands|zustandsbewertung]] eines [[Records|record]] in der Benutzeroberfläche. Jede Stufe hat eine eigene Farbkodierung (Grün → Amber → Rot für M/NM/VG+ → VG/G → F/P). **Immer mit Buchstabencode** (M, NM, VG+, …) — nie nur Farbe, da Barrierefreiheits-Pflicht.
 
 CSS-Klassen: `.grade-m`, `.grade-nm`, `.grade-vgp`, `.grade-vg`, `.grade-gplus`, `.grade-g`, `.grade-p`
 
@@ -681,7 +681,7 @@ Angular Route Guards, die den Zugriff auf geschützte Routen prüfen. Der `AuthG
 
 ### HTTP-Interceptor (Angular)
 
-Angular-Middleware, die jede ausgehende HTTP-Anfrage abfängt und das [[glossar|Access Token]] (JWT) automatisch im `Authorization`-Header anhängt. Liegt im `core/`-Ordner der Angular-Anwendung. Kein manuelles Token-Handling in Services oder Komponenten notwendig.
+Angular-Middleware, die jede ausgehende HTTP-Anfrage abfängt und das [[Access Token|glossar]] (JWT) automatisch im `Authorization`-Header anhängt. Liegt im `core/`-Ordner der Angular-Anwendung. Kein manuelles Token-Handling in Services oder Komponenten notwendig.
 
 Seit dem Angular-Login-Flow umgesetzt als zwei Interceptoren: der `authInterceptor()` der OIDC-Bibliothek hängt das Token an alle als `secureRoutes` konfigurierten Anfragen an; ein zusätzlicher, projekteigener Interceptor leitet bei HTTP 401/403 einer API-Antwort zur Anmeldung um (die Bibliothek selbst erkennt das nicht).
 

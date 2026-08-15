@@ -8,7 +8,7 @@
 
 ## Containerisierung
 
-MyMusic wird vollständig containerisiert betrieben. [Docker](docker) ist die Basis für beide Umgebungen.
+MyMusic wird vollständig containerisiert betrieben. [[Docker|docker]] ist die Basis für beide Umgebungen.
 
 ## Development
 

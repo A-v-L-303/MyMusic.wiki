@@ -47,7 +47,7 @@ Als nicht angemeldeter Benutzer möchte ich mich über Keycloak anmelden, damit 
 **Akzeptanzkriterien:**
 
 - Ein Klick auf den Button "Login" in der Kopfzeile (siehe [[navigation-konzept]], Abschnitt "User-Bereich") leitet den Browser zu Keycloak weiter.
-- Die Anmeldung läuft über [[glossar|Authorization Code + PKCE]]; es wird kein Client Secret im Browser verwendet und kein Implicit Flow genutzt (siehe [[sicherheitskonzept]]).
+- Die Anmeldung läuft über [[Authorization Code + PKCE|glossar]]; es wird kein Client Secret im Browser verwendet und kein Implicit Flow genutzt (siehe [[sicherheitskonzept]]).
 - Ruft ein nicht angemeldeter Benutzer eine geschützte Route direkt per URL auf, wird er ebenfalls zu Keycloak weitergeleitet (siehe US-AU3), ohne die Zielseite zuvor kurz zu sehen.
 
 ## US-AU2 — Rückkehr zur zuletzt besuchten Seite
@@ -66,7 +66,7 @@ Als nicht angemeldeter Benutzer soll ich keinen Zugriff auf fachliche Inhalte er
 
 **Akzeptanzkriterien:**
 
-- Alle Routen außer dem Anmeldevorgang selbst sind durch den [[glossar|AuthGuard]] geschützt (siehe [[angular-projektstruktur]], Ordner `core/`).
+- Alle Routen außer dem Anmeldevorgang selbst sind durch den [[AuthGuard|glossar]] geschützt (siehe [[angular-projektstruktur]], Ordner `core/`).
 - Ein Zugriffsversuch auf eine geschützte Route ohne gültiges Access Token führt zur Weiterleitung zu Keycloak, ohne dass die geschützten Inhalte zuvor sichtbar werden.
 
 ## US-AU4 — Access Token an API-Aufrufe anhängen
@@ -75,7 +75,7 @@ Als angemeldeter Benutzer möchte ich, dass meine Anfragen an die API automatisc
 
 **Akzeptanzkriterien:**
 
-- Der [[glossar|HTTP-Interceptor]] hängt das Access Token bei jeder Anfrage an die MyMusic-API automatisch im `Authorization`-Header an.
+- Der [[HTTP-Interceptor|glossar]] hängt das Access Token bei jeder Anfrage an die MyMusic-API automatisch im `Authorization`-Header an.
 - Kein Service und keine Komponente greift selbst auf das Token zu oder setzt den Header manuell.
 
 ## US-AU5 — Stillschweigende Token-Erneuerung
@@ -84,7 +84,7 @@ Als angemeldeter Benutzer möchte ich während der Nutzung nicht durch erneute A
 
 **Akzeptanzkriterien:**
 
-- Läuft das Access Token ab, während das Refresh Token noch gültig ist, wird automatisch ein neues Access Token beschafft, ohne dass sich der Benutzer erneut anmelden muss (siehe [[glossar|Refresh Token]]).
+- Läuft das Access Token ab, während das Refresh Token noch gültig ist, wird automatisch ein neues Access Token beschafft, ohne dass sich der Benutzer erneut anmelden muss (siehe [[Refresh Token|glossar]]).
 - Jede Nutzung setzt die 30-minütige Gültigkeit des Refresh Tokens zurück (Sliding Expiry, siehe [[sicherheitskonzept]], Token-Lebensdauer).
 - Unabhängig von der Aktivität ist die SSO-Session spätestens nach 8 Stunden endgültig abgelaufen (siehe [[sicherheitskonzept]]).
 

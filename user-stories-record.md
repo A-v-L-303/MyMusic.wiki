@@ -1,8 +1,8 @@
 # User Stories: Record und Tracks
 
 **Zusammenfassung**: Strukturierte Szenarien mit beobachtbaren Akzeptanzkriterien für den Slice Record/Tracks (Block 6) — schließt die in [[offene-themen]] genannte Lücke ("keine strukturierten Szenarien mit messbaren Abnahmekriterien").
-**Quellen**: [[ziele]], [[feature-roadmap]], [[api-endpunkte]], [[sicherheitskonzept]], [[fehler-und-ausnahmekonzept]], [[ui-ux-konzept]], [[tabellenschema]], [[unit-tests]], [[record]], [[record-track]], [[zustandsbewertung]], Klärung mit dem Projektinhaber am 2026-08-07
-**Zuletzt aktualisiert**: 2026-08-07
+**Quellen**: [[ziele]], [[feature-roadmap]], [[api-endpunkte]], [[sicherheitskonzept]], [[fehler-und-ausnahmekonzept]], [[ui-ux-konzept]], [[tabellenschema]], [[unit-tests]], [[record]], [[record-track]], [[zustandsbewertung]], Klärung mit dem Projektinhaber am 2026-08-07, Klärung mit dem Projektinhaber am 2026-08-14, Klärung mit dem Projektinhaber am 2026-08-15
+**Zuletzt aktualisiert**: 2026-08-15
 
 ---
 
@@ -42,13 +42,33 @@ Projektinhaber geklärt (Details siehe [[record]] und [[record-track]]):
   Default `name`/`asc`.
 - **Jahresfilter**: Als Von-Bis-Zeitraum (`yearFrom`/`yearTo`), kein
   Einzeljahr.
+- **Fehlerdarstellung bei ungültigem Cover-Upload** (falsches Format, Datei
+  zu groß): **Modal**, nicht Inline — Ausnahme von der allgemeinen
+  400-Regel in [[fehler-und-ausnahmekonzept]], da Datei-Uploads dort nicht
+  als eigene Kategorie geführt sind (siehe dortiger Nachtrag).
 
-**Offen, nicht Teil dieser Klärung**: Wie eine fehlgeschlagene
-Cover-Validierung (falsches Format, Datei zu groß) dem Benutzer angezeigt
-wird — als Inline-Fehler oder als Modal — ist im
-[[fehler-und-ausnahmekonzept]] nicht eindeutig abgedeckt (Datei-Uploads sind
-dort nicht als eigene Kategorie geführt). Wird vor Umsetzung von US-R8
-gesondert geklärt.
+## Geklärt am 2026-08-15
+
+Vor der Umsetzung von US-R8 (Block 6i) mit dem Projektinhaber geklärt, weil
+die Formulierung „unabhängig vom Anlegen/Bearbeiten des Records" offenließ,
+wo der Upload-Trigger in der Oberfläche sitzt:
+
+- **Trigger-Platzierung**: Der Cover-Upload wird im `RecordForm`-Modal
+  ausgelöst — sowohl beim Anlegen als auch beim Bearbeiten eines Records.
+  Nicht im Record-Detail-Modal (US-R7) und nicht als eigenes Icon auf der
+  Record-Card. „Unabhängig vom Anlegen/Bearbeiten" bezieht sich technisch
+  auf den separaten HTTP-Aufruf (`POST /records/{id}/cover` bleibt ein
+  eigener Request nach dem Speichern des Records), nicht auf die
+  UI-Platzierung des Auslösers.
+- **Kein Löschen**: Ein einmal gesetztes Cover kann ersetzt, aber nicht
+  entfernt werden. Der Endpunkt `POST /records/{id}/cover` unterstützt nur
+  Setzen/Ersetzen; ein `DELETE`-Endpunkt existiert nicht. Eine Löschfunktion
+  wäre ein eigener, separat zu planender Block.
+- **Fehlerfall beim Speichern**: Record-Speichern (Create/Update) und
+  Cover-Upload sind unabhängige Vorgänge — schlägt der Cover-Upload fehl
+  (z. B. wegen eines Race zwischen Client- und Server-Validierung), bleibt
+  der bereits gespeicherte Record trotzdem bestehen; nur der Cover-Upload
+  wird mit einem Fehler-Modal gemeldet.
 
 **Nicht Teil dieser Seite**: Die Löschreferenzprüfungen in
 `DeleteGenreCommandHandler`, `DeleteLabelCommandHandler` und
@@ -79,12 +99,13 @@ Als angemeldeter Benutzer möchte ich meine Records als Cards sehen, damit ich e
 
 ### US-R2 — Records filtern
 
-Als angemeldeter Benutzer möchte ich meine Records nach Name, Artist, Label, Erscheinungszeitraum und Herkunftsland filtern, damit ich einen bestimmten Record schnell finde.
+Als angemeldeter Benutzer möchte ich meine Records nach Name, Artist, Label, Erscheinungszeitraum, Herkunftsland und Format filtern, damit ich einen bestimmten Record schnell finde.
 
 **Akzeptanzkriterien:**
 
-- Filterbar nach: Albumname (Teiltreffer), `artistId`, `labelId`, Erscheinungsjahr als Zeitraum (`yearFrom`/`yearTo`) und `countryId` — einzeln oder beliebig kombiniert.
+- Filterbar nach: Albumname (Teiltreffer), `artistId`, `labelId`, Erscheinungsjahr als Zeitraum (`yearFrom`/`yearTo`), `countryId` und `format` — einzeln oder beliebig kombiniert.
 - `countryId` filtert über die Beziehung `record.label_id → label.country_id` (Record hat kein eigenes Länderfeld, siehe [[record]]).
+- `format` filtert exakt auf einen der zehn `record_format`-Werte (kein Gruppieren nach Vinyl/CD), als natives Dropdown im Frontend mit Default "Alle" (Klärung 2026-08-14, siehe [[ui-ux-konzept]] und [[api-endpunkte]]). Ein nicht erkannter Format-Wert wirkt wie kein Filter, kein HTTP 400.
 - Liefert der Filter keine Treffer, erscheint die Textmeldung "Keine Daten vorhanden" (siehe [[ui-ux-konzept]]).
 - Der Filter wirkt ausschließlich auf die Records des angemeldeten Benutzers.
 
@@ -155,7 +176,7 @@ Als angemeldeter Benutzer möchte ich für einen eigenen Record ein Album-Cover 
 - Erlaubte Formate: JPEG, PNG. Maximale Dateigröße: 5 MB.
 - Der Benutzer kann ausschließlich für eigene Records ein Cover hochladen; bei fremder oder nicht existierender Id: HTTP 404.
 - Nach erfolgreichem Upload erscheint das Cover in der Card-Ansicht (US-R1) und in der Detailansicht (US-R7).
-- **Offen**: Die Darstellung eines Fehlers bei ungültigem Format oder zu großer Datei (Inline vs. Modal) ist noch nicht geklärt (siehe „Geklärt am 2026-08-07" oben).
+- Bei ungültigem Format oder zu großer Datei erscheint ein Modal mit Fehlermeldung (siehe „Geklärt am 2026-08-07" oben und [[fehler-und-ausnahmekonzept]]).
 
 ---
 

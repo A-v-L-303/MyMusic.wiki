@@ -1,8 +1,8 @@
 # Codierrichtlinien
 
 **Zusammenfassung**: Verbindliche Namenskonventionen, Strukturregeln und Verbote für Backend (.NET/C#) und Frontend (Angular).
-**Quellen**: Regeln zu `GlobalUsing.cs` und Namespaces: Entscheidung des Projektinhabers (2026-07-15); Regel zu vertikalen Leerzeilen: Entscheidung des Projektinhabers (2026-07-24); Umfang der Pflicht-Kommentare (nur `IRepository<T>` generisch, alle in Swagger sichtbaren Endpoints, AAA-Marker zusätzlich zu Assertion-Rationale-Kommentaren): Entscheidung des Projektinhabers (2026-08-04)
-**Zuletzt aktualisiert**: 2026-08-04
+**Quellen**: `raw/Codierrichtlinien.md`; Regeln zu `GlobalUsing.cs` und Namespaces: Entscheidung des Projektinhabers (2026-07-15); Regel zu vertikalen Leerzeilen: Entscheidung des Projektinhabers (2026-07-24); `raw/Kommentare im Code.md`; Umfang der Pflicht-Kommentare (nur `IRepository<T>` generisch, alle in Swagger sichtbaren Endpoints, AAA-Marker zusätzlich zu Assertion-Rationale-Kommentaren): Entscheidung des Projektinhabers (2026-08-04); Ausnahme Dateinamensschema bei gemeinsamer Formularkomponente: Entscheidung des Projektinhabers (2026-08-13)
+**Zuletzt aktualisiert**: 2026-08-13
 
 ---
 
@@ -40,23 +40,23 @@
      ```
   3. Jeder Test erhält vor dem jeweiligen Abschnitt die drei Struktur-Kommentare `// arrange`, `// act`, `// assert` — ausnahmslos, unabhängig von Länge oder Komplexität des Tests. Diese Marker gelten zusätzlich zu, nicht anstelle von, Assertion-Rationale-Kommentaren.
 - **Vertikale Leerzeilen (C#)**: 
-  **Grundregel:** Zwischen zwei aufeinanderfolgenden Anweisungen bzw. Deklarationen steht **genau eine Leerzeile**. Das gilt überall gleich:
+  **Grundregel:** Zwischen zwei aufeinanderfolgenden Anweisungen bzw. Deklarationen steht **genau eine Leerzeile**. Das gilt überall gleich:
 - innerhalb von Methodenrümpfen,
-- innerhalb jedes `{ }`-Blocks (`if`, `for`, `foreach`, `while`, `try`, `catch`, `using`, …), auch verschachtelt,
-- in Top-Level-Statements (`Program.cs`, `AppHost.cs`),
+- innerhalb jedes `{ }`-Blocks (`if`, `for`, `foreach`, `while`, `try`, `catch`, `using`, …), auch verschachtelt,
+- in Top-Level-Statements (`Program.cs`, `AppHost.cs`),
 - auf Klassenebene zwischen Feldern, Konstanten, Properties und Methoden.
 
 **Ausnahmen (keine Leerzeile):**
 
-1. Zwischen einer Steueranweisung (`if`, `for`, `foreach`, `while`, `using`, `lock`) und ihrer **direkt abhängigen** Anweisung bzw. ihrer öffnenden `{`.
-2. Direkt **nach** einer öffnenden `{` und direkt **vor** einer schließenden `}`.
-3. `else` / `catch` / `finally` folgen ohne Leerzeile direkt auf das vorangehende `}`.
+1. Zwischen einer Steueranweisung (`if`, `for`, `foreach`, `while`, `using`, `lock`) und ihrer **direkt abhängigen** Anweisung bzw. ihrer öffnenden `{`.
+2. Direkt **nach** einer öffnenden `{` und direkt **vor** einer schließenden `}`.
+3. `else` / `catch` / `finally` folgen ohne Leerzeile direkt auf das vorangehende `}`.
 4. GlobalUsing.cs Dateien sind von der Regel ausgeschlossen
 5. Kommentare sind von der Regel ausgeschlossen
 
 **Zusätze:**  
-4. Eine über mehrere Zeilen umgebrochene Anweisung (mehrzeiliger Aufruf, LINQ-/Fluent-Kette, mehrzeilige Bedingung) gilt als **eine** Anweisung — keine Leerzeile darin.  
-5. **Nie** mehr als eine Leerzeile hintereinander.
+4. Eine über mehrere Zeilen umgebrochene Anweisung (mehrzeiliger Aufruf, LINQ-/Fluent-Kette, mehrzeilige Bedingung) gilt als **eine** Anweisung — keine Leerzeile darin.  
+5. **Nie** mehr als eine Leerzeile hintereinander.
 
 **Referenzbeispiel:**
 
@@ -129,7 +129,7 @@ public Result Process(Order order)
 ## Frontend – Namenskonventionen
 
 | Element                           | Konvention                              | Beispiel                                  |
-| --------------------------------- | ---------------------------------------- | ----------------------------------------- |
+| --------------------------------- | --------------------------------------- | ----------------------------------------- |
 | Klassen                           | `PascalCase`                            | `RecordDetailCard`                        |
 | Interfaces                        | `PascalCase`                            | `RecordTrack`, `CreateRecordTrackRequest` |
 | Services                          | `PascalCase` + `Service`-Suffix         | `RecordService`                           |
@@ -150,10 +150,19 @@ public Result Process(Order order)
 | Create-Modal    | `create{Entität}.modal.ts`   | `createRecordTrack.modal.ts`  |
 | Update-Modal    | `{entität}-update.modal.ts`  | `recordTrack-update.modal.ts` |
 
+**Ausnahme — gemeinsame Formularkomponente**: Legt das Komponentendiagramm in
+[[angular-projektstruktur]] für eine Entität ausdrücklich nur eine
+gemeinsame Formularkomponente für Anlegen und Bearbeiten fest (statt zwei
+getrennter Modals), gilt statt der beiden Zeilen „Create-Modal"/„Update-Modal"
+oben das Schema `{entität}-form.ts` (Beispiel: `genre-form.ts` für
+`GenreFormComponent`). Geklärt mit dem Projektinhaber am 2026-08-13 im Rahmen
+des Genre-Frontend-Slice (siehe `docs/prompts/2026-08-13-block-2-angular-genre.md`
+im Repository).
+
 ## Frontend – Verbote
 
 | Verboten                                | Stattdessen                         |
-| --------------------------------------- | ------------------------------------ |
+| --------------------------------------- | ----------------------------------- |
 | Konstruktor-Injection                   | `inject()`                          |
 | `ngOnInit` + `subscribe` für Datenladen | `rxResource`                        |
 | `ReactiveFormsModule` / `FormGroup`     | Signal Forms                        |
