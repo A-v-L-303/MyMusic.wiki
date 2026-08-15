@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Verbindliche UI/UX-Entscheidungen zu Interaktionsmustern, Zuständen und Flows in MyMusic.
 **Quellen**: Planungsdiskussion
-**Zuletzt aktualisiert**: 2026-08-10
+**Zuletzt aktualisiert**: 2026-08-15
 
 ---
 
@@ -67,23 +67,71 @@ Abschluss). Gilt für Artist (Name, Land), Label (Name, Land) und Genre
 
 **Tabelle**: Feste, ausgewogene Spaltenbreiten (nicht zu schmal, nicht zu
 breit) statt voller Containerbreite; die Tabelle ist horizontal innerhalb
-des Containers zentriert.
+des Containers zentriert. **Jedes Feld der Entität bekommt immer eine
+eigene Spalte** — kein Feld wird aus der Tabelle weggelassen. Lange
+Freitextfelder (z. B. `information` bei Label) werden per CSS gekürzt
+(`truncate`) mit dem vollen Text als `title`-Tooltip, nicht aus der Tabelle
+entfernt (Geklärt am 2026-08-13).
 
 **Paginierung**: Unterhalb der Tabelle, rechtsbündig, mit nummerierten
 Seiten.
 
 ---
 
+## Tooltips
+
+Geklärt am 2026-08-15, nach Live-Test-Rückmeldung des Projektinhabers.
+
+Tooltips werden ausschließlich über das native HTML-`title`-Attribut
+umgesetzt — keine eigene Tooltip-Komponente/Library. Icon-only-Buttons
+(Bearbeiten/Löschen in Tabellen und auf der RecordCard, Paginierung,
+Theme-Umschalter, Modal-Schließen) übernehmen denselben Text wie ihr
+`aria-label`. Text-Buttons (Anlegen, Abbrechen, Speichern, Login/Logout,
+Bestätigen/Abbrechen in Modals) bekommen ebenfalls ein `title`, das den
+sichtbaren Text spiegelt bzw. beim „Anlegen"-Button in der Toolbar präzisiert
+(z. B. „Neuen Artist anlegen" statt nur „Anlegen").
+
+Auch die Badges/Pillen bekommen Tooltips: die Anzahl-Badges in den
+Toolbar-Überschriften erklären, dass die Zahl die aktuell gefilterten
+Treffer zählt. Bei den Goldmine-Grade-Badges (`.grade`, auf der RecordCard
+und im Detail-Modal) steht der ausgeschriebene Zustandsname (z. B. „Very
+Good Plus") im Tooltip, da die Abkürzungen (VG+, G+, NM, …) sonst nicht
+selbsterklärend sind.
+
+---
+
 ## Filter-Leiste Records (Ergänzung)
 
-Geklärt am 2026-08-10.
+Geklärt am 2026-08-10, präzisiert am 2026-08-14.
 
-Die volle Filter-Leiste bei Records (Name, Artist, Label, Jahr, Land — siehe
-[[angular-projektstruktur]]) sitzt abweichend vom Tabellen-Muster **nicht**
-inline in der Toolbar, sondern in einer eigenen Zeile unterhalb der Toolbar
-— fünf Felder wären in der Toolbar-Zeile zu eng. Das im Hi-Fi-Kit gezeigte
-Toolbar-Layout (nur Format-Umschalter + „Platte hinzufügen") bleibt davon
-unberührt, ergänzt um die eigene Filterzeile darunter.
+Die volle Filter-Leiste bei Records (Name, Artist, Label, Jahr, Land, Format
+— siehe [[angular-projektstruktur]]) sitzt abweichend vom Tabellen-Muster
+**nicht** inline in der Toolbar, sondern in einer eigenen Zeile unterhalb
+der Toolbar — die Felder wären in der Toolbar-Zeile zu eng. Die Toolbar
+selbst bleibt schlank (Titel + Anzahl-Badge links, „Platte hinzufügen"
+rechts), ergänzt um die eigene Filterzeile darunter.
+
+**Format-Filter** (präzisiert am 2026-08-14): kein separater
+Toolbar-Umschalter und keine Gruppierung nach Vinyl/CD — diese Gruppierung
+existiert im Datenmodell nicht. Stattdessen ein natives Dropdown-Filterfeld
+in der Filter-Zeile, gleiches Muster wie die übrigen Fremdschlüssel-Filter
+(Artist/Label/Land): „Alle Formate" als Default, alle zehn
+`RecordFormat`-Werte einzeln wählbar (siehe [[api-endpunkte]]).
+
+---
+
+## Länderauswahl im Label-Formular und -Filter
+
+Geklärt am 2026-08-13.
+
+Die Länderauswahl (238 Einträge aus `GET /countries`, siehe [[country]]) im
+Label-Formular und im Label-Filter wird als natives HTML-`<select>`
+umgesetzt, nicht als eigene Searchable-Combobox-Komponente. Nutzt die
+bereits vorhandene `.select`-Klasse aus dem Design System (Chevron-Icon,
+Fehlerzustand, identisches Styling zu `.input`) — kein neuer Code nötig. Im
+Filter wählt der User zusätzlich die Option „Alle Länder", um den
+Land-Filter zurückzusetzen; im Formular ist eine Auswahl Pflicht (keine
+Vorauswahl-Option).
 
 ---
 
