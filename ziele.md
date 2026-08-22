@@ -1,8 +1,8 @@
 # Ziele
 
 **Zusammenfassung**: Vollständige Funktionsanforderungen an die Webanwendung MyMusic, gegliedert nach Reiter und Priorität.
-**Quellen**: Ziele festlegen.md, features.md
-**Zuletzt aktualisiert**: 2026-05-22
+**Quellen**: Ziele festlegen.md, features.md, Klärung 2026-08-20
+**Zuletzt aktualisiert**: 2026-08-20
 
 ---
 
@@ -90,7 +90,7 @@ Siehe [[record-track]] für die Entität.
 
 ## Discogs-API-Integration
 
-Beim Hinzufügen eines Records kann über die [[discogs-api]] nach Metadaten gesucht werden (Album-Name, Erscheinungsjahr, Label, Cover). Treffer werden als Vorausfüllung übernommen, bleiben manuell editierbar. (Quelle: features.md)
+Beim Hinzufügen eines Records kann über die [[discogs-api]] nach Metadaten gesucht werden. Ein Treffer füllt das RecordForm vor: Cover, Erscheinungsjahr, Tracks, Artist, Label und Genre — die Werte bleiben manuell editierbar. Das Format wird nicht vorausgefüllt, da Discogs' Format-Vokabular zu stark vom eigenen `record_format`-Enum abweicht — der Benutzer wählt es manuell. Referenziert ein Treffer einen noch nicht vorhandenen Artist, ein Label oder ein Genre, wird der Benutzer vor der Übernahme gefragt, ob dieser Datensatz neu angelegt werden soll. (Quelle: features.md, Klärung 2026-08-20)
 
 ## Zustandsbewertung
 

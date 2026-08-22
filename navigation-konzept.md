@@ -1,8 +1,8 @@
 # Navigation-Konzept
 
 **Zusammenfassung**: Vollständige Planung der Navigationsstruktur — einzeilige Kopfzeile mit Brand, Navigation, Option-Dropdown, Suchfeld, Admin-Button, User-Bereich und Responsive-Verhalten.
-**Quellen**: Planungsdiskussion
-**Zuletzt aktualisiert**: 2026-08-13
+**Quellen**: Planungsdiskussion, Klärung mit dem Benutzer am 2026-08-20
+**Zuletzt aktualisiert**: 2026-08-20
 
 ---
 
@@ -101,7 +101,7 @@ Rechts in der Kopfzeile, nach dem Admin-Button:
 | Zustand | Darstellung |
 |---|---|
 | Eingeloggt | `[Username]` (klickbar) + `[Logout-Button]` |
-| Nicht eingeloggt | `[Login-Button]` |
+| Nicht eingeloggt | `[Registrieren-Button]` + `[Login-Button]` |
 
 Kein Avatar. Klick auf den Benutzernamen öffnet das Benutzerprofil-Modal (keine eigene Route).
 

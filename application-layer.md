@@ -1,8 +1,8 @@
 # Application Layer
 
 **Zusammenfassung**: Aufbau und Konventionen des Application Layers in MyMusic — Verzeichnisstruktur, ResponseBuilder, ExceptionManager und Checkliste für neue Features.
-**Quellen**: Application Layer.md, Ist-Stand-Abgleich Repository/Paginierung (2026-08-04), Block-2-Umsetzung Genre (2026-08-04), Verifikation Kategorie-Konvention gegen Code Block 6a (2026-08-08)
-**Zuletzt aktualisiert**: 2026-08-08
+**Quellen**: Application Layer.md, Ist-Stand-Abgleich Repository/Paginierung (2026-08-04), Block-2-Umsetzung Genre (2026-08-04), Verifikation Kategorie-Konvention gegen Code Block 6a (2026-08-08), Ergänzung Kategorie Verwaltung Block 7c (2026-08-17)
+**Zuletzt aktualisiert**: 2026-08-17
 
 ---
 
@@ -42,6 +42,11 @@ ohne DB-Tabelle) kannte. Für fachliche Entitäten mit eigener Tabelle gilt:
   verwendete Kategorie, gegen den Code verifiziert
   (`Application/Features/Sammlung/Record/`,
   `Application/Features/Sammlung/RecordTrack/`). Entscheidung damit final.
+- **`Verwaltung`**: Admin — mit Block 7c ergänzte dritte Kategorie für den
+  Admin-Bereich (`Application/Features/Verwaltung/Admin/`). Passt fachlich
+  weder zu `Stammdaten` (keine Referenzdaten mit eigener Tabelle) noch zu
+  `Sammlung` (keine Sammlungsinhalte) — Admin verwaltet Benutzerkonten über
+  die Keycloak Admin REST API, nicht über `IRepository<T>`.
 
 ### Namenskollision Feature-Namespace und Domain-Entität
 

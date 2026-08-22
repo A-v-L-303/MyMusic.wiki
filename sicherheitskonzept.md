@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Überblick aller sicherheitsrelevanten Themen für MyMusic als Webanwendung — was bereits entschieden ist und was noch geklärt werden muss.
 **Quellen**: -
-**Zuletzt aktualisiert**: 2026-08-10
+**Zuletzt aktualisiert**: 2026-08-17
 
 ---
 
@@ -61,6 +61,13 @@ Zwei Rollen, als **Keycloak Realm Roles** vergeben. Die Rollenvergabe erfolgt di
 |---|---|
 | User | Eigene Sammlung verwalten (CRUD auf eigene Daten) |
 | Admin | Alle User-Rechte + Benutzer inkl. aller Benutzerdaten löschen |
+
+Serverseitig durchgesetzt seit Block 7c: eine eigene Autorisierungs-Policy
+(`AddAuthorizationBuilder().AddPolicy("Admin", ...)`) prüft die Rolle über den
+rohen `realm_access`-Claim des JWT (nicht übersetzt, da `MapInboundClaims =
+false` gesetzt ist). Die Admin-Endpunkte (`/api/admin/...`) verlangen diese
+Policy zusätzlich zur Authentifizierung — vorher gab es serverseitig keine
+Rollenprüfung, nur die clientseitige Ausblendung des Admin-Buttons (Block 7b).
 
 ## Benutzerprofil-Pflichtfelder
 

@@ -1,8 +1,8 @@
 # UI/UX-Konzept
 
 **Zusammenfassung**: Verbindliche UI/UX-Entscheidungen zu Interaktionsmustern, Zuständen und Flows in MyMusic.
-**Quellen**: Planungsdiskussion
-**Zuletzt aktualisiert**: 2026-08-15
+**Quellen**: Planungsdiskussion, Klärung 2026-08-20
+**Zuletzt aktualisiert**: 2026-08-20
 
 ---
 
@@ -26,8 +26,9 @@ Der Discogs-Import läuft über ein **verschachteltes Modal**:
 2. User klickt auf "Discogs-Suche" — es öffnet sich ein zweites Modal über dem RecordForm-Modal
 3. Im Discogs-Modal: Suchfeld + Ergebnisliste
 4. User wählt einen Treffer aus
-5. Felder werden ins RecordForm übernommen
-6. Discogs-Modal schließt sich, RecordForm bleibt geöffnet
+5. Referenziert der Treffer einen noch nicht vorhandenen Artist, ein Label oder ein Genre, fragt ein Bestätigungs-Dialog vor der Übernahme nach, ob der jeweilige Datensatz neu angelegt werden soll (siehe [[discogs-api]])
+6. Felder werden ins RecordForm übernommen (Cover, Erscheinungsjahr, Tracks, Artist, Label, Genre) — das Format wird nicht vorausgefüllt und bleibt vom Benutzer manuell zu wählen (siehe [[discogs-api]])
+7. Discogs-Modal schließt sich, RecordForm bleibt geöffnet
 
 ---
 

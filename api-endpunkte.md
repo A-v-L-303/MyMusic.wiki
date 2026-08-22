@@ -1,8 +1,8 @@
 # API-Endpunkte
 
 **Zusammenfassung**: Planungsübersicht aller REST-Endpunkte der MyMusic-Anwendung mit HTTP-Methode, Pfad und Zweck. Kein Implementierungsdetail.
-**Quellen**: ziele.md, er-modell.md, Korrektur nach Block-2-Umsetzung (2026-07-29), Klärung Paginierung (2026-08-04), Klärung Record/Tracks (2026-08-07), Klärung unpaginierte `/all`-Endpunkte (2026-08-14), Klärung Format-Filter (2026-08-14)
-**Zuletzt aktualisiert**: 2026-08-14
+**Quellen**: ziele.md, er-modell.md, Korrektur nach Block-2-Umsetzung (2026-07-29), Klärung Paginierung (2026-08-04), Klärung Record/Tracks (2026-08-07), Klärung unpaginierte `/all`-Endpunkte (2026-08-14), Klärung Format-Filter (2026-08-14), Block 7c Admin-Bereich (2026-08-17), Block 7h Admin-Benutzersuche (2026-08-20), Klärung Discogs-Zweistufigkeit (2026-08-20)
+**Zuletzt aktualisiert**: 2026-08-20
 
 ---
 
@@ -140,6 +140,15 @@ Countries haben keine CRUD-Maske. Sie werden als Referenz für das Label-Formula
 
 ---
 
+## Admin
+
+| Methode | Pfad | Beschreibung |
+|---|---|---|
+| GET | /admin/users | Paginierte Liste aller Keycloak-Benutzer (Benutzername, E-Mail, Rolle), nur Rolle Admin; optionaler `search`-Parameter filtert nach Benutzername/E-Mail (Teilstring) oder Benutzer-ID (exakt) |
+| DELETE | /admin/users/{id} | Benutzer inkl. aller App-Daten löschen, danach der Keycloak-Account; nur Rolle Admin, Selbstlöschung gesperrt |
+
+Die Daten stammen aus der Keycloak Admin REST API, ausschließlich über diese beiden Backend-Endpunkte abgerufen — kein Direktaufruf der Keycloak Admin REST API aus dem Frontend. Beide Endpunkte verlangen zusätzlich zur Authentifizierung die Keycloak-Realm-Rolle `Admin` (serverseitige Autorisierung über eine eigene Policy, die den `realm_access`-Claim des JWT auswertet — nicht nur die clientseitige Ausblendung des Admin-Buttons).
+
 ## Dashboard
 
 | Methode | Pfad | Beschreibung |
@@ -163,6 +172,7 @@ Siehe [[discogs-api]] für Details zur Designentscheidung.
 | Methode | Pfad | Beschreibung |
 |---|---|---|
 | GET | /discogs/search?q=... | Discogs-Metadaten-Lookup (serverseitig proxyen — API-Token bleibt im Backend) |
+| GET | /discogs/releases/{id} | Discogs-Release-Detailabruf (Cover, Tracklist, Format) für einen gewählten Suchtreffer |
 
 ---
 

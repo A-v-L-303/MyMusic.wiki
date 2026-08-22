@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Inhaltsverzeichnis für das gesamte MyMusic-Wiki. Listet alle Wiki-Seiten mit einzeiliger Beschreibung, gegliedert nach Themenbereich.
 **Quellen**: -
-**Zuletzt aktualisiert**: 2026-08-13
+**Zuletzt aktualisiert**: 2026-08-20
 
 
 ---
@@ -57,7 +57,7 @@
 - [[xunit]] - Test-Framework für .NET.
 - [[fluent-validation]] - Validierungsbibliothek: Pipeline-Decorator vor CQRS-Handlern, keine DataAnnotations auf Commands.
 - [[swagger]] - OpenAPI-Spezifikation und UI für die Endpunkte.
-- [[discogs-api]] - Externe Metadaten-API; serverseitig proxied über `/discogs/search`.
+- [[discogs-api]] - Externe Metadaten-API; serverseitig proxied über `/discogs/search` und `/discogs/releases/{id}`, RecordForm-Vorausfüllung außer Format.
 
 ## Sicherheit
 
@@ -99,7 +99,9 @@
 - [[user-stories-label]] - Szenarien mit Akzeptanzkriterien für den Label-Slice (Liste, Filter nach Name/Land, Anlegen, Bearbeiten, Löschen, Mandantentrennung).
 - [[user-stories-artist]] - Szenarien mit Akzeptanzkriterien für den Artist-Slice (Liste, Filter nach Name, Anlegen, Bearbeiten, Löschen, Mandantentrennung; Label-Filter zurückgestellt auf Slice 6).
 - [[user-stories-record]] - Szenarien mit Akzeptanzkriterien für den Record/Tracks-Slice (Liste, Filter, Sortierung, Anlegen, Bearbeiten, Löschen, Detailansicht, Cover-Upload, Track-CRUD).
-- [[user-stories-authentifizierung]] - Szenarien mit Akzeptanzkriterien für den Angular-Login-Flow (Anmeldung über Keycloak, AuthGuard, HTTP-Interceptor, Token-Erneuerung, Sitzungsende, Logout, Keycloak-Custom-Theme im MyMusic-Design).
+- [[user-stories-authentifizierung]] - Szenarien mit Akzeptanzkriterien für den Angular-Login-Flow (Anmeldung über Keycloak, AuthGuard, HTTP-Interceptor, Token-Erneuerung, Sitzungsende, Logout, Keycloak-Custom-Theme im MyMusic-Design, Registrierung).
+- [[user-stories-admin]] - Szenarien mit Akzeptanzkriterien für den Admin-Bereich (Userliste anzeigen, Zugriffsschutz auf Admin-Endpunkte, Benutzer inklusive App-Daten löschen, Benutzersuche nach Name/E-Mail/ID).
+- [[user-stories-discogs]] - Szenarien mit Akzeptanzkriterien für die Discogs-Integration (Metadaten-Suche, Übernahme ins RecordForm, Rückfrage bei neuen Referenzen, Verhalten bei Discogs-Fehlern).
 
 ## Glossar
 

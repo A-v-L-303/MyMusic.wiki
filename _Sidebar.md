@@ -93,6 +93,8 @@
 - [[user-stories-artist]]
 - [[user-stories-record]]
 - [[user-stories-authentifizierung]]
+- [[user-stories-admin]]
+- [[user-stories-discogs]]
 
 ## Glossar
 
