@@ -1,8 +1,8 @@
 # Feature-Roadmap / MVP-Definition
 
 **Zusammenfassung**: Mindestumfang für die erste lauffähige Version (MVP) und Phaseneinteilung aller Features aus [[ziele]].
-**Quellen**: ziele.md
-**Zuletzt aktualisiert**: 2026-05-23
+**Quellen**: ziele.md, Klärung 2026-08-23
+**Zuletzt aktualisiert**: 2026-08-23
 
 ---
 
@@ -64,7 +64,7 @@ zu [[api-endpunkte]], siehe [[user-stories-genre]])
 
 ### Dashboard / Statistik
 
-- Anzahl Records je Format, Top Artists, Top Labels, Verteilung nach Erscheinungsjahr
+- Anzahl Records je Format, Top Artists (max. 10), Top Labels (max. 10), Verteilung nach Erscheinungsjahr
 
 ### Volltext-Suche
 

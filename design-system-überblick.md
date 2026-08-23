@@ -1,8 +1,8 @@
 # Design System – Überblick
 
 **Zusammenfassung**: Überblick über das MyMusic Design System — Zweck, Struktur, visuelle Grundlagen und Verwendungshinweise.
-**Quellen**: `raw/design_system/README.md`
-**Zuletzt aktualisiert**: 2026-08-10
+**Quellen**: `raw/design_system/README.md`, Korrektur 2026-08-23
+**Zuletzt aktualisiert**: 2026-08-23
 
 ---
 
@@ -33,7 +33,7 @@ MyMusic katalogisiert Platten (LPs und CDs) mit Tracks, einer **Zustandsbewertun
 
 Zentrale Oberflächen:
 
-- **Dashboard** — Sammlungs-Statistiken + zuletzt hinzugefügt
+- **Dashboard** — Sammlungs-Statistiken
 - **Records** — Hauptbibliothek als Cover-Raster
 - **Record-Detail** (`/records/:id`) — Pressungs-Details + Tracklist
 - **Option ▾** (Dropdown) — Verwaltung von Künstlern, Labels, Genres

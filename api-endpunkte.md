@@ -1,8 +1,8 @@
 # API-Endpunkte
 
 **Zusammenfassung**: Planungsübersicht aller REST-Endpunkte der MyMusic-Anwendung mit HTTP-Methode, Pfad und Zweck. Kein Implementierungsdetail.
-**Quellen**: ziele.md, er-modell.md, Korrektur nach Block-2-Umsetzung (2026-07-29), Klärung Paginierung (2026-08-04), Klärung Record/Tracks (2026-08-07), Klärung unpaginierte `/all`-Endpunkte (2026-08-14), Klärung Format-Filter (2026-08-14), Block 7c Admin-Bereich (2026-08-17), Block 7h Admin-Benutzersuche (2026-08-20), Klärung Discogs-Zweistufigkeit (2026-08-20)
-**Zuletzt aktualisiert**: 2026-08-20
+**Quellen**: ziele.md, er-modell.md, Korrektur nach Block-2-Umsetzung (2026-07-29), Klärung Paginierung (2026-08-04), Klärung Record/Tracks (2026-08-07), Klärung unpaginierte `/all`-Endpunkte (2026-08-14), Klärung Format-Filter (2026-08-14), Block 7c Admin-Bereich (2026-08-17), Block 7h Admin-Benutzersuche (2026-08-20), Klärung Discogs-Zweistufigkeit (2026-08-20), Klärung Dashboard-Top-N (2026-08-23)
+**Zuletzt aktualisiert**: 2026-08-23
 
 ---
 
@@ -153,7 +153,7 @@ Die Daten stammen aus der Keycloak Admin REST API, ausschließlich über diese b
 
 | Methode | Pfad | Beschreibung |
 |---|---|---|
-| GET | /dashboard | Aggregierte Statistiken (Anzahl Records je Format, Artists, Labels, Genres, Top-Artists, Top-Labels, Jahresverteilung) — keine Paginierung, da aggregierte/Top-N-Daten statt einer durchblätterbaren Liste |
+| GET | /dashboard | Aggregierte Statistiken (Anzahl Records je Format, Artists, Labels, Genres, Top-Artists, Top-Labels, Jahresverteilung) — keine Paginierung, da aggregierte/Top-N-Daten statt einer durchblätterbaren Liste; Top-Artists und Top-Labels jeweils max. 10 Einträge |
 
 ---
 

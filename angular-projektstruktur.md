@@ -1,8 +1,8 @@
 # Angular Projektstruktur
 
 **Zusammenfassung**: Feature-basierte Ordnerstruktur, Routing-Hierarchie und Komponentenhierarchie der Angular-22-Anwendung.
-**Quellen**: -, Klärung Paginierung (2026-08-04)
-**Zuletzt aktualisiert**: 2026-08-04
+**Quellen**: -, Klärung Paginierung (2026-08-04), Klärung Dashboard-Top-N (2026-08-23)
+**Zuletzt aktualisiert**: 2026-08-23
 
 ---
 
@@ -113,8 +113,8 @@ GenresComponent
 ```
 DashboardComponent
 ├── FormatChartComponent       -- Anzahl Records je Format
-├── TopArtistsComponent        -- Top Artists nach Anzahl Records
-├── TopLabelsComponent         -- Top Labels nach Anzahl Records
+├── TopArtistsComponent        -- Top 10 Artists nach Anzahl Records
+├── TopLabelsComponent         -- Top 10 Labels nach Anzahl Records
 └── YearDistributionComponent  -- Balkendiagramm Erscheinungsjahr
 ```
 

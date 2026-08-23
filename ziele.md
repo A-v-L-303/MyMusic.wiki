@@ -1,8 +1,8 @@
 # Ziele
 
 **Zusammenfassung**: Vollständige Funktionsanforderungen an die Webanwendung MyMusic, gegliedert nach Reiter und Priorität.
-**Quellen**: Ziele festlegen.md, features.md, Klärung 2026-08-20
-**Zuletzt aktualisiert**: 2026-08-20
+**Quellen**: Ziele festlegen.md, features.md, Klärung 2026-08-20, Klärung 2026-08-23
+**Zuletzt aktualisiert**: 2026-08-23
 
 ---
 
@@ -75,8 +75,8 @@ Siehe [[record-track]] für die Entität.
 
 - Gesamtanzahl Records, aufgeteilt nach Format (LP, CD, Maxi-Single usw.).
 - Anzahl Artists, Labels, Genres.
-- Top Artists nach Anzahl Records.
-- Top Labels nach Anzahl Records.
+- Top Artists nach Anzahl Records (max. 10).
+- Top Labels nach Anzahl Records (max. 10).
 - Verteilung der Records nach Erscheinungsjahr als Balkendiagramm.
 
 (Quelle: features.md)
