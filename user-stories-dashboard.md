@@ -1,7 +1,7 @@
 # User Stories: Dashboard
 
 **Zusammenfassung**: Strukturierte Szenarien mit beobachtbaren Akzeptanzkriterien für die Dashboard-Statistikseite — vier Kennzahlen-Kacheln (Records/Artists/Labels/Genres gesamt), Verteilung nach Format, Top 10 Artists, Top 10 Labels und Verteilung nach Erscheinungsjahr.
-**Quellen**: [[ziele]], [[api-endpunkte]], [[angular-projektstruktur]], [[ui-ux-konzept]], [[tabellenschema]], [[sicherheitskonzept]], [[glossar]], `01 Repos/MyMusic/TASK.md` Abschnitt 9, Klärung mit dem Projektinhaber am 2026-08-24 (anhand eines bereitgestellten Mockups)
+**Quellen**: [[ziele]], [[api-endpunkte]], [[angular-projektstruktur]], [[ui-ux-konzept]], [[tabellenschema]], [[sicherheitskonzept]], [[glossar]], [[artist]], [[label]], `01 Repos/MyMusic/TASK.md` Abschnitt 9, Klärung mit dem Projektinhaber am 2026-08-24 (anhand eines bereitgestellten Mockups), Korrektur nach Live-Verifikation am 2026-08-24
 **Zuletzt aktualisiert**: 2026-08-24
 
 ---
@@ -23,11 +23,35 @@
 
 ## Geklärt mit dem Projektinhaber (2026-08-24)
 
-- **Layout**: Vier gleich gestaltete Kennzahlen-Kacheln oben (nur Zahl + Label), darunter ein 2×2-Grid mit den vier Detail-Kacheln (Format, Top Artists, Top Labels, Jahresverteilung).
-- **Records nach Format**: horizontale Balkenliste, absteigend nach Anzahl sortiert, gleicher visueller Stil wie Top Artists/Labels (Name, Balken, Zahl) — kein Kreisdiagramm.
+- **Layout**: Vier gleich gestaltete Kennzahlen-Kacheln oben (nur Zahl + Label), darunter eine Reihe mit den drei Listen-Kacheln (Format, Top Artists, Top Labels), darunter die Jahresverteilung als eigene, volle Zeile (korrigiert nach Live-Test, siehe unten — ein 2×2-Grid mit halber Kartenbreite wäre bei einer großen Zeitspanne mit vielen Balken nicht mehr lesbar gewesen).
+- **Records nach Format**: horizontale Balkenliste, absteigend nach Anzahl sortiert, gleicher visueller Stil wie Top Artists/Labels (Name, Balken, Zahl) — kein Kreisdiagramm. Name sowie Balken/Zahl stehen je Eintrag in zwei Zeilen (korrigiert nach Live-Test, siehe unten).
 - **Top Artists/Top Labels**: Rangnummer (1–10), Name, Balken, Anzahl Records.
-- **Jahresverteilung**: Balkendiagramm, ein Balken pro einzelnem Erscheinungsjahr — ausdrücklich keine Gruppierung nach Jahrzehnt.
-- **Kein künstliches Auffüllen ohne Datenbasis**: Formate, Erscheinungsjahre sowie Artists/Labels ohne einen einzigen Record des Benutzers erzeugen keinen Eintrag/Balken — kein „0"-Platzhalter, kein Padding auf eine feste Anzahl Einträge.
+- **Jahresverteilung**: Balkendiagramm mit einem Balken für **jedes** Jahr zwischen dem ersten und dem letzten Erscheinungsjahr, in dem der Benutzer mindestens einen Record besitzt — auch für Jahre ohne Records innerhalb dieser Spanne (Balken mit Anzahl 0, korrigiert nach Live-Test, siehe unten). Ausdrücklich keine Gruppierung nach Jahrzehnt. Bei einer großen Zeitspanne werden Jahres- und Anzahl-Beschriftung automatisch ausgedünnt, der Balken selbst bleibt für jedes Jahr in der Spanne vorhanden.
+- **Kein künstliches Auffüllen ohne Datenbasis**: Formate sowie Artists/Labels ohne einen einzigen Record des Benutzers erzeugen keinen Eintrag/Balken — kein „0"-Platzhalter, kein Padding auf eine feste Anzahl Einträge. Für die Jahresverteilung gilt das nur noch außerhalb der Spanne aus erstem und letztem Jahr mit Records (siehe Korrektur unten).
+
+### Korrektur nach Live-Verifikation (2026-08-24)
+
+Bei der Live-Prüfung gegen echte Sammlungsdaten zeigten sich drei Probleme
+mit den oben ursprünglich festgelegten Punkten:
+
+- Eine Jahresverteilung, die nur Balken für tatsächlich vorhandene Jahre
+  nebeneinander zeigt (wie ursprünglich in dieser Klärung festgelegt),
+  verschleiert zeitliche Lücken: Records aus z. B. 1990 und 2004 wirkten
+  direkt benachbart, obwohl 14 Jahre dazwischen liegen. Korrigiert auf eine
+  lückenlose Balkenreihe vom ersten bis zum letzten vorhandenen Jahr, Jahre
+  ohne Records innerhalb dieser Spanne als Balken mit Anzahl 0.
+- Diese lückenlose Darstellung kann bei einer Sammlung mit weit
+  auseinanderliegenden Erscheinungsjahren (z. B. 1950 bis heute) sehr viele
+  Balken erzeugen — im ursprünglich geplanten 2×2-Grid (halbe Kartenbreite)
+  wäre das nicht mehr lesbar gewesen. Die Jahresverteilung steht deshalb
+  jetzt als eigene, volle Zeile unter einer Reihe mit den drei übrigen
+  Detail-Kacheln; Jahres- und Anzahl-Beschriftung werden bei vielen Balken
+  automatisch ausgedünnt (immer inklusive erstem und letztem Jahr).
+- Lange Artist-/Label-Namen (siehe [[artist]]/[[label]] für die zulässigen
+  Längen) wurden bei fester, schmaler Namensbreite in einer einzeiligen
+  Darstellung abgeschnitten und dadurch unlesbar. Name sowie Balken/Zahl
+  stehen deshalb jetzt in zwei Zeilen je Eintrag (Format, Top Artists, Top
+  Labels).
 
 ---
 
@@ -76,8 +100,19 @@ Als Sammler möchte ich sehen, aus welchen Jahren meine Sammlung stammt, um ihre
 
 **Akzeptanzkriterien:**
 
-- Die Kachel zeigt ein Balkendiagramm mit einem Balken je Erscheinungsjahr, in dem der Benutzer mindestens einen Record besitzt (siehe „Geklärt mit dem Projektinhaber" oben — keine Gruppierung nach Jahrzehnt).
-- Erscheinungsjahre ohne einen einzigen Record des Benutzers erzeugen keinen Balken.
+- Die Kachel zeigt ein Balkendiagramm mit einem Balken für jedes Jahr
+  zwischen dem ersten und dem letzten Erscheinungsjahr, in dem der
+  Benutzer mindestens einen Record besitzt — inklusive der Jahre ohne
+  Records innerhalb dieser Spanne (Balken mit Anzahl 0), damit zeitliche
+  Lücken sichtbar bleiben (korrigiert nach Live-Verifikation am
+  2026-08-24, siehe „Geklärt mit dem Projektinhaber" oben; keine
+  Gruppierung nach Jahrzehnt).
+- Erscheinungsjahre außerhalb dieser Spanne (vor dem ersten bzw. nach dem
+  letzten Jahr mit Records) erzeugen keinen Balken.
+- Bei einer großen Zeitspanne wird die sichtbare Jahres- und
+  Anzahl-Beschriftung automatisch ausgedünnt; der Balken selbst bleibt für
+  jedes Jahr innerhalb der Spanne vorhanden, die genaue Anzahl bleibt über
+  einen Tooltip abrufbar.
 
 ## US-DA6 — Leere Sammlung
 
@@ -98,5 +133,7 @@ Als Sammler möchte ich beim Dashboard auch ohne einen einzigen erfassten Record
 - [[ui-ux-konzept]]
 - [[tabellenschema]]
 - [[record]]
+- [[artist]]
+- [[label]]
 - [[sicherheitskonzept]]
 - [[glossar]]
