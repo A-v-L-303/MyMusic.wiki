@@ -95,6 +95,7 @@
 - [[user-stories-authentifizierung]]
 - [[user-stories-admin]]
 - [[user-stories-discogs]]
+- [[user-stories-dashboard]]
 
 ## Glossar
 

@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Inhaltsverzeichnis für das gesamte MyMusic-Wiki. Listet alle Wiki-Seiten mit einzeiliger Beschreibung, gegliedert nach Themenbereich.
 **Quellen**: -
-**Zuletzt aktualisiert**: 2026-08-20
+**Zuletzt aktualisiert**: 2026-08-24
 
 
 ---
@@ -102,6 +102,7 @@
 - [[user-stories-authentifizierung]] - Szenarien mit Akzeptanzkriterien für den Angular-Login-Flow (Anmeldung über Keycloak, AuthGuard, HTTP-Interceptor, Token-Erneuerung, Sitzungsende, Logout, Keycloak-Custom-Theme im MyMusic-Design, Registrierung).
 - [[user-stories-admin]] - Szenarien mit Akzeptanzkriterien für den Admin-Bereich (Userliste anzeigen, Zugriffsschutz auf Admin-Endpunkte, Benutzer inklusive App-Daten löschen, Benutzersuche nach Name/E-Mail/ID).
 - [[user-stories-discogs]] - Szenarien mit Akzeptanzkriterien für die Discogs-Integration (Metadaten-Suche, Übernahme ins RecordForm, Rückfrage bei neuen Referenzen, Verhalten bei Discogs-Fehlern).
+- [[user-stories-dashboard]] - Szenarien mit Akzeptanzkriterien für die Dashboard-Statistikseite (Kennzahlen-Kacheln, Verteilung nach Format, Top 10 Artists, Top 10 Labels, Verteilung nach Erscheinungsjahr, Verhalten bei leerer Sammlung).
 
 ## Glossar
 
