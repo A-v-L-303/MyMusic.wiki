@@ -1,7 +1,7 @@
 # Angular Projektstruktur
 
 **Zusammenfassung**: Feature-basierte Ordnerstruktur, Routing-Hierarchie und Komponentenhierarchie der Angular-22-Anwendung.
-**Quellen**: -, Klärung Paginierung (2026-08-04), Klärung Dashboard-Top-N (2026-08-23), Klärung Dashboard-Kennzahlen (2026-08-24)
+**Quellen**: -, Klärung Paginierung (2026-08-04), Klärung Dashboard-Top-N (2026-08-23), Klärung Dashboard-Kennzahlen (2026-08-24), Klärung mit dem Projektinhaber am 2026-08-24
 **Zuletzt aktualisiert**: 2026-08-24
 
 ---
@@ -48,7 +48,7 @@ src/app/
 | `/artists` | ArtistsComponent | Tabellenansicht |
 | `/labels` | LabelsComponent | Tabellenansicht |
 | `/genres` | GenresComponent | Tabellenansicht |
-| `/search` | SearchComponent | Kombinierte Ergebnisansicht, paginiert; URL: `/search?q=...` |
+| `/search` | SearchComponent | Records-Ergebnisliste, paginiert; URL: `/search?q=...` |
 | `/admin` | AdminComponent | Nur Rolle `admin`; User-Verwaltung (Liste, Delete) |
 
 Add/Edit erfolgt in allen Features über ein Modal — keine eigenen `/new`- oder `/edit`-Routen.
@@ -122,10 +122,8 @@ DashboardComponent
 ### Feature: Search
 
 ```
-SearchComponent                -- Kombinierte Ergebnisansicht (/search?q=...)
-├── SearchResultRecordsComponent   -- paginiert
-├── SearchResultArtistsComponent   -- paginiert
-└── SearchResultLabelsComponent    -- paginiert
+SearchComponent                -- Records-Ergebnisliste (/search?q=...)
+└── SearchResultRecordsComponent   -- paginiert
 ```
 
 ---
@@ -138,3 +136,4 @@ SearchComponent                -- Kombinierte Ergebnisansicht (/search?q=...)
 - [[feature-roadmap]]
 - [[keycloak]]
 - [[tailwind-css]]
+- [[suche]]

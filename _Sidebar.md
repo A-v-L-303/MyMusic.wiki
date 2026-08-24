@@ -28,6 +28,7 @@
 - [[aspire-orchestrierung]]
 - [[fehler-und-ausnahmekonzept]]
 - [[api-endpunkte]]
+- [[suche]]
 
 ## Entwicklung
 

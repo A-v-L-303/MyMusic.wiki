@@ -1,8 +1,8 @@
 # Ziele
 
 **Zusammenfassung**: Vollständige Funktionsanforderungen an die Webanwendung MyMusic, gegliedert nach Reiter und Priorität.
-**Quellen**: Ziele festlegen.md, features.md, Klärung 2026-08-20, Klärung 2026-08-23
-**Zuletzt aktualisiert**: 2026-08-23
+**Quellen**: Ziele festlegen.md, features.md, Klärung 2026-08-20, Klärung 2026-08-23, Klärung mit dem Projektinhaber am 2026-08-24
+**Zuletzt aktualisiert**: 2026-08-24
 
 ---
 
@@ -84,9 +84,12 @@ Siehe [[record-track]] für die Entität.
 ## Volltext-Suche
 
 - Globale Suche über alle Reiter hinweg.
-- Suchergebnis zeigt passende Records, Artists und Labels in einer kombinierten Ansicht.
+- Suchergebnis zeigt ausschließlich passende Records (keine Artists oder Labels als eigene Treffer).
+- Suchkriterien: Record-Titel, Artist, Label, Genre, Land — Treffer per ILIKE (Teilstring, ohne Beachtung von Groß-/Kleinschreibung), analog zur Admin-Benutzersuche (siehe [[user-stories-admin]]).
 
-(Quelle: features.md)
+(Quelle: features.md, Klärung mit dem Projektinhaber am 2026-08-24)
+
+Siehe [[suche]] für Details.
 
 ## Discogs-API-Integration
 

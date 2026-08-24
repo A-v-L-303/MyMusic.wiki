@@ -1,8 +1,8 @@
 # Feature-Roadmap / MVP-Definition
 
 **Zusammenfassung**: Mindestumfang für die erste lauffähige Version (MVP) und Phaseneinteilung aller Features aus [[ziele]].
-**Quellen**: ziele.md, Klärung 2026-08-23
-**Zuletzt aktualisiert**: 2026-08-23
+**Quellen**: ziele.md, Klärung 2026-08-23, Klärung mit dem Projektinhaber am 2026-08-24
+**Zuletzt aktualisiert**: 2026-08-24
 
 ---
 
@@ -68,7 +68,7 @@ zu [[api-endpunkte]], siehe [[user-stories-genre]])
 
 ### Volltext-Suche
 
-- Globale Suche über Records, Artists, Labels in einer kombinierten Ansicht
+- Globale Suche liefert ausschließlich Records; Suchkriterien: Record-Titel, Artist, Label, Genre, Land (ILIKE, siehe [[suche]])
 
 ### Discogs-API-Integration
 

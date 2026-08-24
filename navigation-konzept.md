@@ -1,8 +1,8 @@
 # Navigation-Konzept
 
 **Zusammenfassung**: Vollständige Planung der Navigationsstruktur — einzeilige Kopfzeile mit Brand, Navigation, Option-Dropdown, Suchfeld, Admin-Button, User-Bereich und Responsive-Verhalten.
-**Quellen**: Planungsdiskussion, Klärung mit dem Benutzer am 2026-08-20
-**Zuletzt aktualisiert**: 2026-08-20
+**Quellen**: Planungsdiskussion, Klärung mit dem Benutzer am 2026-08-20, Klärung mit dem Projektinhaber am 2026-08-24
+**Zuletzt aktualisiert**: 2026-08-24
 
 ---
 
@@ -72,7 +72,7 @@ Das Dropdown heißt "Option" — nicht "Verwaltung".
 
 ## Suchfeld
 
-Das Suchfeld sitzt in der Kopfzeile, immer sichtbar. Es ist kein eigener Tab. Bei Eingabe und Bestätigung öffnet sich `/search?q=...` mit der kombinierten Ergebnisansicht.
+Das Suchfeld sitzt in der Kopfzeile, immer sichtbar. Es ist kein eigener Tab. Bei Eingabe und Bestätigung öffnet sich `/search?q=...` mit der Records-Ergebnisliste (siehe [[suche]]).
 
 Zugehörige Komponente: `SearchComponent` (Feature `search/`).
 

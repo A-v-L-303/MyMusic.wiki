@@ -35,6 +35,7 @@
 - [[aspire-orchestrierung]] - Konkrete Planung: Dienste, Boot-Reihenfolge, Service Discovery und Berechtigungskonzept.
 - [[fehler-und-ausnahmekonzept]] - Fehlerklassen und deren Darstellung im Frontend (Modal, Inline, Redirect).
 - [[api-endpunkte]] - Planungsübersicht aller REST-Endpunkte mit HTTP-Methode, Pfad und Zweck.
+- [[suche]] - Globale Volltextsuche über das Kopfzeilen-Suchfeld: liefert ausschließlich Records, Kriterien Record-Titel/Artist/Label/Genre/Land per ILIKE.
 
 ## Entwicklung
 

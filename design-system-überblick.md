@@ -1,8 +1,8 @@
 # Design System – Überblick
 
 **Zusammenfassung**: Überblick über das MyMusic Design System — Zweck, Struktur, visuelle Grundlagen und Verwendungshinweise.
-**Quellen**: `raw/design_system/README.md`, Korrektur 2026-08-23
-**Zuletzt aktualisiert**: 2026-08-23
+**Quellen**: `raw/design_system/README.md`, Korrektur 2026-08-23, Klärung mit dem Projektinhaber am 2026-08-24
+**Zuletzt aktualisiert**: 2026-08-24
 
 ---
 
@@ -37,7 +37,7 @@ Zentrale Oberflächen:
 - **Records** — Hauptbibliothek als Cover-Raster
 - **Record-Detail** (`/records/:id`) — Pressungs-Details + Tracklist
 - **Option ▾** (Dropdown) — Verwaltung von Künstlern, Labels, Genres
-- **Suche** (`/search?q=`) — kombinierte Ergebnisse, immer sichtbares Suchfeld im Header
+- **Suche** (`/search?q=`) — Records-Ergebnisse, immer sichtbares Suchfeld im Header
 - **Admin** (`/admin`, rollenbasiert) — Benutzerverwaltung via [[Keycloak|keycloak]]
 - **Modals** — RecordForm (mit verschachteltem Discogs-Suchmodal), Löschbestätigung, Benutzerprofil
 
@@ -95,3 +95,4 @@ Alle Details siehe [[design-tokens]].
 - [[navigation-konzept]]
 - [[tailwind-css]]
 - [[zustandsbewertung]]
+- [[suche]]
