@@ -1,8 +1,8 @@
 # Angular Projektstruktur
 
 **Zusammenfassung**: Feature-basierte Ordnerstruktur, Routing-Hierarchie und Komponentenhierarchie der Angular-22-Anwendung.
-**Quellen**: -, Klärung Paginierung (2026-08-04), Klärung Dashboard-Top-N (2026-08-23), Klärung Dashboard-Kennzahlen (2026-08-24), Klärung mit dem Projektinhaber am 2026-08-24
-**Zuletzt aktualisiert**: 2026-08-24
+**Quellen**: -, Klärung Paginierung (2026-08-04), Klärung Dashboard-Top-N (2026-08-23), Klärung Dashboard-Kennzahlen (2026-08-24), Klärung mit dem Projektinhaber am 2026-08-24, Klärung mit dem Projektinhaber am 2026-08-25 (Block 10)
+**Zuletzt aktualisiert**: 2026-08-25
 
 ---
 
@@ -123,8 +123,14 @@ DashboardComponent
 
 ```
 SearchComponent                -- Records-Ergebnisliste (/search?q=...)
-└── SearchResultRecordsComponent   -- paginiert
+└── SearchResultRecordsComponent   -- Card-Raster wie Records, paginiert, voll editierbar
 ```
+
+Card-Raster statt Tabelle, damit auch Treffer über Track-Artist oder Genre
+(nur auf `record_track` vorhanden) über die Detailansicht bis zur Tracklist
+nachvollziehbar bleiben — siehe [[suche]], Abschnitt „Darstellung"
+(Klärung mit dem Projektinhaber am 2026-08-25, nach Zwischenkorrektur
+auf Tabelle am selben Tag).
 
 ---
 

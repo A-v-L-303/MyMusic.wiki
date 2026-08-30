@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Inhaltsverzeichnis für das gesamte MyMusic-Wiki. Listet alle Wiki-Seiten mit einzeiliger Beschreibung, gegliedert nach Themenbereich.
 **Quellen**: -
-**Zuletzt aktualisiert**: 2026-08-24
+**Zuletzt aktualisiert**: 2026-08-28
 
 
 ---
@@ -104,6 +104,7 @@
 - [[user-stories-admin]] - Szenarien mit Akzeptanzkriterien für den Admin-Bereich (Userliste anzeigen, Zugriffsschutz auf Admin-Endpunkte, Benutzer inklusive App-Daten löschen, Benutzersuche nach Name/E-Mail/ID).
 - [[user-stories-discogs]] - Szenarien mit Akzeptanzkriterien für die Discogs-Integration (Metadaten-Suche, Übernahme ins RecordForm, Rückfrage bei neuen Referenzen, Verhalten bei Discogs-Fehlern).
 - [[user-stories-dashboard]] - Szenarien mit Akzeptanzkriterien für die Dashboard-Statistikseite (Kennzahlen-Kacheln, Verteilung nach Format, Top 10 Artists, Top 10 Labels, Verteilung nach Erscheinungsjahr, Verhalten bei leerer Sammlung).
+- [[user-stories-benutzerprofil]] - Szenarien mit Akzeptanzkriterien für das Benutzerprofil-Modal (Benutzername anzeigen, E-Mail ändern inkl. Konfliktfall, Passwort ändern, keine Reauth-Pflicht).
 
 ## Glossar
 

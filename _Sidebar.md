@@ -97,6 +97,7 @@
 - [[user-stories-admin]]
 - [[user-stories-discogs]]
 - [[user-stories-dashboard]]
+- [[user-stories-benutzerprofil]]
 
 ## Glossar
 

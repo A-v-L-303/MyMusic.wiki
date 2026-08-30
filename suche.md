@@ -1,14 +1,26 @@
 # Suche
 
-**Zusammenfassung**: Globale Volltextsuche über das bestehende Suchfeld in der Kopfzeile — liefert ausschließlich Records, durchsucht Record-Titel, Artist, Label, Genre und Land per ILIKE.
-**Quellen**: features.md, Klärung mit dem Projektinhaber am 2026-08-24
-**Zuletzt aktualisiert**: 2026-08-24
+**Zusammenfassung**: Globale Volltextsuche über das bestehende Suchfeld in der Kopfzeile — liefert ausschließlich Records, durchsucht Record-Titel, Artist, Label, Genre und Land per ILIKE, dargestellt als Card-Raster wie die normale Records-Ansicht.
+**Quellen**: Klärung mit dem Projektinhaber am 2026-08-24, Klärung mit dem Projektinhaber am 2026-08-25 (Block 10)
+**Zuletzt aktualisiert**: 2026-08-29
 
 ---
 
 ## Ergebnistyp
 
 Die globale Suche liefert ausschließlich Records als Suchergebnisse — keine Artists, Labels oder Genres als eigene Treffer.
+
+## Darstellung
+
+Geklärt am 2026-08-25, nach kurzer Zwischenklärung am selben Tag noch einmal korrigiert: Die Suchergebnisse werden als **Card-Raster** dargestellt — identisches Muster zur normalen Records-Ansicht (`RecordCard`), nicht als Tabelle. Grund für die Korrektur: Eine Tabellendarstellung (ursprünglich analog zu den Tabellen-Slices Artist/Label/Genre geplant) hätte nur die Record-Kopfdaten gezeigt, nicht aber die Tracks — bei einem Treffer über Track-Artist oder Genre (die nur auf `record_track` existieren) wäre so nicht ersichtlich gewesen, welcher Track überhaupt zum Treffer geführt hat.
+
+Suchergebnisse sind **voll editierbar**: Aus jeder Card heraus können die Record-Kopfdaten bearbeitet und der Record gelöscht werden (RecordForm-Modal, Lösch-Bestätigung) — identisches Verhalten zur normalen Records-Ansicht. Ein Klick auf die Card selbst (außerhalb der Icons) navigiert zur Record-Detailansicht (`/records/:id`) inklusive Tracklist — genau dort lassen sich auch die Tracks einsehen und bearbeiten, die zu einem Treffer über Track-Artist oder Genre geführt haben.
+
+## Eingabevalidierung
+
+Geklärt am 2026-08-25: Am Kopfzeilen-Suchfeld gilt eine Mindestlänge von 2 Zeichen sowie dasselbe Zeichenset wie bei `album_name` (siehe [[record]]): Buchstaben (inkl. Umlaute), Zahlen, Leerzeichen sowie `- & ' . / ( )`. Bei Verstoß gegen Mindestlänge oder Zeichensatz erscheint eine Inline-Fehlermeldung am Suchfeld, es erfolgt keine Navigation zu `/search`. Die Prüfung findet ausschließlich im Frontend statt — das Backend (`GET /search?q=...`) validiert `q` nicht serverseitig (konsistent zur Regel „Queries werden im CQRS-Framework nicht validiert", siehe [[api-endpunkte]]).
+
+Korrigiert am 2026-08-29: Die Suche löst live beim Tippen aus, sobald der Benutzer kurz pausiert (debounced) — eine Bestätigung durch die Enter-Taste ist nicht mehr nötig, funktioniert aber weiterhin zusätzlich als sofortiger Auslöser. Eine leere Sucheingabe führt beim ersten Aufruf zu keiner Aktion (kein Submit, kein Backend-Aufruf, keine Fehlermeldung); wird das Suchfeld hingegen geleert, während `/search` mit einem vorherigen Treffer angezeigt wird, verschwinden die Suchergebnisse (Navigation zu `/search` ohne `q`). Das Suchfeld übernimmt außerdem den aktuellen Suchbegriff aus der Route, wenn `/search?q=...` direkt aufgerufen, neu geladen oder per Browser-Verlauf (Zurück/Vor) erreicht wird.
 
 ## Eingabepunkt
 
@@ -48,3 +60,5 @@ Das Suchergebnis ist paginiert, nach demselben generischen Schema wie die übrig
 - [[navigation-konzept]]
 - [[design-system-überblick]]
 - [[user-stories-admin]]
+- [[ui-ux-konzept]]
+- [[record]]

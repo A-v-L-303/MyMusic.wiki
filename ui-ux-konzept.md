@@ -1,8 +1,8 @@
 # UI/UX-Konzept
 
 **Zusammenfassung**: Verbindliche UI/UX-Entscheidungen zu Interaktionsmustern, Zuständen und Flows in MyMusic.
-**Quellen**: Planungsdiskussion, Klärung 2026-08-20
-**Zuletzt aktualisiert**: 2026-08-20
+**Quellen**: Planungsdiskussion, Klärung 2026-08-20 und 2026-08-30
+**Zuletzt aktualisiert**: 2026-08-30
 
 ---
 
@@ -47,6 +47,29 @@ Während Daten geladen werden, wird eine **animierte Ladeanzeige** angezeigt. Di
 ## Login-Flow
 
 Nach dem Keycloak-Redirect landet der User auf der **zuletzt besuchten Seite** (nicht pauschal auf `/dashboard`). Die zuletzt besuchte URL wird vor dem Redirect gespeichert und nach erfolgreicher Authentifizierung wiederhergestellt.
+
+---
+
+## Nachladen bei Records und Suche (Infinite Scroll)
+
+Geklärt am 2026-08-30.
+
+Die Card-Ansichten von Records und Suche laden nicht mehr seitenweise über
+eine Paginierung, sondern per Infinite Scroll nach: Ein unsichtbares Element
+am Ende der Liste löst per Scroll automatisch das Nachladen der nächsten
+Seite aus; zusätzlich steht ein sichtbarer „Mehr laden"-Button als Fallback
+bereit (z. B. für Tastatur- oder Screenreader-Nutzung). Bereits geladene
+Cards bleiben beim Nachladen sichtbar, ein kleiner Lade-Indikator erscheint
+am Listenende statt der vollflächigen Ladeanzeige aus „Loading States" oben
+(die weiterhin nur für den allerersten Ladevorgang bzw. nach einer
+Filteränderung gilt).
+
+Nach Anlegen, Bearbeiten oder Löschen eines Records wird die Liste auf die
+erste Seite zurückgesetzt und neu geladen, statt nur lokal zu patchen.
+
+Betrifft ausschließlich die Card-Ansichten (Records, Suche). Die vier
+Tabellen-Slices (Artist, Label, Genre, Admin-Benutzerliste, siehe unten)
+behalten ihre bestehende, nummerierte Paginierung.
 
 ---
 

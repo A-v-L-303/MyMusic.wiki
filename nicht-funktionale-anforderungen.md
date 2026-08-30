@@ -1,8 +1,8 @@
 # Nicht-funktionale Anforderungen (NFR)
 
 **Zusammenfassung**: Geplante Qualitätsziele für MyMusic als produktive Multi-User-Webanwendung — Antwortzeiten, Skalierbarkeit, Verfügbarkeit, Browser-Kompatibilität, Responsiveness und Datenmenge.
-**Quellen**: -
-**Zuletzt aktualisiert**: 2026-07-15
+**Quellen**: Planungsdiskussion, Klärung 2026-08-30
+**Zuletzt aktualisiert**: 2026-08-30
 
 ---
 
@@ -68,9 +68,9 @@ Richtwerte pro Benutzer als Planungsgrundlage:
 
 | Entität | Richtwert |
 |---|---|
-| Records | ~5.000 |
+| Records | ~500–1.000 |
 | Tracks pro Record | ~10 |
-| Artists | ~5.000 |
+| Artists | ~1.000 |
 | Labels | ~1.000 |
 | Album-Cover | max. 5 MB pro Datei |
 
