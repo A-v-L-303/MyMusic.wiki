@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Überblick aller sicherheitsrelevanten Themen für MyMusic als Webanwendung — was bereits entschieden ist und was noch geklärt werden muss.
 **Quellen**: -
-**Zuletzt aktualisiert**: 2026-08-17
+**Zuletzt aktualisiert**: 2026-08-31
 
 ---
 
@@ -120,7 +120,13 @@ Mindest-Direktiven:
 | `script-src` | `'self'` |
 | `style-src` | `'self'` |
 | `connect-src` | `'self'` + Keycloak-URL + API-URL |
-| `img-src` | `'self' data:` |
+| `img-src` | `'self' data: blob:` |
+
+Objekt-URLs (`URL.createObjectURL()`, genutzt für die Cover-Vorschau vor dem
+Speichern — sowohl beim manuellen Datei-Upload als auch bei der
+Discogs-Übernahme) erzeugen `blob:`-URLs, die vom Browser separat gegen
+`img-src` geprüft werden und ohne `blob:` in der Direktive nicht rendern
+(korrigiert am 2026-08-31, siehe ADR 0025, Nachtrag).
 
 ## API-Ebene
 
