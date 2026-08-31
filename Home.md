@@ -2,7 +2,7 @@
 
 **Zusammenfassung**: Inhaltsverzeichnis für das gesamte MyMusic-Wiki. Listet alle Wiki-Seiten mit einzeiliger Beschreibung, gegliedert nach Themenbereich.
 **Quellen**: -
-**Zuletzt aktualisiert**: 2026-08-28
+**Zuletzt aktualisiert**: 2026-08-31
 
 
 ---

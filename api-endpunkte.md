@@ -1,8 +1,8 @@
 # API-Endpunkte
 
 **Zusammenfassung**: Planungsübersicht aller REST-Endpunkte der MyMusic-Anwendung mit HTTP-Methode, Pfad und Zweck. Kein Implementierungsdetail.
-**Quellen**: ziele.md, er-modell.md, Korrektur nach Block-2-Umsetzung (2026-07-29), Klärung Paginierung (2026-08-04), Klärung Record/Tracks (2026-08-07), Klärung unpaginierte `/all`-Endpunkte (2026-08-14), Klärung Format-Filter (2026-08-14), Block 7c Admin-Bereich (2026-08-17), Block 7h Admin-Benutzersuche (2026-08-20), Klärung Discogs-Zweistufigkeit (2026-08-20), Klärung Dashboard-Top-N (2026-08-23), Klärung mit dem Projektinhaber am 2026-08-24
-**Zuletzt aktualisiert**: 2026-08-24
+**Quellen**: ziele.md, er-modell.md, Korrektur nach Block-2-Umsetzung (2026-07-29), Klärung Paginierung (2026-08-04), Klärung Record/Tracks (2026-08-07), Klärung unpaginierte `/all`-Endpunkte (2026-08-14), Klärung Format-Filter (2026-08-14), Block 7c Admin-Bereich (2026-08-17), Block 7h Admin-Benutzersuche (2026-08-20), Klärung Discogs-Zweistufigkeit (2026-08-20), Klärung Dashboard-Top-N (2026-08-23), Klärung mit dem Projektinhaber am 2026-08-24, Klärung Sammlungsnummer (2026-08-31)
+**Zuletzt aktualisiert**: 2026-08-31
 
 ---
 
@@ -44,10 +44,13 @@ Queries werden im CQRS-Framework nicht validiert, siehe
 [[cqrs-framework]]). Im Frontend als natives Dropdown-Filterfeld
 umgesetzt, Default "Alle" (siehe [[ui-ux-konzept]]).
 
-**Sortierung** (Klärung 2026-08-07): Anders als bei Genre/Label/Artist (feste
-Sortierung nach Name) ist bei Records die Sortierung über die Query-Parameter
-`sortBy` (`name` | `releaseYear` | `format`) und `sortDirection` (`asc` |
-`desc`) wählbar. Default: `sortBy=name`, `sortDirection=asc`.
+**Sortierung** (Klärung 2026-08-07, Default korrigiert Klärung 2026-08-31):
+Anders als bei Genre/Label/Artist (feste Sortierung nach Name) ist bei
+Records die Sortierung über die Query-Parameter `sortBy` (`collectionNumber`
+| `name` | `releaseYear` | `format`) und `sortDirection` (`asc` | `desc`)
+wählbar. Default: `sortBy=collectionNumber`, `sortDirection=asc` — die
+Sammlungsnummer (siehe [[record]]) ist die neue Standard-Sortierung, löst
+den bisherigen Default „Albumname aufsteigend" ab.
 
 ---
 

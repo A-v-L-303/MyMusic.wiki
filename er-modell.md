@@ -1,8 +1,8 @@
 # ER-Modell MyMusic
 
 **Zusammenfassung**: Quellenübersicht für das Entity-Relationship-Modell der MyMusic-Datenbank. Zeigt alle Tabellen, Felder, Primär-/Fremdschlüssel und Kardinalitäten.
-**Quellen**: ER-Modell MyMusic.png
-**Zuletzt aktualisiert**: 2026-05-23
+**Quellen**: ER-Modell MyMusic.png, Klärung Sammlungsnummer (2026-08-31)
+**Zuletzt aktualisiert**: 2026-08-31
 
 ---
 
@@ -13,6 +13,7 @@
 | Feld | Typ |
 |---|---|
 | id | PK |
+| collection_number | fortlaufende Nummer je Benutzer, beginnend bei 1 |
 | label_id | FK → label |
 | artist_id | FK → artist |
 | album_cover | |

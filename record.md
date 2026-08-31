@@ -1,8 +1,8 @@
 # Record
 
 **Zusammenfassung**: Zentrale Domain-Entität von MyMusic. Repräsentiert einen Tonträger (Schallplatte, CD etc.) aus der privaten Sammlung. Wird im Reiter Record als Card angezeigt.
-**Quellen**: Projektziel.md, Ziele festlegen.md, ER-Modell MyMusic.png, feature-roadmap.md, Klärung Paginierung (2026-08-04), Klärung Record/Tracks (2026-08-07)
-**Zuletzt aktualisiert**: 2026-08-07
+**Quellen**: Projektziel.md, Ziele festlegen.md, ER-Modell MyMusic.png, feature-roadmap.md, Klärung Paginierung (2026-08-04), Klärung Record/Tracks (2026-08-07), Klärung Sammlungsnummer (2026-08-31)
+**Zuletzt aktualisiert**: 2026-08-31
 
 ---
 
@@ -29,6 +29,7 @@ Aus dem ER-Modell (Quelle: ER-Modell MyMusic.png), Namens- und Wertregeln ergän
 | Feld | Beschreibung |
 |---|---|
 | id | Primärschlüssel |
+| collection_number | Fortlaufende Nummer innerhalb der Sammlung eines Benutzers, beginnend bei 1. Wird beim Anlegen einmalig serverseitig vergeben (nächste freie Nummer je Benutzer), danach unveränderlich — auch nicht über `Update`. Nach dem Löschen eines Records bleibt die freigewordene Nummer dauerhaft ungenutzt (siehe „Geklärt am 2026-08-31"). Nicht editierbar, kein Feld im Record-Formular |
 | label_id | Fremdschlüssel auf [[label]] — muss ein Label des angemeldeten Benutzers sein |
 | artist_id | Fremdschlüssel auf [[artist]] (Hauptkünstler, nullable) — falls gesetzt, muss es ein Artist des angemeldeten Benutzers sein |
 | album_cover | Cover-Bild des Albums, optional. Upload separat über `POST /records/{id}/cover`: JPEG oder PNG, maximal 5 MB |
@@ -77,6 +78,35 @@ umgegangen wird. Mit dem Projektinhaber geklärt:
 Wie bei Genre, Label und Artist kein DB-seitiger `CHECK`-Constraint für
 Zeichensatz/Wertebereich (Postgres-Regex und .NET-Unicode-Matching sind nicht
 deckungsgleich) — die Prüfung erfolgt in Domain und Application.
+
+## Geklärt am 2026-08-31
+
+Ergänzung: Der Benutzer bekommt mit `collection_number` eine eigene,
+fortlaufende Nummer je Sammlung, damit er seine physischen Tonträger real
+durchsuchbar machen kann (z. B. per Aufkleber mit dieser Nummer auf dem
+Tonträger). Mit dem Projektinhaber geklärt:
+
+- **Feldname**: `CollectionNumber`, nicht der ursprünglich vorgeschlagene
+  Name „RecordId" — der hätte mit der vorhandenen Primärschlüssel-Spalte
+  `id` und der FK-Konvention `record_id` (z. B. auf [[record-track]])
+  kollidiert.
+- **Vergabe**: Serverseitig beim Anlegen, `Max` der vorhandenen Nummern des
+  Benutzers `+ 1` (nicht `Count + 1` — siehe unten).
+- **Löschverhalten**: Eine durch Löschen freigewordene Nummer bleibt
+  dauerhaft ungenutzt — keine Neunummerierung. Sonst würden bereits geklebte
+  physische Aufkleber älterer Records ungültig.
+- **Anzeige**: Als Badge sowohl auf der Card (US-R1) als auch in der
+  Detailansicht (US-R7), nicht editierbar, kein Feld im Record-Formular.
+- **Sortierung**: Sammlungsnummer aufsteigend wird die neue
+  Standard-Sortierung von `GET /api/records` (siehe [[api-endpunkte]] und
+  [[user-stories-record]] US-R1/US-R3) — löst die bisherige
+  Standard-Sortierung „Albumname aufsteigend" ab. Alle bisherigen
+  Sortieroptionen bleiben explizit wählbar.
+- **Filterung**: Keine Filterung nach der Sammlungsnummer.
+
+Details zur Datenbank-Umsetzung (Backfill bestehender Records, Unique-
+Constraint, verworfene Alternativen zur Nummernvergabe) siehe ADR 0030 im
+Repository.
 
 ## Verwandte Seiten
 

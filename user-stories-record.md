@@ -1,8 +1,8 @@
 # User Stories: Record und Tracks
 
 **Zusammenfassung**: Strukturierte Szenarien mit beobachtbaren Akzeptanzkriterien für den Slice Record/Tracks (Block 6) — schließt die in [[offene-themen]] genannte Lücke ("keine strukturierten Szenarien mit messbaren Abnahmekriterien").
-**Quellen**: [[ziele]], [[feature-roadmap]], [[api-endpunkte]], [[sicherheitskonzept]], [[fehler-und-ausnahmekonzept]], [[ui-ux-konzept]], [[tabellenschema]], [[unit-tests]], [[record]], [[record-track]], [[zustandsbewertung]], Klärung mit dem Projektinhaber am 2026-08-07, Klärung mit dem Projektinhaber am 2026-08-14, Klärung mit dem Projektinhaber am 2026-08-15
-**Zuletzt aktualisiert**: 2026-08-15
+**Quellen**: [[ziele]], [[feature-roadmap]], [[api-endpunkte]], [[sicherheitskonzept]], [[fehler-und-ausnahmekonzept]], [[ui-ux-konzept]], [[tabellenschema]], [[unit-tests]], [[record]], [[record-track]], [[zustandsbewertung]], Klärung mit dem Projektinhaber am 2026-08-07, Klärung mit dem Projektinhaber am 2026-08-14, Klärung mit dem Projektinhaber am 2026-08-15, Klärung mit dem Projektinhaber am 2026-08-31
+**Zuletzt aktualisiert**: 2026-08-31
 
 ---
 
@@ -70,6 +70,27 @@ wo der Upload-Trigger in der Oberfläche sitzt:
   der bereits gespeicherte Record trotzdem bestehen; nur der Cover-Upload
   wird mit einem Fehler-Modal gemeldet.
 
+## Geklärt am 2026-08-31
+
+Ergänzung: Record erhält ein neues, benutzerbezogenes Feld
+`collectionNumber` — eine fortlaufende, serverseitig vergebene Nummer je
+Benutzer, beginnend bei 1, die dem Benutzer ermöglicht, seine physischen
+Tonträger real durchsuchbar zu machen (z. B. per Aufkleber mit dieser
+Nummer). Mit dem Projektinhaber geklärt (Details siehe [[record]] und ADR
+0030 im Repository):
+
+- Vergabe: `Max` der vorhandenen Nummern des Benutzers `+ 1`, nicht
+  editierbar, kein Feld im Record-Formular.
+- Löschverhalten: Eine durch Löschen freigewordene Nummer bleibt dauerhaft
+  ungenutzt (keine Neunummerierung) — betrifft US-R1 (Anzeige) und US-R6
+  (Löschen).
+- Anzeige als Badge auf Card (US-R1) und in der Detailansicht (US-R7).
+- Sammlungsnummer aufsteigend wird die neue Standard-Sortierung (US-R1,
+  US-R3), ersetzt „Albumname aufsteigend". Alle bisherigen Sortieroptionen
+  bleiben zusätzlich wählbar, `collectionNumber` wird als vierte Option
+  ergänzt.
+- Keine Filterung nach der Sammlungsnummer (US-R2 bleibt unverändert).
+
 **Nicht Teil dieser Seite**: Die Löschreferenzprüfungen in
 `DeleteGenreCommandHandler`, `DeleteLabelCommandHandler` und
 `DeleteArtistCommandHandler` gegen `record`/`record_track` sowie der
@@ -90,9 +111,9 @@ Als angemeldeter Benutzer möchte ich meine Records als Cards sehen, damit ich e
 **Akzeptanzkriterien:**
 
 - Die Liste zeigt ausschließlich Records des angemeldeten Benutzers (`userId` aus dem `sub`-Claim, siehe [[sicherheitskonzept]]).
-- Die Liste ist standardmäßig nach Albumname aufsteigend sortiert (siehe US-R3).
+- Die Liste ist standardmäßig nach Sammlungsnummer aufsteigend sortiert (siehe US-R3, Klärung 2026-08-31).
 - Die Liste ist paginiert.
-- Jede Card zeigt mindestens: Albumname, Hauptkünstler (falls vorhanden), Label, Erscheinungsjahr, Format und Zustand als Grade-Badge (siehe [[komponenten-klassen]]) sowie das Album-Cover, falls vorhanden.
+- Jede Card zeigt mindestens: Sammlungsnummer als Badge, Albumname, Hauptkünstler (falls vorhanden), Label, Erscheinungsjahr, Format und Zustand als Grade-Badge (siehe [[komponenten-klassen]]) sowie das Album-Cover, falls vorhanden.
 - Sind keine Records vorhanden, erscheint statt der Cards die Textmeldung "Keine Daten vorhanden" (siehe [[ui-ux-konzept]]).
 - Während des Ladens wird eine animierte Ladeanzeige gezeigt; die Cards werden erst nach erfolgreichem Laden gerendert (siehe [[ui-ux-konzept]]).
 - Ohne gültiges Zugriffstoken wird der Benutzer auf die Login-Seite umgeleitet (HTTP 401, siehe [[fehler-und-ausnahmekonzept]]).
@@ -115,8 +136,8 @@ Als angemeldeter Benutzer möchte ich meine Record-Liste nach Name, Erscheinungs
 
 **Akzeptanzkriterien:**
 
-- Sortierbar nach `name`, `releaseYear` oder `format`, jeweils auf- oder absteigend (`sortBy`/`sortDirection`, siehe [[api-endpunkte]]).
-- Ohne Angabe: Sortierung nach Albumname aufsteigend.
+- Sortierbar nach `collectionNumber`, `name`, `releaseYear` oder `format`, jeweils auf- oder absteigend (`sortBy`/`sortDirection`, siehe [[api-endpunkte]]).
+- Ohne Angabe: Sortierung nach Sammlungsnummer aufsteigend (Klärung 2026-08-31).
 - Sortierung wirkt zusammen mit aktiven Filtern (US-R2).
 
 ### US-R4 — Record anlegen
